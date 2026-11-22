@@ -7,6 +7,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "system/port.h"
+
 #include "v5_api.h"
 
 extern void FreeRTOS_Tick_Handler(void);
