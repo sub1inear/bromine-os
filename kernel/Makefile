@@ -13,7 +13,7 @@ SRCDIR=$(ROOT)/src
 INCDIR=$(ROOT)/include
 SDKDIR=$(ROOT)/sdk
 RTOSDIR=$(ROOT)/freertos
-PORTDIR=$(ROOT)/port
+PORTDIR=$(ROOT)/port/v5
 EXTRA_INCDIR=$(SDKDIR)/include $(PORTDIR) $(RTOSDIR)/include $(RTOSDIR)/portable/GCC/ARM_CA9
 
 # Directories to be excluded from all builds
@@ -53,7 +53,9 @@ RTOS_SRC=$(addprefix $(RTOSDIR)/,tasks.c queue.c list.c timers.c stream_buffer.c
 RTOS_SRC+=$(addprefix $(RTOSDIR)/portable/GCC/ARM_CA9/,port.c portASM.S)
 RTOS_OBJ=$(patsubst $(RTOSDIR)/%,$(BINDIR)/freertos/%.o,$(RTOS_SRC))
 
-EXTRA_LIB_DEPS=$(SDK_OBJ) $(RTOS_OBJ)
+PORT_OBJ=$(patsubst $(PORTDIR)/%,$(BINDIR)/port/%.o,$(wildcard $(PORTDIR)/*.c $(PORTDIR)/*.S))
+
+EXTRA_LIB_DEPS=$(SDK_OBJ) $(RTOS_OBJ) $(PORT_OBJ)
 
 ################################################################################
 ################################################################################
@@ -72,7 +74,15 @@ $(BINDIR)/freertos/%.S.o: $(RTOSDIR)/%.S
 	$(VV)mkdir -p $(dir $@)
 	$(call test_output_2,Compiled $< ,$(AS) -c $(INCLUDE) $(ASMFLAGS) -MMD -MP -o $@ $<,$(OK_STRING))
 
--include $(SDK_OBJ:.o=.d) $(RTOS_OBJ:.o=.d)
+$(BINDIR)/port/%.c.o: $(PORTDIR)/%.c
+	$(VV)mkdir -p $(dir $@)
+	$(call test_output_2,Compiled $< ,$(CC) -c $(INCLUDE) $(CFLAGS) $(EXTRA_CFLAGS) -MMD -MP -o $@ $<,$(OK_STRING))
+
+$(BINDIR)/port/%.S.o: $(PORTDIR)/%.S
+	$(VV)mkdir -p $(dir $@)
+	$(call test_output_2,Compiled $< ,$(AS) -c $(INCLUDE) $(ASMFLAGS) -MMD -MP -o $@ $<,$(OK_STRING))
+
+-include $(SDK_OBJ:.o=.d) $(RTOS_OBJ:.o=.d) $(PORT_OBJ:.o=.d)
 
 $(FWDIR)/libc.a $(FWDIR)/libm.a:
 	$(VV)cp "$$($(CC) $(MFLAGS) -print-file-name=$(notdir $@))" $@
