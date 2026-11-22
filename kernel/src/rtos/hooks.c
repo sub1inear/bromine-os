@@ -9,13 +9,12 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "system/dev/ser.h"
 #include "v5_api.h"
-
-#define SERIAL_CHANNEL 1
 
 static void serial_write(const char *text, size_t length)
 {
-    vexSerialWriteBuffer(SERIAL_CHANNEL, (uint8_t *)text, (int32_t)length);
+    vexSerialWriteBuffer(SER_USB_CHANNEL, (uint8_t *)text, (int32_t)length);
 }
 
 void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)

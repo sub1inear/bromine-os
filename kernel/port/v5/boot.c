@@ -4,6 +4,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+#include <reent.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -30,13 +31,32 @@ const struct code_signature v5_code_signature = {
 extern uint8_t __sbss_start[], __sbss_end[];
 extern uint8_t __bss_start[], __bss_end[];
 
+extern void __sinit(struct _reent *reent);
 extern void __libc_init_array(void);
 extern int main(void);
 
-__attribute__((noreturn)) void boot_main(void)
+void _init(void) {}
+
+void _fini(void) {}
+
+static void clear_bss(void)
 {
     memset(__sbss_start, 0, (size_t)(__sbss_end - __sbss_start));
     memset(__bss_start, 0, (size_t)(__bss_end - __bss_start));
+}
+
+static void initialize_stdio(void)
+{
+    if (_REENT_CLEANUP(_GLOBAL_REENT) == NULL)
+    {
+        __sinit(_GLOBAL_REENT);
+    }
+}
+
+__attribute__((noreturn)) void boot_main(void)
+{
+    clear_bss();
+    initialize_stdio();
     __libc_init_array();
     exit(main());
 }

@@ -13,6 +13,7 @@ extern "C"
 #endif
 
 void rtos_initialize(void);
+void set_compile_timestamp_source(int (*get_timestamp)(void));
 
 #ifdef __cplusplus
 }
