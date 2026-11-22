@@ -55,6 +55,13 @@ SIZETOOL:=$(ARCHTUPLE)size
 READELF:=$(ARCHTUPLE)readelf
 STRIP:=$(ARCHTUPLE)strip
 
+PROS_CLI?=$(if $(shell command -v bromine 2> /dev/null),bromine,pros)
+
+ifeq (,$(findstring j,$(firstword -$(MAKEFLAGS)))$(filter -j%,$(MAKEFLAGS)))
+JOBS:=$(shell nproc 2> /dev/null || sysctl -n hw.ncpu 2> /dev/null || echo $${NUMBER_OF_PROCESSORS:-1})
+MAKEFLAGS+=-j$(JOBS)
+endif
+
 ifneq (, $(shell command -v gnumfmt 2> /dev/null))
 	SIZES_NUMFMT:=| gnumfmt --field=-4 --header $(NUMFMTFLAGS)
 else
@@ -83,9 +90,9 @@ OK_STRING=$(OK_COLOR)[OK]$(NO_COLOR)
 DONE_STRING=$(OK_COLOR)[DONE]$(NO_COLOR)
 ERROR_STRING=$(ERROR_COLOR)[ERRORS]$(NO_COLOR)
 WARN_STRING=$(WARN_COLOR)[WARNINGS]$(NO_COLOR)
-ECHO=/bin/printf "%s\n"
+ECHO=printf "%s\n"
 echo=@$(ECHO) "$2$1$(NO_COLOR)"
-echon=@/bin/printf "%s" "$2$1$(NO_COLOR)"
+echon=@printf "%s" "$2$1$(NO_COLOR)"
 
 define test_output_2
 @if test $(BUILD_VERBOSE) -eq $(or $4,1); then printf "%s\n" "$2"; fi;
@@ -186,7 +193,8 @@ endif
 
 quick: $(DEFAULT_BIN)
 
-all: clean $(DEFAULT_BIN)
+all: clean
+	$(VV)$(MAKE) --no-print-directory quick
 
 clean::
 	@echo Cleaning project
@@ -206,7 +214,7 @@ clean-template:
 	-$Drm -rf $(TEMPLATE_DIR)
 
 $(LIBAR): $(call GETALLOBJ,$(EXCLUDE_SRC_FROM_LIB)) $(EXTRA_LIB_DEPS)
-	-$Dmkdir $(BINDIR)
+	$(VV)mkdir -p $(BINDIR)
 	-$Drm -f $@
 	$(call test_output_2,Creating $@ ,$(AR) rcs $@ $^, $(DONE_STRING))
 
@@ -215,7 +223,7 @@ library: $(LIBAR)
 
 .PHONY: template
 template:: clean-template $(LIBAR)
-	$Dpros c create-template . $(LIBNAME) $(VERSION) $(foreach file,$(TEMPLATE_FILES) $(LIBAR),--system "$(file)") --target v5 $(CREATE_TEMPLATE_FLAGS)
+	$D$(PROS_CLI) c create-template . $(LIBNAME) $(VERSION) $(foreach file,$(TEMPLATE_FILES) $(LIBAR),--system "$(file)") --target v5 $(CREATE_TEMPLATE_FLAGS)
 endif
 
 # if project is a library source, compile the archive and link output.elf against the archive rather than source objects
@@ -226,7 +234,10 @@ else
 ELF_DEPS+=$(call GETALLOBJ,$(EXCLUDE_SRCDIRS))
 endif
 
-$(MONOLITH_BIN): $(MONOLITH_ELF) $(BINDIR)
+$(BINDIR):
+	$(VV)mkdir -p $@
+
+$(MONOLITH_BIN): $(MONOLITH_ELF) | $(BINDIR)
 	$(call test_output_2,Creating $@ for $(DEVICE) ,$(OBJCOPY) $< -O binary -R .hot_init $@,$(DONE_STRING))
 
 $(MONOLITH_ELF): $(ELF_DEPS) $(LIBRARIES)
@@ -281,20 +292,13 @@ $(BINDIR)/%.$1.o: $(SRCDIR)/%.$1 $(DEPDIR)/$(basename %).d
 endef
 $(foreach cxxext,$(CXXEXTS),$(eval $(call cxx_rule,$(cxxext))))
 
+_PROS_COMPILE_TIMESTAMP_INT=$(shell date '+%s %z' | awk '{ s = substr($$2, 1, 1) == "-" ? -1 : 1; print $$1 + s * (substr($$2, 2, 2) * 3600 + substr($$2, 4, 2) * 60) }')
+_PROS_COMPILE_DIRECTORY_STR:=$(shell pwd | tail -c 23 | awk '{ b = sprintf("%c", 92); q = sprintf("%c", 34); s = ""; for (i = 1; i <= length($$0); i++) { c = substr($$0, i, 1); if (c == b || c == q) s = s b; s = s c } print s }')
+export _PROS_COMPILE_DIRECTORY_STR
+
 define _pros_ld_timestamp
 $(VV)mkdir -p $(dir $(LDTIMEOBJ))
-@# Pipe a line of code defining _PROS_COMPILE_TOOLSTAMP and _PROS_COMPILE_DIRECTORY into GCC,
-@# which allows compilation from stdin. We define _PROS_COMPILE_DIRECTORY using a command line-defined macro
-@# which is the pwd | tail bit, which will truncate the path to the last 23 characters
-@# 
-@# const int _PROS_COMPILE_TIMESTAMP_INT = $(( $(date +%s) - $(date +%z) * 3600 ))
-@# char const * const _PROS_COMPILE_TIEMSTAMP = __DATE__ " " __TIME__
-@# char const * const _PROS_COMPILE_DIRECTORY = "$(shell pwd | tail -c23)";
-@#
-@# The shell command $$(($$(date +%s)+($$(date +%-z)/100*3600))) fetches the current
-@# unix timestamp, and then adds the UTC timezone offset to account for time zones.
-
-$(call test_output_2,Adding timestamp ,echo 'const int _PROS_COMPILE_TIMESTAMP_INT = $(shell echo $$(($$(date +%s)+($$(date +%-z)/100*3600)))); char const * const _PROS_COMPILE_TIMESTAMP = __DATE__ " " __TIME__; char const * const _PROS_COMPILE_DIRECTORY = "$(wildcard $(shell pwd | tail -c23))";' | $(CC) -c -x c $(CFLAGS) $(EXTRA_CFLAGS) -o $(LDTIMEOBJ) -,$(OK_STRING))
+$(call test_output_2,Adding timestamp ,printf 'const int _PROS_COMPILE_TIMESTAMP_INT = %s; char const * const _PROS_COMPILE_TIMESTAMP = __DATE__ " " __TIME__; char const * const _PROS_COMPILE_DIRECTORY = "%s";' $(_PROS_COMPILE_TIMESTAMP_INT) "$$_PROS_COMPILE_DIRECTORY_STR" | $(CC) -c -x c $(CFLAGS) $(EXTRA_CFLAGS) -o $(LDTIMEOBJ) -,$(OK_STRING))
 endef
 
 # these rules are for build-compile-commands, which just print out sysroot information
