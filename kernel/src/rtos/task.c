@@ -11,7 +11,6 @@
 #include "rtos/delete_notify.h"
 #include "rtos/ticks.h"
 #include "system/cpp_support.h"
-#include "timers.h"
 #include "v5_api.h"
 
 #define TASK_ENTRY_SLOT 0
@@ -48,12 +47,6 @@ static void set_entry(TaskHandle_t task, task_fn_t function)
 {
     vTaskSetThreadLocalStoragePointer(task, TASK_ENTRY_SLOT,
                                       (void *)(uintptr_t)function);
-}
-
-static void delete_from_timer_task(void *task, uint32_t unused)
-{
-    (void)unused;
-    vTaskDelete(task);
 }
 
 void rtos_suspend_all(void) { vTaskSuspendAll(); }
@@ -106,21 +99,6 @@ task_t task_create_static(task_fn_t task_code, void *const param,
     }
     xTaskResumeAll();
     return task;
-}
-
-void task_delete(task_t task)
-{
-    TaskHandle_t handle = resolve(task);
-    delete_notify_publish(handle);
-
-    if (handle != xTaskGetCurrentTaskHandle())
-    {
-        vTaskDelete(handle);
-        return;
-    }
-
-    xTimerPendFunctionCall(delete_from_timer_task, handle, 0, portMAX_DELAY);
-    vTaskSuspend(NULL);
 }
 
 void task_delay(const uint32_t milliseconds)

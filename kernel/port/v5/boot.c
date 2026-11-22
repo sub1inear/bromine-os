@@ -35,6 +35,8 @@ extern void __sinit(struct _reent *reent);
 extern void __libc_init_array(void);
 extern int main(void);
 
+__attribute__((visibility("hidden"))) void *__dso_handle = &__dso_handle;
+
 void _init(void) {}
 
 void _fini(void) {}

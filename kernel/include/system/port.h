@@ -15,6 +15,7 @@ extern "C"
 void rtos_initialize(void);
 void set_compile_timestamp_source(int (*get_timestamp)(void));
 void unwind_register_hot_exidx(const void *start, const void *end);
+void hot_table_install(void);
 
 #ifdef __cplusplus
 }

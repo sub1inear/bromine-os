@@ -10,11 +10,14 @@
 #include "task.h"
 
 #include "system/port.h"
+#include "system/system_daemon.h"
 #include "v5_api.h"
 
 __attribute__((constructor(102))) static void kernel_initialize(void)
 {
     rtos_initialize();
+    system_daemon_initialize();
+    hot_table_install();
 }
 
 int main(void)
