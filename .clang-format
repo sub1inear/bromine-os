@@ -1,0 +1,8 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+BreakBeforeBraces: Allman
+AccessModifierOffset: -4
+BreakTemplateDeclarations: Yes
+MaxEmptyLinesToKeep: 1
+IndentExternBlock: NoIndent
+InsertBraces: true
