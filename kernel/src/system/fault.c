@@ -1,0 +1,137 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+#include <stdio.h>
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+#include "pros/colors.h"
+#include "pros/motors.h"
+#include "system/dev/ser.h"
+#include "system/fault.h"
+#include "v5_api.h"
+
+#define REGISTERS_PER_LINE 8
+#define SCREEN_TRACE_MAX 20
+#define SCREEN_TRACE_PER_LINE 4
+#define SCREEN_FIRST_LINE 2
+#define SCREEN_CLEAR_TOP 25
+#define SCREEN_CLEAR_RIGHT 480
+#define SCREEN_CLEAR_BOTTOM 200
+#define MOTOR_PORT_FIRST 1
+#define MOTOR_PORT_LAST 21
+
+static const char register_names[FAULT_REGISTER_COUNT][4] = {
+    "r0", "r1", "r2",  "r3",  "r4",  "r5", "r6", "r7",
+    "r8", "r9", "r10", "r11", "r12", "sp", "lr", "pc"};
+
+static void print_registers(const struct fault_report *report)
+{
+    fputs("REGISTERS AT ERROR\n", stderr);
+    for (size_t i = 0; i < FAULT_REGISTER_COUNT; i++)
+    {
+        fprintf(stderr, "%3s: 0x%08lx ", register_names[i],
+                (unsigned long)report->registers[i]);
+        if (i % REGISTERS_PER_LINE == REGISTERS_PER_LINE - 1)
+        {
+            fputs("\n", stderr);
+        }
+    }
+    fputs("\n", stderr);
+}
+
+static void print_trace(const struct fault_report *report)
+{
+    fputs("BEGIN STACK TRACE\n", stderr);
+    for (size_t i = 0; i < report->trace_size; i++)
+    {
+        fprintf(stderr, "\t%p\n", (void *)report->trace[i]);
+    }
+    fputs("END OF TRACE\n", stderr);
+}
+
+static void display_trace(const struct fault_report *report, int line)
+{
+    size_t shown = report->trace_size < SCREEN_TRACE_MAX ? report->trace_size
+                                                         : SCREEN_TRACE_MAX;
+    for (size_t i = 0; i < shown; i += SCREEN_TRACE_PER_LINE)
+    {
+        char text[64];
+        int length = snprintf(text, sizeof(text), "TRACE:");
+        for (size_t j = i; j < shown && j < i + SCREEN_TRACE_PER_LINE; j++)
+        {
+            length += snprintf(text + length, sizeof(text) - (size_t)length,
+                               " 0x%lx", (unsigned long)report->trace[j]);
+        }
+        vexDisplayString(line, "%s", text);
+    }
+    if (report->trace_truncated || report->trace_size > SCREEN_TRACE_MAX)
+    {
+        vexDisplayString(line,
+                         "Trace was truncated, see terminal for full trace");
+    }
+}
+
+static int print_current_task(TaskHandle_t task, int line)
+{
+    const char *name = pcTaskGetName(task);
+    vexDisplayString(line++, "CURRENT TASK: %.32s\n", name);
+    fprintf(stderr, "CURRENT TASK: %.32s\n", name);
+    return line;
+}
+
+static void print_stack_remaining(const struct fault_report *report,
+                                  TaskHandle_t task)
+{
+    TaskStatus_t status;
+    vTaskGetInfo(task, &status, pdFALSE, eRunning);
+    uint32_t stack_pointer = report->registers[FAULT_REGISTER_SP];
+    fprintf(stderr, "STACK REMAINING AT ERROR: %lu bytes\n",
+            (unsigned long)(stack_pointer - (uint32_t)status.pxStackBase));
+}
+
+void fault_report_print(const struct fault_report *report)
+{
+    TaskHandle_t task = xTaskGetCurrentTaskHandle();
+    int line = SCREEN_FIRST_LINE;
+
+    fprintf(stderr, "\n\n%s\n\n", report->name);
+    vexDisplayForegroundColor(COLOR_WHITE);
+    vexDisplayBackgroundColor(COLOR_RED);
+    vexDisplayRectClear(0, SCREEN_CLEAR_TOP, SCREEN_CLEAR_RIGHT,
+                        SCREEN_CLEAR_BOTTOM);
+    vexDisplayString(line++, "%s", report->name);
+    vexDisplayString(line++, "PC: %lx",
+                     (unsigned long)report->registers[FAULT_REGISTER_PC]);
+    if (task != NULL)
+    {
+        line = print_current_task(task, line);
+    }
+
+    print_registers(report);
+    print_trace(report);
+    display_trace(report, line);
+
+    fprintf(stderr, "HEAP USED: %zu bytes\n", report->heap_used);
+    if (task != NULL)
+    {
+        print_stack_remaining(report, task);
+    }
+}
+
+void fault_halt(void)
+{
+    for (int8_t port = MOTOR_PORT_FIRST; port <= MOTOR_PORT_LAST; port++)
+    {
+        motor_move_voltage(port, 0);
+    }
+    for (;;)
+    {
+        vexBackgroundProcessing();
+        ser_output_flush();
+    }
+}

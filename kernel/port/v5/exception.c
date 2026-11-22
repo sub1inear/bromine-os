@@ -1,0 +1,95 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+#include <malloc.h>
+#include <stdint.h>
+#include <unwind.h>
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+#include "system/fault.h"
+
+#define FRAME_GENERAL_REGISTERS 13
+
+struct fault_frame
+{
+    uint32_t sp;
+    uint32_t lr;
+    uint32_t cpsr;
+    uint32_t pc;
+    uint32_t r[FRAME_GENERAL_REGISTERS];
+};
+
+struct core_registers
+{
+    _uw r[FAULT_REGISTER_COUNT];
+};
+
+struct phase2_vrs
+{
+    _uw demand_save_flags;
+    struct core_registers core;
+};
+
+extern _Unwind_Reason_Code __gnu_Unwind_Backtrace(_Unwind_Trace_Fn trace,
+                                                  void *trace_argument,
+                                                  struct phase2_vrs *entry_vrs);
+
+static void copy_registers(const struct fault_frame *frame,
+                           struct fault_report *report)
+{
+    for (size_t i = 0; i < FRAME_GENERAL_REGISTERS; i++)
+    {
+        report->registers[i] = frame->r[i];
+    }
+    report->registers[FAULT_REGISTER_SP] = frame->sp;
+    report->registers[FAULT_REGISTER_LR] = frame->lr;
+    report->registers[FAULT_REGISTER_PC] = frame->pc;
+}
+
+static _Unwind_Reason_Code record_frame(_Unwind_Context *context,
+                                        void *argument)
+{
+    struct fault_report *report = argument;
+    if (report->trace_size == FAULT_TRACE_MAX)
+    {
+        report->trace_truncated = true;
+        return _URC_FAILURE;
+    }
+    report->trace[report->trace_size++] = (uint32_t)_Unwind_GetIP(context);
+    return _URC_NO_REASON;
+}
+
+static void record_trace(struct fault_report *report)
+{
+    struct phase2_vrs vrs = {.demand_save_flags = 0};
+    for (size_t i = 0; i < FAULT_REGISTER_COUNT; i++)
+    {
+        vrs.core.r[i] = report->registers[i];
+    }
+    __gnu_Unwind_Backtrace(record_frame, report, &vrs);
+
+    if (report->trace_size == 0)
+    {
+        report->trace[report->trace_size++] =
+            report->registers[FAULT_REGISTER_PC];
+    }
+}
+
+__attribute__((noreturn)) void fatal_exception(const struct fault_frame *frame,
+                                               const char *name)
+{
+    taskDISABLE_INTERRUPTS();
+
+    struct fault_report report = {.name = name};
+    copy_registers(frame, &report);
+    record_trace(&report);
+    report.heap_used = mallinfo().uordblks;
+
+    fault_report_print(&report);
+    fault_halt();
+}
