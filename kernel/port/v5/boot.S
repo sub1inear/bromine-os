@@ -11,7 +11,7 @@
     .global vexStartup
     .type vexStartup, %function
 vexStartup:
-    .reloc ., R_ARM_NONE, v5_code_signature
+    .reloc ., R_ARM_NONE, boot_code_signature
     ldr sp, =__stack
     mov fp, #0
     mov r7, #0

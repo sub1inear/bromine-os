@@ -10,6 +10,7 @@
 #include "task.h"
 
 #include "system/dev/ser.h"
+#include "system/messages.h"
 #include "v5_api.h"
 
 static void serial_write(const char *text, size_t length)
@@ -17,16 +18,10 @@ static void serial_write(const char *text, size_t length)
     vexSerialWriteBuffer(SER_USB_CHANNEL, (uint8_t *)text, (int32_t)length);
 }
 
-void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
+static void serial_print(const char *text) { serial_write(text, strlen(text)); }
+
+static __attribute__((noreturn)) void halt(void)
 {
-    (void)xTask;
-
-    static const char prefix[] = "FATAL ERROR!! Task ";
-    static const char suffix[] = " overflowed its stack!\n";
-    serial_write(prefix, sizeof(prefix) - 1);
-    serial_write(pcTaskName, strnlen(pcTaskName, configMAX_TASK_NAME_LEN));
-    serial_write(suffix, sizeof(suffix) - 1);
-
     taskDISABLE_INTERRUPTS();
     for (;;)
     {
@@ -34,12 +29,20 @@ void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
     }
 }
 
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
+{
+    (void)xTask;
+
+    serial_print(MESSAGE_FATAL "stack overflow in task ");
+    serial_write(pcTaskName, strnlen(pcTaskName, configMAX_TASK_NAME_LEN));
+    serial_print("\n");
+    halt();
+}
+
 void vApplicationMallocFailedHook(void)
 {
-    taskDISABLE_INTERRUPTS();
-    for (;;)
-    {
-    }
+    serial_print(MESSAGE_FATAL "kernel heap exhausted\n");
+    halt();
 }
 
 void vAssertCalled(const char *pcFile, unsigned long ulLine)
@@ -47,8 +50,6 @@ void vAssertCalled(const char *pcFile, unsigned long ulLine)
     (void)pcFile;
     (void)ulLine;
 
-    taskDISABLE_INTERRUPTS();
-    for (;;)
-    {
-    }
+    serial_print(MESSAGE_FATAL "kernel assertion failed\n");
+    halt();
 }

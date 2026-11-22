@@ -16,7 +16,6 @@ extern "C"
 {
 #endif
 
-#define KDBG_FILENO 3
 #define VFS_RESERVED_FILES 4
 #define VFS_MAX_FILES 31
 #define VFS_MAX_PATH 128

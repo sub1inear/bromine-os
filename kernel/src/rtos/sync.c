@@ -20,7 +20,7 @@ static void *check_created(void *handle)
     return handle;
 }
 
-static bool check_handle(const void *handle)
+static bool check_not_null(const void *handle)
 {
     if (handle == NULL)
     {
@@ -44,7 +44,7 @@ mutex_t mutex_create(void) { return check_created(xSemaphoreCreateMutex()); }
 
 mutex_t mutex_create_static(static_sem_s_t *mutex_buffer)
 {
-    if (!check_handle(mutex_buffer))
+    if (!check_not_null(mutex_buffer))
     {
         return NULL;
     }
@@ -53,13 +53,13 @@ mutex_t mutex_create_static(static_sem_s_t *mutex_buffer)
 
 bool mutex_take(mutex_t mutex, uint32_t timeout)
 {
-    return check_handle(mutex) &&
+    return check_not_null(mutex) &&
            xSemaphoreTake(mutex, timeout_to_ticks(timeout)) == pdTRUE;
 }
 
 bool mutex_give(mutex_t mutex)
 {
-    return check_handle(mutex) && check_sent(xSemaphoreGive(mutex));
+    return check_not_null(mutex) && check_sent(xSemaphoreGive(mutex));
 }
 
 mutex_t mutex_recursive_create(void)
@@ -69,18 +69,18 @@ mutex_t mutex_recursive_create(void)
 
 bool mutex_recursive_take(mutex_t mutex, uint32_t timeout)
 {
-    return check_handle(mutex) &&
+    return check_not_null(mutex) &&
            xSemaphoreTakeRecursive(mutex, timeout_to_ticks(timeout)) == pdTRUE;
 }
 
 bool mutex_recursive_give(mutex_t mutex)
 {
-    return check_handle(mutex) && xSemaphoreGiveRecursive(mutex) == pdTRUE;
+    return check_not_null(mutex) && xSemaphoreGiveRecursive(mutex) == pdTRUE;
 }
 
 task_t mutex_get_owner(mutex_t mutex)
 {
-    return check_handle(mutex) ? xSemaphoreGetMutexHolder(mutex) : NULL;
+    return check_not_null(mutex) ? xSemaphoreGetMutexHolder(mutex) : NULL;
 }
 
 void mutex_delete(mutex_t mutex)
@@ -104,7 +104,7 @@ sem_t sem_create(uint32_t max_count, uint32_t init_count)
 sem_t sem_create_static(uint32_t max_count, uint32_t init_count,
                         static_sem_s_t *semaphore_buffer)
 {
-    if (!check_handle(semaphore_buffer) || max_count == 0 ||
+    if (!check_not_null(semaphore_buffer) || max_count == 0 ||
         init_count > max_count)
     {
         errno = EINVAL;
@@ -121,18 +121,18 @@ sem_t sem_binary_create(void)
 
 bool sem_wait(sem_t sem, uint32_t timeout)
 {
-    return check_handle(sem) &&
+    return check_not_null(sem) &&
            xSemaphoreTake(sem, timeout_to_ticks(timeout)) == pdTRUE;
 }
 
 bool sem_post(sem_t sem)
 {
-    return check_handle(sem) && check_sent(xSemaphoreGive(sem));
+    return check_not_null(sem) && check_sent(xSemaphoreGive(sem));
 }
 
 uint32_t sem_get_count(sem_t sem)
 {
-    return check_handle(sem) ? uxSemaphoreGetCount(sem) : 0;
+    return check_not_null(sem) ? uxSemaphoreGetCount(sem) : 0;
 }
 
 void sem_delete(sem_t sem)
@@ -157,7 +157,7 @@ queue_t queue_create_static(uint32_t length, uint32_t item_size,
                             uint8_t *storage_buffer,
                             static_queue_s_t *queue_buffer)
 {
-    if (length == 0 || !check_handle(queue_buffer))
+    if (length == 0 || !check_not_null(queue_buffer))
     {
         errno = EINVAL;
         return NULL;
@@ -167,36 +167,37 @@ queue_t queue_create_static(uint32_t length, uint32_t item_size,
 
 bool queue_prepend(queue_t queue, const void *item, uint32_t timeout)
 {
-    return check_handle(queue) && check_sent(xQueueSendToFront(
-                                      queue, item, timeout_to_ticks(timeout)));
+    return check_not_null(queue) &&
+           check_sent(
+               xQueueSendToFront(queue, item, timeout_to_ticks(timeout)));
 }
 
 bool queue_append(queue_t queue, const void *item, uint32_t timeout)
 {
-    return check_handle(queue) &&
+    return check_not_null(queue) &&
            check_sent(xQueueSendToBack(queue, item, timeout_to_ticks(timeout)));
 }
 
 bool queue_peek(queue_t queue, void *const buffer, uint32_t timeout)
 {
-    return check_handle(queue) &&
+    return check_not_null(queue) &&
            xQueuePeek(queue, buffer, timeout_to_ticks(timeout)) == pdTRUE;
 }
 
 bool queue_recv(queue_t queue, void *const buffer, uint32_t timeout)
 {
-    return check_handle(queue) &&
+    return check_not_null(queue) &&
            xQueueReceive(queue, buffer, timeout_to_ticks(timeout)) == pdTRUE;
 }
 
 uint32_t queue_get_waiting(const queue_t queue)
 {
-    return check_handle(queue) ? uxQueueMessagesWaiting(queue) : 0;
+    return check_not_null(queue) ? uxQueueMessagesWaiting(queue) : 0;
 }
 
 uint32_t queue_get_available(const queue_t queue)
 {
-    return check_handle(queue) ? uxQueueSpacesAvailable(queue) : 0;
+    return check_not_null(queue) ? uxQueueSpacesAvailable(queue) : 0;
 }
 
 void queue_reset(queue_t queue)

@@ -15,11 +15,11 @@
 
 #define FRAME_GENERAL_REGISTERS 13
 
-struct fault_frame
+struct exception_frame
 {
     uint32_t sp;
     uint32_t lr;
-    uint32_t cpsr;
+    uint32_t psr;
     uint32_t pc;
     uint32_t r[FRAME_GENERAL_REGISTERS];
 };
@@ -39,7 +39,7 @@ extern _Unwind_Reason_Code __gnu_Unwind_Backtrace(_Unwind_Trace_Fn trace,
                                                   void *trace_argument,
                                                   struct phase2_vrs *entry_vrs);
 
-static void copy_registers(const struct fault_frame *frame,
+static void copy_registers(const struct exception_frame *frame,
                            struct fault_report *report)
 {
     for (size_t i = 0; i < FRAME_GENERAL_REGISTERS; i++)
@@ -80,8 +80,8 @@ static void record_trace(struct fault_report *report)
     }
 }
 
-__attribute__((noreturn)) void fatal_exception(const struct fault_frame *frame,
-                                               const char *name)
+__attribute__((noreturn)) void
+exception_report(const struct exception_frame *frame, const char *name)
 {
     taskDISABLE_INTERRUPTS();
 

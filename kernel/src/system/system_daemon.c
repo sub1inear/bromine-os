@@ -78,7 +78,7 @@ static void stop_competition_task(void)
     }
 }
 
-static void do_background_operations(void)
+static void run_background_operations(void)
 {
     port_mutex_take_all();
     ser_output_flush();
@@ -129,7 +129,7 @@ static void run_initialize(void)
     start_competition_task(INITIALIZE_NAME, user_initialize);
     while (!task_notify_take(true, DAEMON_PERIOD_MS))
     {
-        do_background_operations();
+        run_background_operations();
     }
 }
 
@@ -143,7 +143,7 @@ static void system_daemon(void *unused)
     uint32_t wake_time = millis();
     for (;;)
     {
-        do_background_operations();
+        run_background_operations();
 
         uint32_t previous = status;
         status = competition_get_status();

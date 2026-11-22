@@ -6,21 +6,26 @@
 
 #include <cstdio>
 #include <exception>
-#include <stdexcept>
+
+#include "FreeRTOS.h"
+#include "task.h"
 
 #include "system/cpp_support.h"
+#include "system/messages.h"
 #include "v5_api.h"
 
 namespace
 {
-constexpr int message_first_line = 5;
+constexpr int error_screen_line = 5;
 
-void report_exception(const char *kind, const char *what)
+[[maybe_unused]] void report_exception(const char *what)
 {
-    vexDisplayString(message_first_line, "%s", kind);
-    vexDisplayString(message_first_line + 1, "%s", what);
-    vexDisplayString(message_first_line + 2,
-                     "Note: open terminal for error message");
+    const char *task = pcTaskGetName(nullptr);
+    std::fprintf(stderr, MESSAGE_ERROR "unhandled exception in task %s: %s\n",
+                 task, what);
+    vexDisplayString(error_screen_line,
+                     MESSAGE_ERROR "unhandled exception in task %s", task);
+    vexDisplayString(error_screen_line + 1, "Details: %s", what);
 }
 } // namespace
 
@@ -31,20 +36,13 @@ extern "C" void task_fn_wrapper(void (*function)(void *), void *parameters)
     {
         function(parameters);
     }
-    catch (const std::runtime_error &error)
-    {
-        std::fprintf(stderr, "Runtime error: %s \n", error.what());
-        report_exception("A runtime error occurred:", error.what());
-    }
     catch (const std::exception &exception)
     {
-        std::fprintf(stderr, "Exception occurred: %s \n", exception.what());
-        report_exception("An exception occurred:", exception.what());
+        report_exception(exception.what());
     }
     catch (...)
     {
-        std::fprintf(stderr, "Unknown error occurred. \n");
-        vexDisplayString(message_first_line, "An unknown error occurred");
+        report_exception("unknown exception type");
     }
 #else
     function(parameters);

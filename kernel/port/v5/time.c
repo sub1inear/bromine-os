@@ -28,7 +28,7 @@ static int (*compile_timestamp)(void);
 static bool realtime_set;
 static int64_t realtime_offset_us;
 
-void set_compile_timestamp_source(int (*get_timestamp)(void))
+void time_set_timestamp_source(int (*get_timestamp)(void))
 {
     compile_timestamp = get_timestamp;
 }

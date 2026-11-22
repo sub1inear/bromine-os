@@ -13,7 +13,7 @@
 #include "system/cpp_support.h"
 #include "v5_api.h"
 
-#define TASK_ENTRY_SLOT 0
+#define TASK_FUNCTION_SLOT 0
 
 static const eNotifyAction notify_actions[] = {
     [E_NOTIFY_ACTION_NONE] = eNoAction,
@@ -23,29 +23,40 @@ static const eNotifyAction notify_actions[] = {
     [E_NOTIFY_ACTION_NO_OWRITE] = eSetValueWithoutOverwrite,
 };
 
+static bool convert_notify_action(notify_action_e_t action,
+                                  eNotifyAction *converted)
+{
+    if ((size_t)action >= sizeof(notify_actions) / sizeof(notify_actions[0]))
+    {
+        return false;
+    }
+    *converted = notify_actions[action];
+    return true;
+}
+
 static UBaseType_t clamp_priority(uint32_t priority)
 {
     return priority < configMAX_PRIORITIES ? priority
                                            : configMAX_PRIORITIES - 1;
 }
 
-static TaskHandle_t resolve(task_t task)
+static TaskHandle_t task_or_current(task_t task)
 {
     return task != NULL ? task : xTaskGetCurrentTaskHandle();
 }
 
-static void task_entry(void *parameters)
+static void task_trampoline(void *parameters)
 {
     task_fn_t function =
         (task_fn_t)(uintptr_t)pvTaskGetThreadLocalStoragePointer(
-            NULL, TASK_ENTRY_SLOT);
+            NULL, TASK_FUNCTION_SLOT);
     task_fn_wrapper(function, parameters);
     task_delete(NULL);
 }
 
-static void set_entry(TaskHandle_t task, task_fn_t function)
+static void set_task_function(TaskHandle_t task, task_fn_t function)
 {
-    vTaskSetThreadLocalStoragePointer(task, TASK_ENTRY_SLOT,
+    vTaskSetThreadLocalStoragePointer(task, TASK_FUNCTION_SLOT,
                                       (void *)(uintptr_t)function);
 }
 
@@ -63,10 +74,10 @@ task_t task_create(task_fn_t function, void *const parameters, uint32_t prio,
     TaskHandle_t task = NULL;
 
     vTaskSuspendAll();
-    if (xTaskCreate(task_entry, name, stack_depth, parameters,
+    if (xTaskCreate(task_trampoline, name, stack_depth, parameters,
                     clamp_priority(prio), &task) == pdPASS)
     {
-        set_entry(task, function);
+        set_task_function(task, function);
     }
     xTaskResumeAll();
 
@@ -91,11 +102,11 @@ task_t task_create_static(task_fn_t task_code, void *const param,
 
     vTaskSuspendAll();
     TaskHandle_t task =
-        xTaskCreateStatic(task_entry, name, stack_size, param,
+        xTaskCreateStatic(task_trampoline, name, stack_size, param,
                           clamp_priority(priority), stack_buffer, task_buffer);
     if (task != NULL)
     {
-        set_entry(task, task_code);
+        set_task_function(task, task_code);
     }
     xTaskResumeAll();
     return task;
@@ -132,7 +143,7 @@ void task_set_priority(task_t task, uint32_t prio)
 
 task_state_e_t task_get_state(task_t task)
 {
-    switch (eTaskGetState(resolve(task)))
+    switch (eTaskGetState(task_or_current(task)))
     {
     case eRunning:
         return E_TASK_STATE_RUNNING;
@@ -168,13 +179,14 @@ uint32_t task_notify(task_t task) { return xTaskNotifyGive(task); }
 uint32_t task_notify_ext(task_t task, uint32_t value, notify_action_e_t action,
                          uint32_t *prev_value)
 {
-    if ((size_t)action >= sizeof(notify_actions) / sizeof(notify_actions[0]))
+    eNotifyAction freertos_action;
+    if (!convert_notify_action(action, &freertos_action))
     {
         errno = EINVAL;
-        return pdFAIL;
+        return 0;
     }
-    return xTaskGenericNotify(resolve(task), tskDEFAULT_INDEX_TO_NOTIFY, value,
-                              notify_actions[action], prev_value);
+    return xTaskGenericNotify(task_or_current(task), tskDEFAULT_INDEX_TO_NOTIFY,
+                              value, freertos_action, prev_value);
 }
 
 uint32_t task_notify_take(bool clear_on_exit, uint32_t timeout)
@@ -199,13 +211,13 @@ bool task_notify_clear(task_t task)
 void task_notify_when_deleting(task_t target_task, task_t task_to_notify,
                                uint32_t value, notify_action_e_t notify_action)
 {
-    if ((size_t)notify_action >=
-        sizeof(notify_actions) / sizeof(notify_actions[0]))
+    eNotifyAction freertos_action;
+    if (convert_notify_action(notify_action, &freertos_action))
     {
-        return;
+        delete_notify_subscribe(task_or_current(target_task),
+                                task_or_current(task_to_notify), value,
+                                freertos_action);
     }
-    delete_notify_subscribe(resolve(target_task), resolve(task_to_notify),
-                            value, notify_actions[notify_action]);
 }
 
 void task_join(task_t task)

@@ -6,9 +6,9 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include <string.h>
 
 #include "main.h"
+#include "sections.h"
 #include "system/compile_info.h"
 #include "system/cpp_support.h"
 #include "system/hot.h"
@@ -19,15 +19,13 @@
 #define HOT_MAGIC_1 0x8CEF7310u
 #define COLD_LINK_ADDRESS 0x03800000u
 
-struct hot_table system_hot_table;
+struct hot_table hot_table;
 
 __attribute__((section(".hot_magic"), used))
 const uint32_t hot_magic[2] = {HOT_MAGIC_0, HOT_MAGIC_1};
 
-static const volatile uint32_t *const hot_magic_address = hot_magic;
+static const volatile uint32_t *const hot_magic_in_memory = hot_magic;
 
-extern uint8_t __sbss_start[], __sbss_end[];
-extern uint8_t __bss_start[], __bss_end[];
 extern const uint8_t __exidx_start[], __exidx_end[];
 extern void (*const __preinit_array_start[])(void);
 extern void (*const __preinit_array_end[])(void);
@@ -64,10 +62,8 @@ install_hot_table(struct hot_table *const table)
         .cpp_disabled = cpp_disabled,
     };
 
-    memset(__sbss_start, 0, (size_t)(__sbss_end - __sbss_start));
-    memset(__bss_start, 0, (size_t)(__bss_end - __bss_start));
-
-    set_compile_timestamp_source(compile_timestamp);
+    sections_clear_bss();
+    time_set_timestamp_source(compile_timestamp);
     unwind_register_hot_exidx(__exidx_start, __exidx_end);
 
     run_constructors(__preinit_array_start, __preinit_array_end);
@@ -77,15 +73,15 @@ install_hot_table(struct hot_table *const table)
 static bool hot_image_present(void)
 {
     return vexSystemLinkAddrGet() == COLD_LINK_ADDRESS &&
-           hot_magic_address[0] == HOT_MAGIC_0 &&
-           hot_magic_address[1] == HOT_MAGIC_1;
+           hot_magic_in_memory[0] == HOT_MAGIC_0 &&
+           hot_magic_in_memory[1] == HOT_MAGIC_1;
 }
 
-void hot_table_install(void)
+void hot_initialize(void)
 {
-    set_compile_timestamp_source(compile_timestamp);
+    time_set_timestamp_source(compile_timestamp);
     if (hot_image_present())
     {
-        install_hot_table(&system_hot_table);
+        install_hot_table(&hot_table);
     }
 }

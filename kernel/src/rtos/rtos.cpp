@@ -44,7 +44,7 @@ void destroy(std::atomic<mutex_t> &slot)
 void throw_lock_error()
 {
     throw std::system_error(errno, std::system_category(),
-                            "Cannot obtain lock!");
+                            "failed to lock mutex");
 }
 } // namespace
 

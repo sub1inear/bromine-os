@@ -33,7 +33,7 @@ struct hot_table
     struct user_function_table functions;
 };
 
-extern struct hot_table system_hot_table;
+extern struct hot_table hot_table;
 
 #ifdef __cplusplus
 }

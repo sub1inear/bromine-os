@@ -11,7 +11,7 @@
 #include "system/hot.h"
 #include "system/user_functions.h"
 
-static void run(void (*hot_function)(void), void (*cold_function)(void))
+static void dispatch(void (*hot_function)(void), void (*cold_function)(void))
 {
     if (hot_function != NULL)
     {
@@ -38,49 +38,49 @@ __attribute__((weak)) void disabled(void) { user_cpp_disabled(); }
 
 void user_initialize(void)
 {
-    run(system_hot_table.functions.initialize, initialize);
+    dispatch(hot_table.functions.initialize, initialize);
 }
 
 void user_competition_initialize(void)
 {
-    run(system_hot_table.functions.competition_initialize,
-        competition_initialize);
+    dispatch(hot_table.functions.competition_initialize,
+             competition_initialize);
 }
 
 void user_autonomous(void)
 {
-    run(system_hot_table.functions.autonomous, autonomous);
+    dispatch(hot_table.functions.autonomous, autonomous);
 }
 
 void user_opcontrol(void)
 {
-    run(system_hot_table.functions.opcontrol, opcontrol);
+    dispatch(hot_table.functions.opcontrol, opcontrol);
 }
 
-void user_disabled(void) { run(system_hot_table.functions.disabled, disabled); }
+void user_disabled(void) { dispatch(hot_table.functions.disabled, disabled); }
 
 void user_cpp_initialize(void)
 {
-    run(system_hot_table.functions.cpp_initialize, cpp_initialize);
+    dispatch(hot_table.functions.cpp_initialize, cpp_initialize);
 }
 
 void user_cpp_competition_initialize(void)
 {
-    run(system_hot_table.functions.cpp_competition_initialize,
-        cpp_competition_initialize);
+    dispatch(hot_table.functions.cpp_competition_initialize,
+             cpp_competition_initialize);
 }
 
 void user_cpp_autonomous(void)
 {
-    run(system_hot_table.functions.cpp_autonomous, cpp_autonomous);
+    dispatch(hot_table.functions.cpp_autonomous, cpp_autonomous);
 }
 
 void user_cpp_opcontrol(void)
 {
-    run(system_hot_table.functions.cpp_opcontrol, cpp_opcontrol);
+    dispatch(hot_table.functions.cpp_opcontrol, cpp_opcontrol);
 }
 
 void user_cpp_disabled(void)
 {
-    run(system_hot_table.functions.cpp_disabled, cpp_disabled);
+    dispatch(hot_table.functions.cpp_disabled, cpp_disabled);
 }

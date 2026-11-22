@@ -11,10 +11,9 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
-#include "FreeRTOS.h"
-#include "task.h"
-
+#include "kapi.h"
 #include "system/dev/ser.h"
+#include "system/messages.h"
 #include "system/vfs.h"
 #include "v5_api.h"
 
@@ -89,7 +88,8 @@ void _exit(int status)
     vTaskSuspendAll();
     if (status != 0)
     {
-        dprintf(KDBG_FILENO, "Error %d\n", status);
+        dprintf(KDBG_FILENO, MESSAGE_ERROR "program exited with status %d\n",
+                status);
     }
     wait_for_serial_drain();
 

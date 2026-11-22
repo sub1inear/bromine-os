@@ -9,23 +9,29 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "system/messages.h"
 #include "system/port.h"
 #include "system/system_daemon.h"
 #include "v5_api.h"
+
+#define ERROR_SCREEN_LINE 2
+
+static const char scheduler_error[] =
+    MESSAGE_FATAL "failed to start the scheduler";
 
 __attribute__((constructor(102))) static void kernel_initialize(void)
 {
     rtos_initialize();
     system_daemon_initialize();
-    hot_table_install();
+    hot_initialize();
 }
 
 int main(void)
 {
     vTaskStartScheduler();
 
-    vexDisplayPrintf(10, 60, 1, "failed to start scheduler\n");
-    printf("Failed to start Scheduler\n");
+    vexDisplayString(ERROR_SCREEN_LINE, "%s", scheduler_error);
+    fprintf(stderr, "%s\n", scheduler_error);
     for (;;)
     {
     }

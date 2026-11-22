@@ -27,6 +27,8 @@ extern "C"
 #define queue_t pros::c::queue_t
 #endif
 
+#define KDBG_FILENO 3
+
 typedef StackType_t task_stack_t;
 typedef StaticTask_t static_task_s_t;
 typedef StaticSemaphore_t static_sem_s_t;

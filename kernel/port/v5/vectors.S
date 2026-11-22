@@ -7,11 +7,19 @@
     .syntax unified
     .arm
 
+    .equ PSR_THUMB, 0x20
+    .equ ARM_INSTRUCTION_SIZE, 4
+    .equ THUMB_INSTRUCTION_SIZE, 2
+    .equ PREFETCH_ABORT_LR_OFFSET, 4
+    .equ DATA_ABORT_LR_OFFSET, 8
+    .equ FIQ_LR_OFFSET, 4
+    .equ FAULT_STACK_SIZE, 0x2000
+
     .section .freertos_vectors, "ax"
     .align 5
     .global _freertos_vector_table
 _freertos_vector_table:
-    ldr pc, boot_address
+    ldr pc, reset_address
     b undefined_instruction_handler
     ldr pc, swi_address
     b prefetch_abort_handler
@@ -33,16 +41,16 @@ fiq_handler:
     vpop {d16-d31}
     vpop {d0-d7}
     ldmia sp!, {r0-r3, r12, lr}
-    subs pc, lr, #4
+    subs pc, lr, #FIQ_LR_OFFSET
 
-boot_address:
+reset_address:
     .word vexSystemBoot
 swi_address:
     .word FreeRTOS_SWI_Handler
 irq_address:
     .word FreeRTOS_IRQ_Handler
 
-    .macro enter_fault
+    .macro save_fault_registers
     dsb
     ldr sp, =fault_stack_top
     push {r0-r12}
@@ -56,25 +64,25 @@ irq_address:
     mov r0, sp
     ldr r1, =\name
     bic sp, sp, #7
-    bl fatal_exception
+    bl exception_report
     b .
     .endm
 
 undefined_instruction_handler:
-    enter_fault
-    tst r0, #0x20
-    subeq lr, lr, #4
-    subne lr, lr, #2
+    save_fault_registers
+    tst r0, #PSR_THUMB
+    subeq lr, lr, #ARM_INSTRUCTION_SIZE
+    subne lr, lr, #THUMB_INSTRUCTION_SIZE
     report_fault undefined_instruction_name
 
 prefetch_abort_handler:
-    enter_fault
-    sub lr, lr, #4
+    save_fault_registers
+    sub lr, lr, #PREFETCH_ABORT_LR_OFFSET
     report_fault prefetch_abort_name
 
 data_abort_handler:
-    enter_fault
-    sub lr, lr, #8
+    save_fault_registers
+    sub lr, lr, #DATA_ABORT_LR_OFFSET
     report_fault data_abort_name
 
     .ltorg
@@ -90,16 +98,16 @@ vPortInstallFreeRTOSVectorTable:
     bx lr
     .size vPortInstallFreeRTOSVectorTable, . - vPortInstallFreeRTOSVectorTable
 
-    .section .rodata.fault_names, "a"
+    .section .rodata.exception_names, "a"
 undefined_instruction_name:
-    .asciz "UNDEFINED INSTRUCTION EXCEPTION"
+    .asciz "undefined instruction"
 prefetch_abort_name:
-    .asciz "PREFETCH ABORT EXCEPTION"
+    .asciz "prefetch abort"
 data_abort_name:
-    .asciz "DATA ABORT EXCEPTION"
+    .asciz "data abort"
 
     .bss
     .align 3
 fault_stack:
-    .space 0x2000
+    .space FAULT_STACK_SIZE
 fault_stack_top:
