@@ -7,12 +7,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "devices/port.h"
+#include "devices/registry.h"
 #include "kapi.h"
 #include "system/dev/ser.h"
 #include "system/system_daemon.h"
 #include "system/user_functions.h"
 #include "v5_api.h"
-#include "vdml/vdml.h"
 
 #define DAEMON_NAME "PROS System Daemon"
 #define DAEMON_PRIORITY (TASK_PRIORITY_MAX - 2)
@@ -80,13 +81,13 @@ static void stop_competition_task(void)
 
 static void run_background_operations(void)
 {
-    port_mutex_take_all();
+    port_lock_all();
     ser_output_flush();
     rtos_suspend_all();
     vexBackgroundProcessing();
     rtos_resume_all();
-    vdml_background_processing();
-    port_mutex_give_all();
+    registry_update();
+    port_unlock_all();
 }
 
 static bool select_mode(uint32_t previous, uint32_t status,
@@ -122,9 +123,9 @@ static bool select_mode(uint32_t previous, uint32_t status,
 
 static void run_initialize(void)
 {
-    port_mutex_take_all();
+    port_lock_all();
     task_delay(STARTUP_DELAY_MS);
-    port_mutex_give_all();
+    port_unlock_all();
 
     start_competition_task(INITIALIZE_NAME, user_initialize);
     while (!task_notify_take(true, DAEMON_PERIOD_MS))

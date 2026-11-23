@@ -9,6 +9,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "devices/port.h"
+#include "devices/registry.h"
 #include "system/messages.h"
 #include "system/port.h"
 #include "system/system_daemon.h"
@@ -22,6 +24,8 @@ static const char scheduler_error[] =
 __attribute__((constructor(102))) static void kernel_initialize(void)
 {
     rtos_initialize();
+    port_lock_initialize();
+    registry_initialize();
     system_daemon_initialize();
     hot_initialize();
 }

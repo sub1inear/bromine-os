@@ -569,9 +569,9 @@ void queue_reset(queue_t queue);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (0-20), or a
- * a different device than specified is plugged in.
- * EADDRINUSE - The port is already registered to another device.
+ * ENXIO - The given value is not within the range of V5 ports (0-20).
+ * EADDRINUSE - The port is already registered to another device, or a
+ * different device than specified is plugged in.
  *
  * \param port
  *        The port number to register the device
