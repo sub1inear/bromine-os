@@ -24,6 +24,7 @@ extern "C"
 typedef bool (*smart_port_ready_fn_t)(V5_DeviceT device);
 
 V5_DeviceT smart_port_claim(uint8_t index, v5_device_e_t type);
+V5_DeviceT smart_port_claim_unchecked(uint8_t index);
 void smart_port_release(uint8_t index);
 V5_DeviceT smart_port_wait(uint8_t index, v5_device_e_t type, V5_DeviceT device,
                            smart_port_ready_fn_t ready, uint32_t *elapsed_ms,

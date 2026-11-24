@@ -10,6 +10,7 @@
 #include "devices/registry.h"
 #include "devices/smart_port.h"
 #include "pros/rtos.h"
+#include "v5_api.h"
 
 V5_DeviceT smart_port_claim(uint8_t index, v5_device_e_t type)
 {
@@ -23,6 +24,20 @@ V5_DeviceT smart_port_claim(uint8_t index, v5_device_e_t type)
         return NULL;
     }
     return registry_get_device(index);
+}
+
+V5_DeviceT smart_port_claim_unchecked(uint8_t index)
+{
+    if (index >= SMART_PORT_COUNT)
+    {
+        errno = ENXIO;
+        return NULL;
+    }
+    if (!port_lock(index))
+    {
+        return NULL;
+    }
+    return vexDeviceGetByIndex(index);
 }
 
 void smart_port_release(uint8_t index) { port_unlock(index); }
