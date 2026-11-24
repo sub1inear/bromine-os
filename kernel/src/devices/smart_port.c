@@ -4,9 +4,12 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-#include "devices/smart_port.h"
+#include <errno.h>
+
 #include "devices/port.h"
 #include "devices/registry.h"
+#include "devices/smart_port.h"
+#include "pros/rtos.h"
 
 V5_DeviceT smart_port_claim(uint8_t index, v5_device_e_t type)
 {
@@ -23,3 +26,26 @@ V5_DeviceT smart_port_claim(uint8_t index, v5_device_e_t type)
 }
 
 void smart_port_release(uint8_t index) { port_unlock(index); }
+
+V5_DeviceT smart_port_wait(uint8_t index, v5_device_e_t type, V5_DeviceT device,
+                           smart_port_ready_fn_t ready, uint32_t *elapsed_ms,
+                           uint32_t timeout_ms)
+{
+    while (!ready(device))
+    {
+        smart_port_release(index);
+        if (*elapsed_ms >= timeout_ms)
+        {
+            errno = EAGAIN;
+            return NULL;
+        }
+        task_delay(SMART_PORT_POLL_MS);
+        *elapsed_ms += SMART_PORT_POLL_MS;
+        device = smart_port_claim(index, type);
+        if (device == NULL)
+        {
+            return NULL;
+        }
+    }
+    return device;
+}

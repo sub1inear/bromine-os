@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdlib>
 
+#include "devices/device_list.hpp"
 #include "pros/error.h"
 #include "pros/motors.hpp"
 
@@ -463,12 +464,7 @@ std::int8_t Motor::size(void) const { return 1; }
 
 std::vector<Motor> Motor::get_all_devices()
 {
-    std::vector<Motor> motors;
-    for (const Device &device : Device::get_all_devices(DeviceType::motor))
-    {
-        motors.push_back(device);
-    }
-    return motors;
+    return devices::all_of_type<Motor>(DeviceType::motor);
 }
 
 std::int8_t Motor::get_port(const std::uint8_t index) const
