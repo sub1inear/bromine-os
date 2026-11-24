@@ -8,14 +8,10 @@
 
 #include "devices/port.h"
 #include "kapi.h"
+#include "rtos/scheduler.h"
 
 static static_sem_s_t lock_buffers[PORT_INDEX_COUNT];
 static mutex_t locks[PORT_INDEX_COUNT];
-
-static bool scheduler_running(void)
-{
-    return xTaskGetSchedulerState() == taskSCHEDULER_RUNNING;
-}
 
 void port_lock_initialize(void)
 {
@@ -32,7 +28,7 @@ bool port_lock(uint8_t index)
         errno = ENXIO;
         return false;
     }
-    if (scheduler_running() && !mutex_take(locks[index], TIMEOUT_MAX))
+    if (scheduler_is_running() && !mutex_take(locks[index], TIMEOUT_MAX))
     {
         errno = EACCES;
         return false;
@@ -42,7 +38,7 @@ bool port_lock(uint8_t index)
 
 void port_unlock(uint8_t index)
 {
-    if (index < PORT_INDEX_COUNT && scheduler_running())
+    if (index < PORT_INDEX_COUNT && scheduler_is_running())
     {
         mutex_give(locks[index]);
     }
