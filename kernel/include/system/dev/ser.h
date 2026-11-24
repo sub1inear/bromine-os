@@ -7,6 +7,9 @@
 #ifndef SYSTEM_DEV_SER_H
 #define SYSTEM_DEV_SER_H
 
+#include <stdbool.h>
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -15,7 +18,11 @@ extern "C"
 #define SER_USB_CHANNEL 1
 #define SER_USB_BUFFER_SIZE 2048
 
+void ser_initialize(void);
 void ser_output_flush(void);
+
+void ser_daemon_initialize(void);
+bool ser_input_read(uint8_t *byte, uint32_t timeout);
 
 #ifdef __cplusplus
 }

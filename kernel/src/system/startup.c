@@ -11,6 +11,9 @@
 
 #include "devices/port.h"
 #include "devices/registry.h"
+#include "system/dev/dev.h"
+#include "system/dev/ser.h"
+#include "system/dev/usd.h"
 #include "system/messages.h"
 #include "system/port.h"
 #include "system/system_daemon.h"
@@ -24,6 +27,10 @@ static const char scheduler_error[] =
 __attribute__((constructor(102))) static void kernel_initialize(void)
 {
     rtos_initialize();
+    ser_initialize();
+    usd_initialize();
+    dev_initialize();
+    ser_daemon_initialize();
     port_lock_initialize();
     registry_initialize();
     system_daemon_initialize();

@@ -100,10 +100,108 @@ void _exit(int status)
     }
 }
 
+static int unsupported(void)
+{
+    errno = ENOSYS;
+    return -1;
+}
+
 int getentropy(void *buffer, size_t length)
 {
     (void)buffer;
     (void)length;
-    errno = ENOSYS;
-    return -1;
+    return unsupported();
+}
+
+int _stat(const char *path, struct stat *stat)
+{
+    (void)path;
+    (void)stat;
+    return unsupported();
+}
+
+int _link(const char *existing, const char *link)
+{
+    (void)existing;
+    (void)link;
+    return unsupported();
+}
+
+int _unlink(const char *path)
+{
+    (void)path;
+    return unsupported();
+}
+
+int symlink(const char *target, const char *link)
+{
+    (void)target;
+    (void)link;
+    return unsupported();
+}
+
+ssize_t readlink(const char *path, char *buffer, size_t length)
+{
+    (void)path;
+    (void)buffer;
+    (void)length;
+    return unsupported();
+}
+
+int truncate(const char *path, off_t length)
+{
+    (void)path;
+    (void)length;
+    return unsupported();
+}
+
+int mkdir(const char *path, mode_t mode)
+{
+    (void)path;
+    (void)mode;
+    return unsupported();
+}
+
+int chdir(const char *path)
+{
+    (void)path;
+    return unsupported();
+}
+
+char *getcwd(char *buffer, size_t length)
+{
+    (void)buffer;
+    (void)length;
+    unsupported();
+    return NULL;
+}
+
+int chmod(const char *path, mode_t mode)
+{
+    (void)path;
+    (void)mode;
+    return unsupported();
+}
+
+int fchmod(int file, mode_t mode)
+{
+    (void)file;
+    (void)mode;
+    return unsupported();
+}
+
+int fchmodat(int directory, const char *path, mode_t mode, int flags)
+{
+    (void)directory;
+    (void)path;
+    (void)mode;
+    (void)flags;
+    return unsupported();
+}
+
+long pathconf(const char *path, int name)
+{
+    (void)path;
+    (void)name;
+    return unsupported();
 }

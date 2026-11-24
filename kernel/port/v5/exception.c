@@ -84,6 +84,7 @@ __attribute__((noreturn)) void
 exception_report(const struct exception_frame *frame, const char *name)
 {
     taskDISABLE_INTERRUPTS();
+    vTaskSuspendAll();
 
     struct fault_report report = {.name = name};
     copy_registers(frame, &report);
