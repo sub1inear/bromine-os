@@ -1,0 +1,69 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*\+bromine.*'
+
+permissions:
+  contents: read
+
+jobs:
+  newlib:
+    uses: ./.github/workflows/newlib.yml
+
+  template:
+    needs: newlib
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Check version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "$(cat kernel/version)"
+
+      - uses: ./.github/actions/arm-toolchain
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: newlib-${{ env.ARM_RELEASE }}
+          path: ${{ runner.temp }}/newlib
+
+      - name: Install newlib
+        run: |
+          (cd "$RUNNER_TEMP/newlib" && sha256sum -c SHA256SUMS)
+          cp "$RUNNER_TEMP/newlib/libc.a" "$RUNNER_TEMP/newlib/libm.a" kernel/firmware/
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install pros-cli
+        run: |
+          pip install pros-cli==3.5.6
+          pros --use-analytics=False
+
+      - name: Build template
+        run: make -C kernel template
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kernel-template
+          path: kernel/template/*.zip
+          if-no-files-found: error
+
+      - name: Create draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" kernel/template/*.zip

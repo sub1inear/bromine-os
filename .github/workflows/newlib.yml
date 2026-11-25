@@ -12,11 +12,9 @@ name: newlib
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 env:
-  ARM_RELEASE: 14.3.rel1
-  ARM_URL: https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1
-  TOOLCHAIN_SHA256: 8f6903f8ceb084d9227b9ef991490413014d991874a1e34074443c2a72b14dbd
   SOURCE_SHA256: d8676291e48029ba8814037a8c5daa30728e406d0a1ba89f1081470af9175d69
   NEWLIB_CONFIGURE: >-
     --disable-newlib-supplied-syscalls
@@ -33,25 +31,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - name: Install packages
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y texinfo
-
-      - name: Download toolchain and sources
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSL -o toolchain.tar.xz "$ARM_URL/binrel/arm-gnu-toolchain-$ARM_RELEASE-x86_64-arm-none-eabi.tar.xz"
-          curl -fsSL -o source.tar.xz "$ARM_URL/srcrel/arm-gnu-toolchain-src-snapshot-$ARM_RELEASE.tar.xz"
-          echo "$TOOLCHAIN_SHA256  toolchain.tar.xz" | sha256sum -c
-          echo "$SOURCE_SHA256  source.tar.xz" | sha256sum -c
-          mkdir -p toolchain src
-          tar -xJf toolchain.tar.xz -C toolchain --strip-components=1
-          tar -xJf source.tar.xz -C src ./newlib-cygwin
-          rm toolchain.tar.xz source.tar.xz
-          echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/arm-toolchain
 
       - name: Select multilib
         run: |
@@ -61,9 +43,33 @@ jobs:
           test -n "$opts"
           echo "MULTILIB_DIR=$dir" >> "$GITHUB_ENV"
           echo "MULTILIB_FLAGS=$opts" >> "$GITHUB_ENV"
+          echo "MULTILIB_KEY=$(echo "$dir:$opts" | sha256sum | cut -c1-16)" >> "$GITHUB_ENV"
           echo "$dir:$opts"
 
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/out
+          key: newlib-${{ env.ARM_RELEASE }}-${{ env.MULTILIB_KEY }}-${{ hashFiles('.github/workflows/newlib.yml', '.github/actions/arm-toolchain/action.yml') }}
+
+      - name: Install packages
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texinfo
+
+      - name: Download sources
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o source.tar.xz "$ARM_URL/srcrel/arm-gnu-toolchain-src-snapshot-$ARM_RELEASE.tar.xz"
+          echo "$SOURCE_SHA256  source.tar.xz" | sha256sum -c
+          mkdir -p src
+          tar -xJf source.tar.xz -C src ./newlib-cygwin
+          rm source.tar.xz
+
       - name: Build newlib
+        if: steps.cache.outputs.cache-hit != 'true'
         working-directory: ${{ runner.temp }}
         run: |
           mkdir -p build
@@ -75,6 +81,7 @@ jobs:
           make install
 
       - name: Strip
+        if: steps.cache.outputs.cache-hit != 'true'
         working-directory: ${{ runner.temp }}
         run: |
           mkdir -p out
@@ -89,6 +96,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           stock="toolchain/arm-none-eabi/lib/$MULTILIB_DIR"
+          (cd out && sha256sum -c SHA256SUMS)
           for lib in libc.a libm.a; do
             diff <(arm-none-eabi-ar t "$stock/$lib" | sort) <(arm-none-eabi-ar t "out/$lib" | sort)
             for archive in "$stock/$lib" "out/$lib"; do
@@ -96,7 +104,7 @@ jobs:
             done
           done
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: newlib-${{ env.ARM_RELEASE }}
           path: ${{ runner.temp }}/out/
