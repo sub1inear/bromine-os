@@ -96,7 +96,7 @@ jobs:
             done
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: newlib-${{ env.ARM_RELEASE }}
           path: ${{ runner.temp }}/out/
