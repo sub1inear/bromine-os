@@ -60,6 +60,13 @@ EXTRA_LIB_DEPS=$(SDK_OBJ) $(RTOS_OBJ) $(PORT_OBJ)
 ################################################################################
 ################################################################################
 ########## Nothing below this line should be edited by typical users ###########
+ifneq ($(filter template,$(MAKECMDGOALS)),)
+.PHONY: $(MAKECMDGOALS)
+$(firstword $(MAKECMDGOALS)):
+	@+$(MAKE) --no-print-directory $(patsubst template,kernel-template,$(MAKECMDGOALS))
+$(filter-out $(firstword $(MAKECMDGOALS)),$(MAKECMDGOALS)):
+	@:
+else
 -include ./common.mk
 
 $(BINDIR)/sdk/%.c.o: $(SDKDIR)/src/%.c
@@ -92,7 +99,8 @@ CREATE_TEMPLATE_ARGS+=--user "src/main.{cpp,c,cc}" --user "include/main.{hpp,h,h
 CREATE_TEMPLATE_ARGS+=--target v5
 CREATE_TEMPLATE_ARGS+=--output bin/monolith.bin --cold_output bin/cold.package.bin --hot_output bin/hot.package.bin --cold_addr 58720256 --hot_addr 125829120
 
-template:: clean-template library $(FWDIR)/libc.a $(FWDIR)/libm.a
+.PHONY: kernel-template
+kernel-template: clean-template library $(FWDIR)/libc.a $(FWDIR)/libm.a
 	$(VV)mkdir -p $(TEMPLATE_DIR)
 	@echo "Moving template files to $(TEMPLATE_DIR)"
 	$Dfor file in $(TEMPLATE_FILES); do mkdir -p "$(TEMPLATE_DIR)/$$(dirname "$$file")" && cp "$$file" "$(TEMPLATE_DIR)/$$file" || exit 1; done
@@ -102,3 +110,4 @@ template:: clean-template library $(FWDIR)/libc.a $(FWDIR)/libm.a
 	$Dmv $(TEMPLATE_DIR)/template-gitignore $(TEMPLATE_DIR)/.gitignore
 	@echo "Creating template"
 	$D$(PROS_CLI) c create-template $(TEMPLATE_DIR) kernel $(VERSION) $(CREATE_TEMPLATE_ARGS)
+endif
