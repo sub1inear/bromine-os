@@ -27,17 +27,13 @@ env:
     --enable-newlib-register-fini
     --enable-newlib-mb
   CFLAGS_FOR_TARGET: -g -O2 -ffunction-sections -fdata-sections -funwind-tables
-  STRIP_SECTIONS: >-
-    -R .comment -R .note -R .debug_info -R .debug_aranges -R .debug_pubnames
-    -R .debug_pubtypes -R .debug_abbrev -R .debug_line -R .debug_str
-    -R .debug_ranges -R .debug_loc
 
 jobs:
   newlib:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install packages
         run: |
@@ -84,7 +80,7 @@ jobs:
           mkdir -p out
           for lib in libc.a libm.a; do
             cp "install/arm-none-eabi/lib/$lib" "out/$lib"
-            arm-none-eabi-objcopy $STRIP_SECTIONS "out/$lib"
+            arm-none-eabi-objcopy -R .comment -R '.note*' -R '.debug_*' -R '!.debug_frame' "out/$lib"
           done
           cp src/newlib-cygwin/COPYING.NEWLIB src/newlib-cygwin/COPYING.LIBGLOSS out/
           (cd out && sha256sum libc.a libm.a > SHA256SUMS)
