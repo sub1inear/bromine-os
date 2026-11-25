@@ -1,0 +1,107 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+###############################################################################
+#
+# This pipeline builds newlib with the same flags as the official toolchain,
+# but adds -funwind-tables so we can have proper unwind info inside libc
+#
+###############################################################################
+name: newlib
+
+on:
+  workflow_dispatch:
+
+env:
+  ARM_RELEASE: 14.3.rel1
+  ARM_URL: https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1
+  TOOLCHAIN_SHA256: 8f6903f8ceb084d9227b9ef991490413014d991874a1e34074443c2a72b14dbd
+  SOURCE_SHA256: d8676291e48029ba8814037a8c5daa30728e406d0a1ba89f1081470af9175d69
+  NEWLIB_CONFIGURE: >-
+    --disable-newlib-supplied-syscalls
+    --enable-newlib-retargetable-locking
+    --enable-newlib-reent-check-verify
+    --enable-newlib-io-long-long
+    --enable-newlib-io-c99-formats
+    --enable-newlib-register-fini
+    --enable-newlib-mb
+  CFLAGS_FOR_TARGET: -g -O2 -ffunction-sections -fdata-sections -funwind-tables
+  STRIP_SECTIONS: >-
+    -R .comment -R .note -R .debug_info -R .debug_aranges -R .debug_pubnames
+    -R .debug_pubtypes -R .debug_abbrev -R .debug_line -R .debug_str
+    -R .debug_ranges -R .debug_loc
+
+jobs:
+  newlib:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texinfo
+
+      - name: Download toolchain and sources
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o toolchain.tar.xz "$ARM_URL/binrel/arm-gnu-toolchain-$ARM_RELEASE-x86_64-arm-none-eabi.tar.xz"
+          curl -fsSL -o source.tar.xz "$ARM_URL/srcrel/arm-gnu-toolchain-src-snapshot-$ARM_RELEASE.tar.xz"
+          echo "$TOOLCHAIN_SHA256  toolchain.tar.xz" | sha256sum -c
+          echo "$SOURCE_SHA256  source.tar.xz" | sha256sum -c
+          mkdir -p toolchain src
+          tar -xJf toolchain.tar.xz -C toolchain --strip-components=1
+          tar -xJf source.tar.xz -C src ./newlib-cygwin
+          rm toolchain.tar.xz source.tar.xz
+          echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
+
+      - name: Select multilib
+        run: |
+          mflags="$(sed -n 's/^MFLAGS=//p' kernel/common.mk)"
+          dir="$(arm-none-eabi-gcc $mflags -print-multi-directory)"
+          opts="$(arm-none-eabi-gcc -print-multi-lib | sed -n "s|^$dir;||p" | sed 's/@/ -/g')"
+          test -n "$opts"
+          echo "MULTILIB_DIR=$dir" >> "$GITHUB_ENV"
+          echo "MULTILIB_FLAGS=$opts" >> "$GITHUB_ENV"
+          echo "$dir:$opts"
+
+      - name: Build newlib
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p build
+          cd build
+          ../src/newlib-cygwin/configure --target=arm-none-eabi --prefix="$RUNNER_TEMP/install" \
+            --disable-multilib $NEWLIB_CONFIGURE \
+            CFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET $MULTILIB_FLAGS"
+          make -j"$(nproc)"
+          make install
+
+      - name: Strip
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p out
+          for lib in libc.a libm.a; do
+            cp "install/arm-none-eabi/lib/$lib" "out/$lib"
+            arm-none-eabi-objcopy $STRIP_SECTIONS "out/$lib"
+          done
+          cp src/newlib-cygwin/COPYING.NEWLIB src/newlib-cygwin/COPYING.LIBGLOSS out/
+          (cd out && sha256sum libc.a libm.a > SHA256SUMS)
+
+      - name: Compare with the toolchain's copies
+        working-directory: ${{ runner.temp }}
+        run: |
+          stock="toolchain/arm-none-eabi/lib/$MULTILIB_DIR"
+          for lib in libc.a libm.a; do
+            diff <(arm-none-eabi-ar t "$stock/$lib" | sort) <(arm-none-eabi-ar t "out/$lib" | sort)
+            for archive in "$stock/$lib" "out/$lib"; do
+              echo "$archive: $(arm-none-eabi-objdump -h "$archive" | grep -c ' \.ARM\.exidx') .ARM.exidx sections"
+            done
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newlib-${{ env.ARM_RELEASE }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: error
