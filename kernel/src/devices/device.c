@@ -6,7 +6,7 @@
 
 #include "pros/device.h"
 #include "devices/port.h"
-#include "pros/apix.h"
+#include "devices/registry.h"
 
 v5_device_e_t get_plugged_type(uint8_t port)
 {
@@ -15,7 +15,7 @@ v5_device_e_t get_plugged_type(uint8_t port)
     {
         return E_DEVICE_UNDEFINED;
     }
-    v5_device_e_t type = registry_get_plugged_type(index);
+    v5_device_e_t type = registry_get_plugged(index);
     port_unlock(index);
     return type;
 }

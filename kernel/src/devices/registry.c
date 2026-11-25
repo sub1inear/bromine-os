@@ -23,14 +23,19 @@ static struct binding bindings[SMART_PORT_COUNT];
 static V5_DeviceType plugged_types[V5_MAX_DEVICE_PORTS];
 static uint32_t reported_ports;
 
-static bool is_smart_port(uint8_t index)
+static bool in_range(uint8_t index, uint8_t count)
 {
-    if (index >= SMART_PORT_COUNT)
+    if (index >= count)
     {
         errno = ENXIO;
         return false;
     }
     return true;
+}
+
+static bool is_user_port(uint8_t index)
+{
+    return in_range(index, SMART_PORT_USER_COUNT);
 }
 
 static v5_device_e_t plugged_type(uint8_t index)
@@ -70,7 +75,7 @@ void registry_update(void) { vexDeviceGetStatus(plugged_types); }
 
 int registry_bind_port(uint8_t port, v5_device_e_t device_type)
 {
-    if (!is_smart_port(port))
+    if (!is_user_port(port))
     {
         return PROS_ERR;
     }
@@ -87,7 +92,7 @@ int registry_bind_port(uint8_t port, v5_device_e_t device_type)
 
 int registry_unbind_port(uint8_t port)
 {
-    if (!is_smart_port(port))
+    if (!is_user_port(port))
     {
         return PROS_ERR;
     }
@@ -97,7 +102,7 @@ int registry_unbind_port(uint8_t port)
 
 v5_device_e_t registry_get_bound_type(uint8_t port)
 {
-    if (!is_smart_port(port))
+    if (!is_user_port(port))
     {
         return E_DEVICE_UNDEFINED;
     }
@@ -106,7 +111,7 @@ v5_device_e_t registry_get_bound_type(uint8_t port)
 
 v5_device_e_t registry_get_plugged_type(uint8_t port)
 {
-    if (!is_smart_port(port))
+    if (!is_user_port(port))
     {
         return E_DEVICE_UNDEFINED;
     }
@@ -115,7 +120,7 @@ v5_device_e_t registry_get_plugged_type(uint8_t port)
 
 bool registry_check_binding(uint8_t index, v5_device_e_t expected)
 {
-    if (!is_smart_port(index))
+    if (!in_range(index, SMART_PORT_COUNT))
     {
         return false;
     }
@@ -148,3 +153,8 @@ bool registry_check_binding(uint8_t index, v5_device_e_t expected)
 }
 
 V5_DeviceT registry_get_device(uint8_t index) { return bindings[index].device; }
+
+v5_device_e_t registry_get_plugged(uint8_t index)
+{
+    return plugged_type(index);
+}

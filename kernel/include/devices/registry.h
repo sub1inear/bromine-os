@@ -13,6 +13,8 @@
 #include "pros/apix.h"
 #include "v5_apitypes.h"
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -23,10 +25,13 @@ void registry_initialize(void);
 void registry_update(void);
 bool registry_check_binding(uint8_t index, v5_device_e_t expected);
 V5_DeviceT registry_get_device(uint8_t index);
+v5_device_e_t registry_get_plugged(uint8_t index);
 
 #ifdef __cplusplus
 #undef v5_device_e_t
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif
