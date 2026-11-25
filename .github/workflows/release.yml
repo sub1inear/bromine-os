@@ -50,8 +50,9 @@ jobs:
 
       - name: Install pros-cli
         run: |
-          pip install pros-cli==3.5.6 'sentry-sdk<3'
+          pip install pros-cli==3.5.6 'sentry-sdk<3' 'setuptools<81'
           pros --use-analytics=False
+          pros --version | grep -Fx 'pros, version 3.5.6'
 
       - name: Build template
         run: make -C kernel template
