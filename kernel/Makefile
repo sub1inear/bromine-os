@@ -61,11 +61,8 @@ EXTRA_LIB_DEPS=$(SDK_OBJ) $(RTOS_OBJ) $(PORT_OBJ)
 ################################################################################
 ########## Nothing below this line should be edited by typical users ###########
 ifneq ($(filter template,$(MAKECMDGOALS)),)
-.PHONY: $(MAKECMDGOALS)
-$(firstword $(MAKECMDGOALS)):
-	@+$(MAKE) --no-print-directory $(patsubst template,kernel-template,$(MAKECMDGOALS))
-$(filter-out $(firstword $(MAKECMDGOALS)),$(MAKECMDGOALS)):
-	@:
+TEMPLATE_GOAL=kernel-template
+include $(ROOT)/template-goal.mk
 else
 -include ./common.mk
 
