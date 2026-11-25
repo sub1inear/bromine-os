@@ -7,6 +7,8 @@
 #ifndef SYSTEM_USER_FUNCTIONS_H
 #define SYSTEM_USER_FUNCTIONS_H
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -27,5 +29,7 @@ void user_cpp_disabled(void);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

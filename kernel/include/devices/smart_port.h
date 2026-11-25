@@ -13,6 +13,8 @@
 #include "pros/device.h"
 #include "v5_apitypes.h"
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -39,5 +41,7 @@ static inline uint32_t smart_port_data_rate(uint32_t rate, uint32_t step)
 #undef v5_device_e_t
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

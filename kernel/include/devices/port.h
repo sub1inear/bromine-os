@@ -12,6 +12,8 @@
 
 #include "v5_apitypes.h"
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -34,5 +36,7 @@ void port_unlock_all(void);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

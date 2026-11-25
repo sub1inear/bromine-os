@@ -7,6 +7,8 @@
 #ifndef SYSTEM_DEV_DEV_H
 #define SYSTEM_DEV_DEV_H
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -17,5 +19,7 @@ void dev_initialize(void);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

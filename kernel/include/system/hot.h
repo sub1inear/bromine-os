@@ -7,6 +7,8 @@
 #ifndef SYSTEM_HOT_H
 #define SYSTEM_HOT_H
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -38,5 +40,7 @@ extern struct hot_table hot_table;
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

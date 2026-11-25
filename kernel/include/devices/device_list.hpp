@@ -16,6 +16,8 @@
 #include "pros/device.hpp"
 #include "pros/error.h"
 
+#pragma GCC visibility push(hidden)
+
 namespace devices
 {
 
@@ -47,5 +49,7 @@ inline std::uint8_t next_bound_port(pros::c::v5_device_e_t type,
 }
 
 } // namespace devices
+
+#pragma GCC visibility pop
 
 #endif

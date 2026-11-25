@@ -4,7 +4,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-__attribute__((visibility("hidden"))) void *__dso_handle = &__dso_handle;
+void *__dso_handle = &__dso_handle;
 
 void _init(void) {}
 

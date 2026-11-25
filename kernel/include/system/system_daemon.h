@@ -7,6 +7,8 @@
 #ifndef SYSTEM_SYSTEM_DAEMON_H
 #define SYSTEM_SYSTEM_DAEMON_H
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -17,5 +19,7 @@ void system_daemon_initialize(void);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

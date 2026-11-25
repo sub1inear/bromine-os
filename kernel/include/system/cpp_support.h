@@ -12,7 +12,9 @@ extern "C"
 {
 #endif
 
+#pragma GCC visibility push(hidden)
 void task_fn_wrapper(void (*function)(void *), void *parameters);
+#pragma GCC visibility pop
 
 void cpp_initialize(void);
 void cpp_competition_initialize(void);

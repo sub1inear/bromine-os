@@ -9,6 +9,8 @@
 
 #include "v5_api.h"
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -20,5 +22,7 @@ int usd_errno(FRESULT result);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

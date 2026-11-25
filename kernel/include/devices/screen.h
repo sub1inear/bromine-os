@@ -7,7 +7,10 @@
 #ifndef DEVICES_SCREEN_H
 #define DEVICES_SCREEN_H
 
+#pragma GCC visibility push(hidden)
 void screen_initialize(void);
+#pragma GCC visibility pop
+
 void display_initialize(void);
 
 #endif

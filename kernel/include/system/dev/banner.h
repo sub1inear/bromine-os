@@ -7,6 +7,8 @@
 #ifndef SYSTEM_DEV_BANNER_H
 #define SYSTEM_DEV_BANNER_H
 
+#pragma GCC visibility push(hidden)
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -18,5 +20,7 @@ void banner_print_large(void);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma GCC visibility pop
 
 #endif

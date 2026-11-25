@@ -80,7 +80,7 @@ static void record_trace(struct fault_report *report)
     }
 }
 
-__attribute__((noreturn)) void
+__attribute__((noreturn, visibility("hidden"))) void
 exception_report(const struct exception_frame *frame, const char *name)
 {
     taskDISABLE_INTERRUPTS();

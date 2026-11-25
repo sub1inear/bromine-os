@@ -17,7 +17,7 @@ struct code_signature
     uint32_t reserved[4];
 };
 
-__attribute__((section(".boot_data"), used))
+__attribute__((section(".boot_data"), used, visibility("hidden")))
 const struct code_signature boot_code_signature = {
     .signature =
         {
@@ -40,7 +40,7 @@ static void initialize_stdio(void)
     }
 }
 
-__attribute__((noreturn)) void boot_main(void)
+__attribute__((noreturn, visibility("hidden"))) void boot_main(void)
 {
     sections_clear_bss();
     initialize_stdio();
