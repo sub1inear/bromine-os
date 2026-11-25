@@ -26,6 +26,7 @@ SECTIONS
    *(.glue_7t)
    *(.vfp11_veneer)
    *(.ARM.extab)
+   *(.ARM.extab.*)
    *(.gnu.linkonce.armextab.*)
 } > RAM
 
