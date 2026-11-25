@@ -84,7 +84,7 @@ static void run_background_operations(void)
     port_lock_all();
     ser_output_flush();
     rtos_suspend_all();
-    vexBackgroundProcessing();
+    vexTasksRun();
     rtos_resume_all();
     registry_update();
     port_unlock_all();
