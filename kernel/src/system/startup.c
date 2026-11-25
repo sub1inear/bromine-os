@@ -11,6 +11,7 @@
 
 #include "devices/port.h"
 #include "devices/registry.h"
+#include "devices/screen.h"
 #include "system/dev/dev.h"
 #include "system/dev/ser.h"
 #include "system/dev/usd.h"
@@ -33,6 +34,8 @@ __attribute__((constructor(102))) static void kernel_initialize(void)
     ser_daemon_initialize();
     port_lock_initialize();
     registry_initialize();
+    screen_initialize();
+    display_initialize();
     system_daemon_initialize();
     hot_initialize();
 }
