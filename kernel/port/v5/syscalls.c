@@ -17,8 +17,6 @@
 #include "system/vfs.h"
 #include "v5_api.h"
 
-#define EXIT_FLUSH_TIMEOUT_US 50000
-
 extern uint8_t _heap_start[], _heap_end[];
 
 static uint8_t *heap_top = _heap_start;
@@ -71,16 +69,6 @@ int _kill(pid_t pid, int signal)
     return -1;
 }
 
-static void wait_for_serial_drain(void)
-{
-    uint64_t start = vexSystemHighResTimeGet();
-    while (vexSerialWriteFree(SER_USB_CHANNEL) != SER_USB_BUFFER_SIZE &&
-           vexSystemHighResTimeGet() - start < EXIT_FLUSH_TIMEOUT_US)
-    {
-        vexBackgroundProcessing();
-    }
-}
-
 void _exit(int status)
 {
     fflush(NULL);
@@ -91,12 +79,12 @@ void _exit(int status)
         dprintf(KDBG_FILENO, MESSAGE_ERROR "program exited with status %d\n",
                 status);
     }
-    wait_for_serial_drain();
+    ser_output_drain();
 
     vexSystemExitRequest();
     for (;;)
     {
-        vexBackgroundProcessing();
+        vexTasksRun();
     }
 }
 

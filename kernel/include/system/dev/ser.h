@@ -8,6 +8,7 @@
 #define SYSTEM_DEV_SER_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #pragma GCC visibility push(hidden)
@@ -22,6 +23,8 @@ extern "C"
 
 void ser_initialize(void);
 void ser_output_flush(void);
+void ser_output_drain(void);
+void ser_fatal_write(const char *text, size_t length);
 
 void ser_daemon_initialize(void);
 bool ser_input_read(uint8_t *byte, uint32_t timeout);

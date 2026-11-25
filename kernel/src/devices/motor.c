@@ -8,6 +8,9 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "devices/motor.h"
+#include "devices/port.h"
+#include "devices/registry.h"
 #include "devices/smart_port.h"
 #include "pros/error.h"
 #include "pros/motors.h"
@@ -106,6 +109,17 @@ int32_t motor_move_velocity(int8_t port, int32_t velocity)
     vexDeviceMotorVelocitySet(motor.device, directed(&motor, velocity));
     motor_release(&motor);
     return PROS_SUCCESS;
+}
+
+void motor_stop_all(void)
+{
+    for (uint8_t index = 0; index < SMART_PORT_USER_COUNT; index++)
+    {
+        if (registry_get_plugged(index) == E_DEVICE_MOTOR)
+        {
+            vexDeviceMotorVoltageSet(vexDeviceGetByIndex(index), 0);
+        }
+    }
 }
 
 int32_t motor_move_voltage(int8_t port, int32_t voltage)

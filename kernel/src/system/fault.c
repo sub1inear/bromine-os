@@ -9,8 +9,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "devices/motor.h"
 #include "pros/colors.h"
-#include "pros/motors.h"
 #include "system/dev/ser.h"
 #include "system/fault.h"
 #include "system/messages.h"
@@ -24,8 +24,7 @@
 #define SCREEN_CLEAR_TOP 25
 #define SCREEN_CLEAR_RIGHT 480
 #define SCREEN_CLEAR_BOTTOM 200
-#define MOTOR_PORT_FIRST 1
-#define MOTOR_PORT_LAST 21
+#define FATAL_TEXT_MAX 96
 
 static const char register_names[FAULT_REGISTER_COUNT][4] = {
     "r0", "r1", "r2",  "r3",  "r4",  "r5", "r6", "r7",
@@ -108,15 +107,19 @@ static void display_trace(const struct fault_report *report, int line)
     }
 }
 
-static void display_report(const struct fault_report *report, TaskHandle_t task)
+static int display_header(const char *detail)
 {
-    int line = SCREEN_FIRST_LINE;
-
     vexDisplayForegroundColor(COLOR_WHITE);
     vexDisplayBackgroundColor(COLOR_RED);
     vexDisplayRectClear(0, SCREEN_CLEAR_TOP, SCREEN_CLEAR_RIGHT,
                         SCREEN_CLEAR_BOTTOM);
-    vexDisplayString(line++, MESSAGE_FATAL "%s", report->name);
+    vexDisplayString(SCREEN_FIRST_LINE, MESSAGE_FATAL "%s", detail);
+    return SCREEN_FIRST_LINE + 1;
+}
+
+static void display_report(const struct fault_report *report, TaskHandle_t task)
+{
+    int line = display_header(report->name);
     vexDisplayString(line++, "PC: 0x%08lx",
                      (unsigned long)report->registers[FAULT_REGISTER_PC]);
     if (task != NULL)
@@ -135,13 +138,36 @@ void fault_report_print(const struct fault_report *report)
 
 void fault_halt(void)
 {
-    for (int8_t port = MOTOR_PORT_FIRST; port <= MOTOR_PORT_LAST; port++)
+    motor_stop_all();
+    for (;;)
     {
-        motor_move_voltage(port, 0);
+        vexTasksRun();
+        ser_output_flush();
+    }
+}
+
+void fault_stop(const char *detail)
+{
+    static bool stopping;
+
+    taskDISABLE_INTERRUPTS();
+    if (!stopping)
+    {
+        stopping = true;
+        motor_stop_all();
+        char text[FATAL_TEXT_MAX];
+        int written =
+            snprintf(text, sizeof(text), MESSAGE_FATAL "%s\n", detail);
+        size_t length = written < 0 ? 0 : (size_t)written;
+        if (length >= sizeof(text))
+        {
+            length = sizeof(text) - 1;
+        }
+        ser_fatal_write(text, length);
+        display_header(detail);
     }
     for (;;)
     {
-        vexBackgroundProcessing();
-        ser_output_flush();
+        vexTasksRun();
     }
 }

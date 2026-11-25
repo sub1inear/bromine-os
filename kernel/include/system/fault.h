@@ -36,6 +36,7 @@ struct fault_report
 
 void fault_report_print(const struct fault_report *report);
 __attribute__((noreturn)) void fault_halt(void);
+__attribute__((noreturn)) void fault_stop(const char *detail);
 
 #ifdef __cplusplus
 }

@@ -36,6 +36,7 @@
 #define FRAME_PAYLOAD_MAX 2000
 #define FRAME_SIZE_MAX (COBS_MAX_ENCODED_LENGTH(FRAME_PAYLOAD_MAX) + 1)
 #define INPUT_FOLLOW_TIMEOUT_MS 1
+#define DIRECT_WRITE_TIMEOUT_US 50000
 
 #define STREAM_ID(a, b, c, d)                                                  \
     ((uint32_t)(a) | (uint32_t)(b) << BITS_PER_BYTE |                          \
@@ -396,6 +397,61 @@ void ser_output_flush(void)
     {
         dprintf(KDBG_FILENO, MESSAGE_ERROR "serial output was dropped\n");
     }
+}
+
+static bool wait_for_space(size_t length)
+{
+    uint64_t start = vexSystemHighResTimeGet();
+    int32_t free_space;
+    while ((free_space = vexSerialWriteFree(SER_USB_CHANNEL)) < 0 ||
+           (size_t)free_space < length)
+    {
+        if (vexSystemHighResTimeGet() - start >= DIRECT_WRITE_TIMEOUT_US)
+        {
+            return false;
+        }
+        vexTasksRun();
+    }
+    return true;
+}
+
+static void write_direct(const uint8_t *data, size_t length)
+{
+    if (wait_for_space(length))
+    {
+        vexSerialWriteBuffer(SER_USB_CHANNEL, data, (uint32_t)length);
+    }
+}
+
+void ser_output_drain(void) { wait_for_space(SER_USB_BUFFER_SIZE); }
+
+void ser_fatal_write(const char *text, size_t length)
+{
+    if (output != NULL)
+    {
+        size_t pending;
+        while ((pending = xStreamBufferReceiveFromISR(
+                    output, flush_buffer, sizeof(flush_buffer), NULL)) > 0)
+        {
+            write_direct(flush_buffer, pending);
+        }
+    }
+
+    if (length > FRAME_PAYLOAD_MAX)
+    {
+        length = FRAME_PAYLOAD_MAX;
+    }
+    if (!cobs_enabled)
+    {
+        write_direct((const uint8_t *)text, length);
+        return;
+    }
+    static const uint8_t delimiter = FRAME_DELIMITER;
+    write_direct(&delimiter, sizeof(delimiter));
+    size_t frame_length =
+        cobs_encode(frame, STREAM_STDERR, (const uint8_t *)text, length);
+    frame[frame_length++] = FRAME_DELIMITER;
+    write_direct(frame, frame_length);
 }
 
 void ser_initialize(void)
