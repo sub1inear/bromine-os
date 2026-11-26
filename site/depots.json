@@ -1,0 +1,26 @@
+{
+    "bromine-mainline": {
+        "repository": "sub1inear/bromine-os",
+        "templates": ["kernel", "liblvgl"]
+    },
+    "lemlib": {
+        "repository": "LemLib/LemLib",
+        "templates": ["LemLib"]
+    },
+    "ez-template": {
+        "repository": "EZ-Robotics/EZ-Template",
+        "templates": ["EZ-Template"]
+    },
+    "robodash": {
+        "repository": "unwieldycat/robodash",
+        "templates": ["robodash"]
+    },
+    "arms": {
+        "repository": "purduesigbots/ARMS",
+        "templates": ["ARMS"]
+    },
+    "okapilib": {
+        "repository": "OkapiLib/OkapiLib",
+        "templates": ["okapilib"]
+    }
+}

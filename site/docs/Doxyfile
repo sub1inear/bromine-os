@@ -1,0 +1,23 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+PROJECT_NAME           = "Bromine OS"
+OUTPUT_DIRECTORY       = site/docs
+INPUT                  = kernel/include/api.h \
+                         kernel/include/main.h \
+                         kernel/include/pros \
+                         site/docs
+FILE_PATTERNS          = *.h *.hpp *.md *.dox
+RECURSIVE              = YES
+EXCLUDE                = site/docs/html
+STRIP_FROM_PATH        = kernel/include
+STRIP_FROM_INC_PATH    = kernel/include
+FULL_PATH_NAMES        = YES
+MARKDOWN_SUPPORT       = YES
+TAB_SIZE               = 4
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+TIMESTAMP              = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO

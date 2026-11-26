@@ -1,0 +1,98 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: pages
+
+on:
+  workflow_dispatch:
+  release:
+    types:
+      - published
+  schedule:
+    - cron: '0 6 * * 1'
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE: ${{ github.workspace }}/_site
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Generate depots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I site/depot.py "$SITE/depots"
+
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen
+
+      - name: Select kernel release
+        id: kernel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName,publishedAt \
+            --jq '[.[] | select(.tagName | contains("+bromine."))] | sort_by(.publishedAt) | last | .tagName // empty')
+          if [ -n "$tag" ]; then
+            git worktree add --detach "$RUNNER_TEMP/kernel" "refs/tags/$tag"
+            echo "root=$RUNNER_TEMP/kernel" >> "$GITHUB_OUTPUT"
+            echo "version=$tag" >> "$GITHUB_OUTPUT"
+          else
+            echo "root=$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+            echo "version=$(cat kernel/version)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build documentation
+        working-directory: ${{ steps.kernel.outputs.root }}
+        env:
+          VERSION: ${{ steps.kernel.outputs.version }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/doxygen"
+          { cat "$GITHUB_WORKSPACE/site/docs/Doxyfile"
+            echo "PROJECT_NUMBER = $VERSION"
+            echo "OUTPUT_DIRECTORY = $RUNNER_TEMP/doxygen"
+          } | doxygen -
+          cp -R "$RUNNER_TEMP/doxygen/html" "$SITE/docs"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
