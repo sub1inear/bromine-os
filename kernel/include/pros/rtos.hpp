@@ -60,10 +60,10 @@ class Task {
 	 *        allocated memory.
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIO_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
 	 *        The number of words (i.e. 4 * stack_depth) available on the task's
-	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficienct.
+	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
 	 * \param name
 	 *        A descriptive name for the task.  This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
@@ -126,23 +126,23 @@ class Task {
 	 *        Callable object to use as entry function
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIO_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
 	 *        The number of words (i.e. 4 * stack_depth) available on the task's
-	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficienct.
+	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
 	 * \param name
 	 *        A descriptive name for the task.  This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
 	 * 
 	 * \b Example
 	 * \code
-	 * void my_task_fn(void* param) {
-	 *   printf("Hello %s\n", (char*)param);
+	 * void my_task_fn() {
+	 *   printf("Hello PROS\n");
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
-	 *   pros::c::task_t my_task = pros::Task::create(my_task_fn, (void*)"PROS");
+	 *   pros::task_t my_task = pros::Task::create(my_task_fn);
 	 * }
 	 * \endcode
 	 */
@@ -173,13 +173,13 @@ class Task {
 	 * 
 	 * \b Example
 	 * \code
-	 * void my_task_fn(void* param) {
-	 *   printf("Hello %s\n", (char*)param);
+	 * void my_task_fn() {
+	 *   printf("Hello PROS\n");
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
-	 *   pros::c::task_t my_task = pros::Task::create(my_task_fn, "My Task");
+	 *   pros::task_t my_task = pros::Task::create(my_task_fn, "My Task");
 	 * }
 	 * \endcode
 	 */
@@ -199,7 +199,7 @@ class Task {
 	 *        Callable object to use as entry function
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIO_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
 	 *        The number of words (i.e. 4 * stack_depth) available on the task's
 	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
@@ -214,7 +214,7 @@ class Task {
 	 *   // Create a task function using lambdas
 	 *   auto task_fn = [](void* param) {
 	 *     printf("Hello %s\n", (char*)param);
-	 *   }
+	 *   };
 	 * 
 	 *   pros::Task my_task(task_fn, (void*)"PROS", "My Task");
 	 * }
@@ -254,7 +254,7 @@ class Task {
 	 * 
 	 * void initialize() {
 	 *   pros::Task my_task(
-	 *     [](void* param) {
+	 *     []() {
 	 *       printf("Inside the task!\n");
 	 *     },
 	 *     "My Task"
@@ -281,8 +281,9 @@ class Task {
 	 * }
 	 * 
 	 * void initialize() {
-	 *   pros::c::task_t my_task = pros::Task::create(my_task_fn, "My Task");
-	 * 
+	 *   pros::task_t my_task = pros::c::task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
+	 *                                               TASK_STACK_DEPTH_DEFAULT, "My Task");
+	 *
 	 *   pros::Task my_task_cpp(my_task);
 	 * }
 	 * \endcode
@@ -297,11 +298,11 @@ class Task {
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
-	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name()
+	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name());
 	 * }
 	 * 
 	 * void initialize() {
-	 *   pros::Task my_task(my_task_fn, pros::TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
 	 * }
 	 * \endcode
 	 */
@@ -317,13 +318,15 @@ class Task {
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
-	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name()
+	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name());
 	 * }
 	 * 
 	 * void initialize() {
-	 *   pros::c::task_t my_task = pros::Task::create(my_task_fn, "My Task");
-	 * 
-	 *   pros::Task my_task_cpp = my_task;
+	 *   pros::task_t my_task = pros::c::task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
+	 *                                               TASK_STACK_DEPTH_DEFAULT, "My Task");
+	 *
+	 *   pros::Task my_task_cpp = pros::Task::current();
+	 *   my_task_cpp = my_task;
 	 * }
 	 * \endcode
 	 */
@@ -344,7 +347,7 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
 	 *   
 	 *   my_task.remove();
      * }
@@ -365,7 +368,7 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
 	 * 
      *   printf("Task Priority: %d\n", my_task.get_priority());
      * }
@@ -391,9 +394,9 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
 	 * 
-	 *   Task.set_priority(pros::DEFAULT_PRIORITY + 1);
+	 *   my_task.set_priority(TASK_PRIORITY_DEFAULT + 1);
      * }
      * \endcode
 	 */
@@ -412,7 +415,7 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
 	 * 
      *   printf("Task State: %d\n", my_task.get_state());
      * }
@@ -438,12 +441,12 @@ class Task {
      * }
      * 
      * void opcontrol() {
-	 *   pros::Task task(my_task_fn, "My Task");
+	 *   pros::Task task(my_task_fn, nullptr, "My Task");
      * 
      *   while(true) {
      *     counter_mutex.take();
      *     if(counter > 100) {
-     *       task_suspepend(task);
+     *       task.suspend();
      * 	   }
      *     counter_mutex.give();
      *     pros::delay(10);
@@ -456,9 +459,6 @@ class Task {
 	/**
 	 * Resumes the specified task, making it eligible to be scheduled.
 	 *
-	 * \param task
-	 *        The task to resume
-	 * 
 	 * \b Example
      * \code
      * void my_task_fn(void* param) {
@@ -480,7 +480,7 @@ class Task {
      * 
      * void opcontrol() {
      *   task.resume();
-     *   // Opctonrol code here
+     *   // Opcontrol code here
      *   task.suspend();
      * }
      * 
@@ -501,8 +501,8 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
-     *   printf("Number of Running Tasks: %d\n", my_task.get_name());
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
+     *   printf("Task Name: %s\n", my_task.get_name());
      * }
      * \endcode
 	 */
@@ -519,9 +519,9 @@ class Task {
      * }
      * 
      * void initialize() {
-	 *   pros::Task my_task(my_task_fn, "My Task");
+	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
 	 * 
-	 *   pros::c::task_t my_task_c = (pros::c::task_t)my_task;
+	 *   pros::task_t my_task_c = (pros::task_t)my_task;
      * }
      * \endcode
 	 */
@@ -541,7 +541,7 @@ class Task {
 	 * \b Example
      * \code
      * void my_task_fn(void* ign) {
-     *   while(pros::Task::current_task().notify_take(true) == 0) {
+     *   while(pros::Task::notify_take(true, TIMEOUT_MAX) == 0) {
 	 *     // Code while waiting
      *   }
 	*    puts("I was unblocked!");
@@ -551,7 +551,7 @@ class Task {
      *   pros::Task my_task(my_task_fn);
 	 *   
      *   while(true) {
-     *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
      *       my_task.notify();
      *     }
      *   }
@@ -572,16 +572,16 @@ class Task {
 	 * \b Example
      * \code
      * void my_task_fn(void* ign) {
-     *   lcd_print(1, "%s running", pros::Task::current_task().get_name());
-     *   task_delay(1000);
-     *   lcd_print(2, "End of %s", pros::Task::current_task().get_name());
+     *   pros::lcd::print(1, "%s running", pros::Task::current().get_name());
+     *   pros::delay(1000);
+     *   pros::lcd::print(2, "End of %s", pros::Task::current().get_name());
      * }
      * 
      * void opcontrol() {
 	 *   pros::Task my_task(my_task_fn);
      *   pros::lcd::set_text(0, "Running task.");
      *   my_task.join();
-     *   pros::lcd::lcd_set_text(3, "Task completed.");
+     *   pros::lcd::set_text(3, "Task completed.");
      * }
      * \endcode
 	 */
@@ -629,11 +629,11 @@ class Task {
      * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
      *   
-     *   int count = 0;
+     *   uint32_t count = 0;
      *   
      *   while(true) {
-     *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       task.notify_ext(1, NOTIFY_ACTION_INCREMENT, &count);
+     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+     *       task.notify_ext(1, NOTIFY_ACTION_INCR, &count);
      *     }
      *     
      *     delay(20);
@@ -662,7 +662,7 @@ class Task {
 	 * \b Example
      * \code
      * void my_task_fn(void* ign) {
-     *   pros::Task task = pros::task::current();
+     *   pros::Task task = pros::Task::current();
      *   while(task.notify_take(true, TIMEOUT_MAX)) {
      *     puts("I was unblocked!");
      *   }
@@ -671,8 +671,8 @@ class Task {
      * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
      *   while(true) {
-     *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       task.notify(my_task);
+     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+     *       task.notify();
      *     }
      *   }
      * }
@@ -695,15 +695,15 @@ class Task {
      *     printf("Waiting for notification...\n");
      * 	   printf("Got a notification: %d\n", task.notify_take(false, TIMEOUT_MAX));
      * 
-     * 	   tasK_notify(task);
-     *     delay(10):
+     * 	   task.notify_clear();
+     *     delay(10);
      *   }
      * }
      * 
      * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
      *   while(true) {
-     *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
      *       task.notify();
      *     }
      *     delay(10);
@@ -730,6 +730,7 @@ class Task {
      *     // Do opcontrol things
      *     pros::Task::delay(2);
      *   }
+     * }
      * \endcode
 	 */
 	static void delay(const std::uint32_t milliseconds);
@@ -840,14 +841,14 @@ class Mutex {
 	Mutex& operator=(Mutex&&) = delete;
 
 	/**
-	 * Takes and locks a mutex indefinetly.
+	 * Takes and locks a mutex indefinitely.
 	 *
 	 * See
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
 	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the the mutex
+	 * is returned, then errno is set with a hint about why the mutex
 	 * couldn't be taken
 	 * 
 	 * \b Example
@@ -912,12 +913,10 @@ class Mutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool take();
 
@@ -935,7 +934,7 @@ class Mutex {
 	 *        indefinitely.
 	 *
 	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the the mutex
+	 * is returned, then errno is set with a hint about why the mutex
 	 * couldn't be taken.
 	 * 
 	 * \b Example
@@ -1000,12 +999,10 @@ class Mutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool take(std::uint32_t timeout);
 
@@ -1082,12 +1079,10 @@ class Mutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool give();
 
@@ -1097,7 +1092,7 @@ class Mutex {
 	 * Effectively equivalent to calling pros::Mutex::take with TIMEOUT_MAX as
 	 * the parameter.
 	 *
-	 * Conforms to named requirment BasicLockable
+	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
 	 * \note Consider using a std::unique_lock, std::lock_guard, or
@@ -1168,12 +1163,10 @@ class Mutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	void lock();
 
@@ -1186,7 +1179,7 @@ class Mutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
 	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex direcly.
+	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
 	 * 
 	 * \b Example
      * \code
@@ -1250,35 +1243,33 @@ class Mutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	void unlock();
 
 	/**
 	 * Try to lock a mutex.
 	 *
-	 * Returns immediately if unsucessful.
+	 * Returns immediately if unsuccessful.
 	 *
 	 * Conforms to named requirement Lockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/Lockable
 	 *
-	 * \return True when lock was acquired succesfully, or false otherwise.
+	 * \return True when lock was acquired successfully, or false otherwise.
 	 * 
 	 * pros::Mutex mutex;
 	 * 
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock()) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired!\n");
+	 *       printf("Mutex not acquired!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1295,18 +1286,18 @@ class Mutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
 	 * \param rel_time Time to wait before the mutex becomes available.
-	 * \return True if the lock was acquired succesfully, otherwise false.
+	 * \return True if the lock was acquired successfully, otherwise false.
 	 * 
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock_for(std::chrono::milliseconds(100))) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired after 100 milliseconds!\n");
+	 *       printf("Mutex not acquired after 100 milliseconds!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1324,7 +1315,7 @@ class Mutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
 	 * \param abs_time Time point until which to wait for the mutex.
-	 * \return True if the lock was acquired succesfully, otherwise false.
+	 * \return True if the lock was acquired successfully, otherwise false.
 	 * 
 	 * \b Example
 	 * \code
@@ -1337,11 +1328,11 @@ class Mutex {
 	 *     auto abs_time = now + std::chrono::milliseconds(100);
 	 * 
 	 *     if(mutex.try_lock_until(abs_time)) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired after 100 milliseconds!\n");
+	 *       printf("Mutex not acquired after 100 milliseconds!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1374,14 +1365,14 @@ class RecursiveMutex {
 	RecursiveMutex& operator=(RecursiveMutex&&) = delete;
 
 	/**
-	 * Takes and locks a mutex indefinetly.
+	 * Takes and locks a mutex indefinitely.
 	 *
 	 * See
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
 	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the the mutex
+	 * is returned, then errno is set with a hint about why the mutex
 	 * couldn't be taken
 	 * 
 	 * \b Example
@@ -1446,12 +1437,10 @@ class RecursiveMutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::RecursiveMutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool take();
 
@@ -1469,7 +1458,7 @@ class RecursiveMutex {
 	 *        indefinitely.
 	 *
 	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the the mutex
+	 * is returned, then errno is set with a hint about why the mutex
 	 * couldn't be taken.
 	 * 
 	 * \b Example
@@ -1534,12 +1523,10 @@ class RecursiveMutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::RecursiveMutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool take(std::uint32_t timeout);
 
@@ -1616,12 +1603,10 @@ class RecursiveMutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::RecursiveMutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	bool give();
 
@@ -1631,7 +1616,7 @@ class RecursiveMutex {
 	 * Effectively equivalent to calling pros::RecursiveMutex::take with TIMEOUT_MAX as
 	 * the parameter.
 	 *
-	 * Conforms to named requirment BasicLockable
+	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
 	 * \note Consider using a std::unique_lock, std::lock_guard, or
@@ -1702,12 +1687,10 @@ class RecursiveMutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::RecursiveMutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	void lock();
 
@@ -1720,7 +1703,7 @@ class RecursiveMutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
 	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex direcly.
+	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
 	 * 
 	 * \b Example
      * \code
@@ -1784,35 +1767,33 @@ class RecursiveMutex {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::RecursiveMutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
-     * \endcode.
+     * \endcode
 	 */
 	void unlock();
 
 	/**
 	 * Try to lock a mutex.
 	 *
-	 * Returns immediately if unsucessful.
+	 * Returns immediately if unsuccessful.
 	 *
 	 * Conforms to named requirement Lockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/Lockable
 	 *
-	 * \return True when lock was acquired succesfully, or false otherwise.
+	 * \return True when lock was acquired successfully, or false otherwise.
 	 * 
 	 * pros::RecursiveMutex mutex;
 	 * 
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock()) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired!\n");
+	 *       printf("Mutex not acquired!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1829,18 +1810,18 @@ class RecursiveMutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
 	 * \param rel_time Time to wait before the mutex becomes available.
-	 * \return True if the lock was acquired succesfully, otherwise false.
+	 * \return True if the lock was acquired successfully, otherwise false.
 	 * 
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock_for(std::chrono::milliseconds(100))) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired after 100 milliseconds!\n");
+	 *       printf("Mutex not acquired after 100 milliseconds!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1858,7 +1839,7 @@ class RecursiveMutex {
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
 	 * \param abs_time Time point until which to wait for the mutex.
-	 * \return True if the lock was acquired succesfully, otherwise false.
+	 * \return True if the lock was acquired successfully, otherwise false.
 	 * 
 	 * \b Example
 	 * \code
@@ -1871,11 +1852,11 @@ class RecursiveMutex {
 	 *     auto abs_time = now + std::chrono::milliseconds(100);
 	 * 
 	 *     if(mutex.try_lock_until(abs_time)) {
-	 *       printf("Mutex aquired successfully!\n");
+	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
 	 *     }
 	 *     else {
-	 *       printf("Mutex not aquired after 100 milliseconds!\n");
+	 *       printf("Mutex not acquired after 100 milliseconds!\n");
 	 *     }
 	 *   }
 	 * }
@@ -1939,13 +1920,13 @@ class MutexVar {
 	 * \code
 	 * // We create a pose class to contain all our odometry data in a single
 	 * // variable that can be protected by a MutexVar. Otherwise, we would have
-	 * // three seperate variables which could not be protected in a single 
+	 * // three separate variables which could not be protected in a single 
 	 * // MutexVar
 	 * struct Pose {
 	 *   double x;
 	 *   double y;
 	 *   double heading;
-	 * }
+	 * };
 	 * 
 	 * pros::MutexVar<Pose> odom_pose(0.0, 0.0, 0.0);
 	 * 
@@ -1959,7 +1940,7 @@ class MutexVar {
      * 
      *     // Now that we have the new pose, we can update the global variables
 	 * 
-	 *     *odom_pose.take() = new_pose;
+	 *     *odom_pose.lock() = new_pose;
 	 *     
 	 *     delay(10);
 	 *   }
@@ -1968,7 +1949,7 @@ class MutexVar {
      * void chassis_task(void* param) {
      *   while(true) {
 	 * 
-	 *     Pose cur_pose = *odom_pose.take();
+	 *     Pose cur_pose = *odom_pose.lock();
      *     
      *     // ---- Move the robot using the current locations goes here ----
      *     
@@ -1977,10 +1958,8 @@ class MutexVar {
      * }
      * 
      * void initialize() {
-	 *   odom_mutex = pros::Mutex();
-	 * 
-	 *   pros::Task odom_task(odom_task, "Odometry Task");
-	 *   pros::Task chassis_task(odom_task, "Chassis Control Task");
+	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
+	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
      * }
 	 * 
 	 * \endcode
@@ -2004,10 +1983,10 @@ class MutexVar {
 	 * 
 	 * void my_task(void* param) {
 	 *   while(true) {
-	 *     std::optional<pros::MutexVar<Pose>> cur_pose_opt = odom_pose.try_lock(100);
+	 *     std::optional<pros::MutexVarLock<Pose>> cur_pose_opt = odom_pose.try_lock(100);
 	 *     
 	 *     if(cur_pose_opt.has_value()) {
-	 *       Pose* cur_pose = **cur_pose_opt;
+	 *       Pose& cur_pose = **cur_pose_opt;
 	 *     }
 	 *     else {
 	 *       printf("Could not lock the mutex var!");
@@ -2029,7 +2008,7 @@ class MutexVar {
 	/**
 	 * Try to lock the mutex-protected variable.
 	 *
-	 * \param timeout
+	 * \param rel_time
 	 *        Time to wait before the mutex becomes available. A timeout of 0 can
 	 *        be used to poll the mutex.
 	 *
@@ -2043,10 +2022,10 @@ class MutexVar {
 	 * void my_task(void* param) {
 	 *   while(true) {
 	 *     std::chrono::duration<int, std::milli> timeout(100);
-	 *     std::optional<pros::MutexVar<Pose>> cur_pose_opt = odom_pose.try_lock(timeout);
+	 *     std::optional<pros::MutexVarLock<Pose>> cur_pose_opt = odom_pose.try_lock(timeout);
 	 *     
 	 *     if(cur_pose_opt.has_value()) {
-	 *       Pose* cur_pose = **cur_pose_opt;
+	 *       Pose& cur_pose = **cur_pose_opt;
 	 *     }
 	 *     else {
 	 *       printf("Could not lock the mutex var!");
@@ -2059,7 +2038,7 @@ class MutexVar {
 	 */
 	template <typename Rep, typename Period>
 	std::optional<MutexVarLock<Var>> try_lock(const std::chrono::duration<Rep, Period>& rel_time) {
-		try_lock(std::chrono::duration_cast<Clock::duration>(rel_time).count());
+		return try_lock(std::chrono::duration_cast<Clock::duration>(rel_time).count());
 	}
 
 	/**
@@ -2075,8 +2054,8 @@ class MutexVar {
 	 *   while(true) {
 	 *     pros::delay(10);
 	 * 
-	 *     pros::MutexVarLock<Pose> cur_pose = odom_pose.lock();
-	 *     Pose cur_pose = *cur_pose;
+	 *     pros::MutexVarLock<Pose> cur_pose_lock = odom_pose.lock();
+	 *     Pose cur_pose = *cur_pose_lock;
 	 *      
 	 *     // do stuff with cur_pose
 	 *   }

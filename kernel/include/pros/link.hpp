@@ -56,10 +56,8 @@ class Link : public Device {
 	 *      with the transmitter having double the transmitting bandwidth as the receiving
 	 *      end (1040 bytes/s vs 520 bytes/s).
 	 * \param ov
-	 * 		Indicates if the radio on the given port needs vexlink to override the controller radio. Defualts to True.
+	 * 		Indicates if the radio on the given port needs vexlink to override the controller radio. Defaults to True.
 	 *
-	 * \return PROS_ERR if initialization fails, 1 if the initialization succeeds.
-	 * 
 	 * \b Example:
 	 * \code
 	 * pros::Link link(1, "my_link", pros::E_LINK_TX);
@@ -104,7 +102,7 @@ class Link : public Device {
 	 * \code
 	 * void opcontrol() {
 	 * 	pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 * 	printf("Bytes available to read: %d", link.receivable_size());
+	 * 	printf("Bytes available to read: %d", link.raw_receivable_size());
 	 * }
 	 * \endcode
 	 */
@@ -126,8 +124,9 @@ class Link : public Device {
 	 * \code
 	 * void opcontrol() {
 	 * 	pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 * 	printf("Bytes available to transmit: %d", link.transmittable_size());
+	 * 	printf("Bytes available to transmit: %d", link.raw_transmittable_size());
 	 * }
+	 * \endcode
 	 */
 	std::uint32_t raw_transmittable_size();
 

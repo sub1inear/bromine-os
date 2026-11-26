@@ -120,8 +120,7 @@ class Distance : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Distance> distance_all = pros::Distance::get_all_devices();  // All distance sensors that are
-	 * connected
+	 *   std::vector<Distance> distance_all = pros::Distance::get_all_devices();  // All distance sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -200,6 +199,7 @@ class Distance : public Device {
 	 *
 	 * \b Example
 	 * \code
+	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
 	 *	Distance distance(DISTANCE_PORT);
@@ -235,7 +235,7 @@ namespace literals {
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::Distance dist = 2_dist; //Makes an dist object on port 2
+ *	pros::Distance dist = 2_dist; //Makes a dist object on port 2
  * }
  * \endcode
  */

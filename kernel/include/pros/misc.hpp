@@ -9,7 +9,7 @@
  * a kernel upgrade occurs.
  *
  * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
- * All rights reservered.
+ * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -90,7 +90,7 @@ class Controller {
 	 * void opcontrol() {
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor_move(1, master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     pros::c::motor_move(1, master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     delay(2);
 	 *   }
 	 * }
@@ -160,10 +160,10 @@ class Controller {
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *   if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *     motor_set(1, 100);
+	 *     pros::c::motor_move(1, 100);
 	 *   }
 	 *   else {
-	 *     motor_set(1, 0);
+	 *     pros::c::motor_move(1, 0);
 	 *   }
 	 *     delay(2);
 	 *   }
@@ -450,18 +450,18 @@ namespace battery {
  * ///@{
  */
 /**
- * Gets the current voltage of the battery, as reported by VEXos.
+ * Gets the current capacity of the battery, as reported by VEXos.
  *
  * This function uses the following values of errno when an error state is
  * reached:
  * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current voltage of the battery
+ * \return The current capacity of the battery
  *
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery Level: %.2f\n", get_capacity());
+ *   printf("Battery Level: %.2f\n", pros::battery::get_capacity());
  * }
  * \endcode
  */
@@ -479,7 +479,7 @@ double get_capacity(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery Current: %d\n", get_current());
+ *   printf("Battery Current: %d\n", pros::battery::get_current());
  * }
  * \endcode
  */
@@ -497,25 +497,25 @@ int32_t get_current(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery's Temperature: %.2f\n", get_temperature());
+ *   printf("Battery's Temperature: %.2f\n", pros::battery::get_temperature());
  * }
  * \endcode
  */
 double get_temperature(void);
 
 /**
- * Gets the current capacity of the battery in millivolts, as reported by VEXos.
+ * Gets the current voltage of the battery in millivolts, as reported by VEXos.
  *
  * This function uses the following values of errno when an error state is
  * reached:
  * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current capacity of the battery
+ * \return The current voltage of the battery
  *
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery's Voltage: %d\n", get_voltage());
+ *   printf("Battery's Voltage: %d\n", pros::battery::get_voltage());
  * }
  * \endcode
  */
@@ -533,15 +533,16 @@ namespace competition {
  * \b Example
  * \code
  * void status_display_task(){
- * 	if(!is_connected()) {
+ * 	if(!pros::competition::is_connected()) {
  * 	 pros::lcd::print(0, "V5 Brain is not connected!");
  *  }
- *  if(is_autonomous()) {
+ *  if(pros::competition::is_autonomous()) {
  * 	 pros::lcd::print(0, "V5 Brain is in autonomous mode!");
  *  }
- *  if(!is_disabled()) {
+ *  if(pros::competition::is_disabled()) {
  * 	 pros::lcd::print(0, "V5 Brain is disabled!");
  *  }
+ * }
  * \endcode
  */
 std::uint8_t get_status(void);
@@ -561,21 +562,21 @@ namespace usd {
  * \b Example
  * \code
  * void opcontrol() {
- *   printf("%i", is_installed());
+ *   printf("%i", pros::usd::is_installed());
  * }
  * \endcode
  */
 std::int32_t is_installed(void);
 /**
  * Lists the files in a directory specified by the path
- * Puts the list of file names (NOT DIRECTORIES) into the buffer seperated by newlines
+ * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines
  * 
  * This function uses the following values of errno when an error state is
  * reached:
  * 
- * EIO - Hard error occured in the low level disk I/O layer
+ * EIO - Hard error occurred in the low level disk I/O layer
  * EINVAL - file or directory is invalid, or length is invalid
- * EBUSY - THe physical drinve cannot work
+ * EBUSY - The physical drive cannot work
  * ENOENT - cannot find the path or file
  * EINVAL - the path name format is invalid
  * EACCES - Access denied or directory full
@@ -587,7 +588,7 @@ std::int32_t is_installed(void);
  *
  *
  *
- * \note use a path of "\" to list the files in the main directory NOT "/usd/"
+ * \note use a path of "/" to list the files in the main directory NOT "/usd/"
  *  DO NOT PREPEND YOUR PATHS WITH "/usd/"
  *
  * \return 1 on success or PROS_ERR on failure setting errno
@@ -598,11 +599,11 @@ std::int32_t is_installed(void);
  * 	char* test = (char*) malloc(128);
  *	pros::usd::list_files("/", test, 128);
  *	pros::delay(200);
- *	printf("%s\n", test); //Prints the file names in the root directory seperated by newlines
+ *	printf("%s\n", test); //Prints the file names in the root directory separated by newlines
  *  pros::delay(100);
- *  pros::list_files("/test", test, 128);
+ *  pros::usd::list_files("/test", test, 128);
  *	pros::delay(200);
- *	printf("%s\n", test); //Prints the names of files in the folder named test seperated by newlines
+ *	printf("%s\n", test); //Prints the names of files in the folder named test separated by newlines
  *  pros::delay(100);
  * }
  * \endcode

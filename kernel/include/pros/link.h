@@ -188,11 +188,11 @@ bool link_connected(uint8_t port);
  *
  * \b Example
  * \code
- * #define LINK_RECIVER_PORT 1
+ * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
  *   while (true) {
- *     uint32_t receiveable_size = link_raw_receivable_size(LINK_RECIVER_PORT);
+ *     uint32_t receiveable_size = link_raw_receivable_size(LINK_RECEIVER_PORT);
  *     screen_print(TEXT_MEDIUM, 1, "link_raw_receiveable_size: %d", receiveable_size);
  *     delay(20);
  *   }
@@ -290,13 +290,13 @@ uint32_t link_transmit_raw(uint8_t port, void* data, uint16_t data_size);
  *
  * \b Example
  * \code
- * #define LINK_RECIVER_PORT 1
+ * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
  *   while (true) {
  *     char* result;
  *     char* expected = "Hello!";
- *     link_receive_raw(LINK_RECIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
+ *     link_receive_raw(LINK_RECEIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
  *     delay(20);
  *   }
  * }
@@ -365,13 +365,13 @@ uint32_t link_transmit(uint8_t port, void* data, uint16_t data_size);
  *
  * \b Example
  * \code
- * #define LINK_RECIVER_PORT 1
+ * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
  *   while (true) {
  *     char* result;
  *     char* expected = "Hello!";
- *     link_receive(LINK_RECIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
+ *     link_receive(LINK_RECEIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
  *     delay(20);
  *   }
  * }

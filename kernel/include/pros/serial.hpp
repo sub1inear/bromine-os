@@ -130,7 +130,7 @@ class Serial : public Device {
 	virtual std::int32_t flush() const;
 
 	/**
-	 * Returns the number of bytes available to be read in the the port's FIFO
+	 * Returns the number of bytes available to be read in the port's FIFO
 	 * input buffer.
 	 *
 	 * \note This function does not actually read any bytes, is simply returns the
@@ -141,7 +141,7 @@ class Serial : public Device {
 	 * EINVAL - The given value is not within the range of V5 ports (1-21).
 	 * EACCES - Another resource is currently trying to access the port.
 	 *
-	 * \return The number of bytes avaliable to be read or PROS_ERR if the operation
+	 * \return The number of bytes available to be read or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
 	 * \b Example:
@@ -184,14 +184,14 @@ class Serial : public Device {
 	virtual std::int32_t get_write_free() const;
 
 	/**
-	 * Reads the next byte avaliable in the port's input buffer without removing it.
+	 * Reads the next byte available in the port's input buffer without removing it.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
 	 * EINVAL - The given value is not within the range of V5 ports (1-21).
 	 * EACCES - Another resource is currently trying to access the port.
 	 *
-	 * \return The next byte avaliable to be read, -1 if none are available, or
+	 * \return The next byte available to be read, -1 if none are available, or
 	 * PROS_ERR if the operation failed, setting errno.
 	 *
 	 * \b Example:
@@ -207,14 +207,14 @@ class Serial : public Device {
 	virtual std::int32_t peek_byte() const;
 
 	/**
-	 * Reads the next byte avaliable in the port's input buffer.
+	 * Reads the next byte available in the port's input buffer.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
 	 * EINVAL - The given value is not within the range of V5 ports (1-21).
 	 * EACCES - Another resource is currently trying to access the port.
 	 *
-	 * \return The next byte avaliable to be read, -1 if none are available, or
+	 * \return The next byte available to be read, -1 if none are available, or
 	 * PROS_ERR if the operation failed, setting errno.
 	 *
 	 * \b Example:
@@ -233,7 +233,7 @@ class Serial : public Device {
 	 * Reads up to the next length bytes from the port's input buffer and places
 	 * them in the user supplied buffer.
 	 *
-	 * \note This function will only return bytes that are currently avaliable to be
+	 * \note This function will only return bytes that are currently available to be
 	 * read and will not block waiting for any to arrive.
 	 *
 	 * This function uses the following values of errno when an error state is
@@ -326,7 +326,7 @@ class Serial : public Device {
 
 namespace literals {
 /**
- * Constructs a Serial device from a litteral ending in _ser
+ * Constructs a Serial device from a literal ending in _ser
  *
  * \return a pros::Serial for the corresponding port
  *

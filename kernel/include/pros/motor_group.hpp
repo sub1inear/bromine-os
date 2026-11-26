@@ -49,10 +49,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
 	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \param port
+	 * \param ports
 	 *        A initializer list of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
 	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistant behavior with non-reversed motors
+	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::invalid
 	 * 		  Optional parameter for the gearset for the motor.
@@ -67,11 +67,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void opcontrol() {
 	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
 	 *  MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotaions as the encoder units
+	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
-	MotorGroup(const std::initializer_list<std::int8_t>,
+	MotorGroup(const std::initializer_list<std::int8_t> ports,
 	           const pros::v5::MotorGears gearset = pros::v5::MotorGears::invalid,
 	           const pros::v5::MotorUnits encoder_units = pros::v5::MotorUnits::invalid);
 	/**
@@ -86,13 +86,12 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * EDOM - The motor group is empty
 	 *
-	 * \param port
-	 *        A initializer list of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
+	 * \param ports
+	 *        A vector of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
 	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistant behavior with non-reversed motors
+	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::invalid
-	 * \param gearset = pros::v5::MotorGears::green
 	 * 		  Optional parameter for the gearset for the motor.
 	 * 		  Does not explicitly set the motor gearset if it is invalid or not specified
 	 *
@@ -103,10 +102,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 *  \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2 with
-	 *  with both motors using the green gearset and degrees as the encoder units
+	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
+	 *  //with both motors using the green gearset and degrees as the encoder units
 	 *  MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotaions as the encoder units
+	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
@@ -125,18 +124,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * EDOM - The motor group is empty
 	 *
-	 * \param abstract_motor
+	 * \param motor_group
 	 * 		  The abstract motor to turn into a motor group
-	 * 		  Uses abstract_motor.get_port_all() to get the vector of ports
+	 * 		  Uses motor_group.get_port_all() to get the vector of ports
 	 *
 	 *
 	 *  \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2 with
-	 *  with both motors using the green gearset and degrees as the encoder units
-	 * 	AbstractMotor abs_mtr_group = first_mg;
-	 * 	MotorGroup new_mg = (MotorGroup) abs_mtr_group;
+	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
+	 *  //with both motors using the green gearset and degrees as the encoder units
+	 * 	AbstractMotor& abs_mtr_group = first_mg;
+	 * 	MotorGroup new_mg(abs_mtr_group);
 	 * }
 	 * \endcode
 	 */
@@ -413,7 +412,7 @@ class MotorGroup : public virtual AbstractMotor {
 	double get_target_position(const std::uint8_t index) const;
 
 	/**
-	 * Gets a vector of the the target positions set for the motor group
+	 * Gets a vector of the target positions set for the motor group
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -484,7 +483,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     mg.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Velocity: " << mg.get_target_velocity_all();
+	 *     std::cout << "Motor Velocity: " << mg.get_target_velocity_all()[0];
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -520,7 +519,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void opcontrol() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   while (true) {
-	 *     mg = controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
 	 *	   // get the actual velocity from motor at index 1. (port 3)
 	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
 	 *     pros::delay(2);
@@ -531,7 +530,7 @@ class MotorGroup : public virtual AbstractMotor {
 	double get_actual_velocity(const std::uint8_t index = 0) const;
 
 	/**
-	 * Gets a vector of the the actual velocity of each motor the motor group.
+	 * Gets a vector of the actual velocity of each motor the motor group.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -547,7 +546,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void opcontrol() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   while (true) {
-	 *     mg = controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
 	 *	   // get the target velocity from motor at index 1. (port 3)
 	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
 	 *     pros::delay(2);
@@ -580,7 +579,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 * 	   //Print the current draw for the motor at index 1. (port 3)
 	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw(1);
 	 *     pros::delay(2);
@@ -608,8 +607,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw_all();
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw_all()[0];
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -640,7 +639,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 * 	   //Print the motor direction for the motor at index 1. (port 3)
 	 *     std::cout << "Motor Direction: " << mg.get_direction();
 	 *     pros::delay(2);
@@ -667,7 +666,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Direction: " << mg.get_direction_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -704,7 +703,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     //Prints the efficiency of the motor at index 1 (port 3)
 	 *     std::cout << "Motor Efficiency: " << mg.get_efficiency(1);
 	 *     pros::delay(2);
@@ -735,7 +734,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Efficiency: " << mg.get_efficiency_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -768,7 +767,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << mg.get_faults();
 	 * pros::delay(2);
 	 *   }
@@ -796,8 +795,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Motor Faults: " << mg.get_faults_all();
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Motor Faults: " << mg.get_faults_all()[0];
 	 * pros::delay(2);
 	 *   }
 	 * }
@@ -826,7 +825,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << mg.get_faults(1);
 	 *     pros::delay(2);
 	 *   }
@@ -853,7 +852,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << mg.get_faults_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -883,7 +882,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << mg.get_position(1);
 	 *     pros::delay(2);
 	 *   }
@@ -908,8 +907,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Motor Position: " << mg.get_position_all();
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Motor Position: " << mg.get_position_all()[0];
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -938,7 +937,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Power: " << mg.get_power();
 	 *     pros::delay(2);
 	 *   }
@@ -963,7 +962,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Power: " << mg.get_power_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -999,7 +998,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << mg.get_raw_position(&now);
 	 *     pros::delay(2);
 	 *   }
@@ -1029,7 +1028,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << mg.get_raw_position_all(&now)[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1059,7 +1058,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Temperature: " << mg.get_temperature();
 	 *     pros::delay(2);
 	 *   }
@@ -1084,7 +1083,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Temperature: " << mg.get_temperature_all()[1];
 	 *     pros::delay(2);
 	 *   }
@@ -1093,7 +1092,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 */
 	std::vector<double> get_temperature_all(void) const;
 	/**
-	 * Gets the torque generated by a motor in the motor groupin Newton Meters (Nm).
+	 * Gets the torque generated by a motor in the motor group in Newton Meters (Nm).
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -1113,7 +1112,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Torque: " << mg.get_torque();
 	 *     pros::delay(2);
 	 *   }
@@ -1138,7 +1137,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Torque: " << mg.get_torque();
 	 *     pros::delay(2);
 	 *   }
@@ -1167,7 +1166,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Voltage: " << mg.get_voltage();
 	 *     pros::delay(2);
 	 *   }
@@ -1192,7 +1191,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Voltage: " << mg.get_voltage_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1223,7 +1222,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Is the motor over its current limit?: " << mg.is_over_current();
 	 *     pros::delay(2);
 	 *   }
@@ -1248,8 +1247,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Is the motor over its current limit?: " << motor.is_over_current_all()[0];
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Is the motor over its current limit?: " << mg.is_over_current_all()[0];
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -1278,8 +1277,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp();
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp();
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -1303,8 +1302,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp();
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp();
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -1338,7 +1337,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1359,7 +1358,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode_all()[0];
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1439,8 +1438,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Encoder Units: " << mg.get_encoder_units();
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1460,8 +1459,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Encoder Units: " << mg.get_encoder_units_all()[0];
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1485,8 +1484,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Gearing: " << mg.get_gearing();
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1506,8 +1505,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Gearing: " << mg.get_gearing_all()[0];
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1592,7 +1591,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \code
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Is the motor reversed? " << motor.is_reversed();
+	 *   std::cout << "Is the motor reversed? " << mg.is_reversed();
 	 *   // Prints "0"
 	 * }
 	 * \endcode
@@ -1605,14 +1604,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector conatining the following for each motor: 1 if the motor has been reversed and 0 if the motor was
+	 * \return A vector containing the following for each motor: 1 if the motor has been reversed and 0 if the motor was
 	 * not reversed, or PROS_ERR if the operation failed, setting errno.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Is the motor reversed? " << motor.is_reversed_all()[0];
+	 *   std::cout << "Is the motor reversed? " << mg.is_reversed_all()[0];
 	 *   // Prints "0"
 	 * }
 	 * \endcode
@@ -1637,8 +1636,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Type: " << mg.get_type();
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Type: " << static_cast<int>(mg.get_type());
 	 * }
 	 * \endcode
 	 */
@@ -1657,8 +1656,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, E_MOTOR_GEARSET_06, false, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Type: " << mg.get_type_all()[0];
+	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Type: " << static_cast<int>(mg.get_type_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1689,7 +1688,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_brake_mode(pros::MotorBrake::brake, 1);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1719,7 +1718,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD, 1);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1744,8 +1743,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \code
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode_all(pros::MotorBrake:brake);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode();
+	 *   mg.set_brake_mode_all(pros::MotorBrake::brake);
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1771,7 +1770,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << mg.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1803,7 +1802,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * mg.set_current_limit(1000);
 	 * while (true) {
-	 *   mg = controller_get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *   mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
 	 *   pros::delay(2);
 	 *   }
@@ -1833,7 +1832,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * mg.set_current_limit_all(1000);
 	 * while (true) {
-	 *   mg = controller_get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *   mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
 	 *   pros::delay(2);
 	 *   }
@@ -1864,7 +1863,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_encoder_units(E_MOTOR_ENCODER_DEGREES, 1);
-	 *   std::cout << "Encoder Units: " << mg.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1892,7 +1891,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_encoder_units(E_MOTOR_ENCODER_DEGREES, 1);
-	 *   std::cout << "Encoder Units: " << mg.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1917,7 +1916,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << mg.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1942,7 +1941,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << mg.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1964,11 +1963,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *  where m is the number of motors. In either case, errno will be set to E2BIG, but the operation still occurs
 	 *
 	 *
-	 * \param gearset
-	 *        The new geatset of the motor
-	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param gearsets
+	 *        A vector containing the new gearsets of the motors
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -1978,7 +1974,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing(pros::MotorGears::blue, 1);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1994,7 +1990,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
 	 * \param gearset
-	 *        The new geatset of the motor
+	 *        The new gearset of the motor
 	 *
 	 * \param index Optional parameter, 0 by default.
 	 * 				The zero indexed index of the motor in the motor group
@@ -2007,7 +2003,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing(E_MOTOR_GEARSET_06, 1);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2028,8 +2024,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 *  If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
 	 *  where m is the number of motors. In either case, errno will be set to E2BIG, but the operation still occurs
 	 *
-	 * \param gearset
-	 *        The a vector containing the new geatsets of the motors
+	 * \param gearsets
+	 *        A vector containing the new gearsets of the motors
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -2039,7 +2035,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing(pros::MotorGears::blue, 1);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2056,7 +2052,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
 	 * \param gearset
-	 *        The new geatset of the motor
+	 *        The new gearset of the motor
 	 *
 	 * \param index Optional parameter, 0 by default.
 	 * 				The zero indexed index of the motor in the motor group
@@ -2069,7 +2065,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing(E_MOTOR_GEARSET_06, 1);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2084,7 +2080,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * EDOM - The motor group is empty
 	 *
 	 * \param gearset
-	 *        The new geatset of the motor
+	 *        The new gearset of the motor
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -2094,7 +2090,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2109,7 +2105,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * EDOM - The motor group is empty
 	 *
 	 * \param gearset
-	 *        The new geatset of the motor
+	 *        The new gearset of the motor
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -2119,7 +2115,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << mg.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2138,6 +2134,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \param reverse
 	 *        True reverses the motor, false is default
 	 *
+	 * \param index Optional parameter, 0 by default.
+	 * 				The zero indexed index of the motor in the motor group
+	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -2147,11 +2146,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 * 		//reverse the motor at index 1 (port 3)
 	 *   mg.set_reversed(true, 1);
-	 *   std::cout << "Is this motor reversed? " << motor.is_reversed(1);
+	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
 	 * pros::delay(100);
 	 * 	// unreverse the motor at index 1 (port 3)
 	 *   mg.set_reversed(false, 1);
-	 *   std::cout << "Is this motor reversed? " << motor.is_reversed(1);
+	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
 	 * }
 	 * \endcode
 	 */
@@ -2176,7 +2175,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.set_reversed_all(true);
-	 *   std::cout << "Is this motor reversed? " << motor.is_reversed();
+	 *   std::cout << "Is this motor reversed? " << mg.is_reversed();
 	 * }
 	 * \endcode
 	 */
@@ -2208,7 +2207,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 *   mg.set_voltage_limit(10000, 1);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     // The motor on at index 1 (port 3) will not output more than 10 V
 	 *     pros::delay(2);
 	 *   }
@@ -2239,7 +2238,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 *   mg.set_voltage_limit_all(10000);
 	 *   while (true) {
-	 *     mg = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     // The motor will not output more than 10 V
 	 *     pros::delay(2);
 	 *   }

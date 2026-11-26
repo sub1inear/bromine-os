@@ -9,7 +9,7 @@
 /******************************************************************************/
 /**                        LLEMU Conditional Include                         **/
 /**                                                                          **/
-/**   When the libvgl versions of llemu.h is present, common.mk will         **/
+/**   When the liblvgl versions of llemu.h is present, common.mk will         **/
 /**   define a macro which lets this file know that liblvgl's llemu.h   is   **/
 /**   present. If it is, we conditionally include it so that it gets         **/
 /**   included into api.h.                                                   **/

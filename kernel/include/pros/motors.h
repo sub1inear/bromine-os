@@ -102,7 +102,7 @@ int32_t motor_move(int8_t port, int32_t voltage);
  * 	void autonomous() {
  * 		motor_move(1, 127);
  * 		delay(1000);
- * 		motor_break(1);
+ * 		motor_brake(1);
  * }
  * \endcode
  */
@@ -324,7 +324,7 @@ int32_t motor_modify_profiled_velocity(int8_t port, const int32_t velocity);
  * \code
  * void autonomous() {
  *   motor_move_absolute(1, 100, 100);
- *   printf("Motor Target: %d\n", motor_get_target_position(1));
+ *   printf("Motor Target: %f\n", motor_get_target_position(1));
  *   // Prints 100
  * }
  * \endcode
@@ -474,7 +474,7 @@ int32_t motor_get_direction(int8_t port);
  * void opcontrol() {
  *   while (true) {
  *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Efficiency: %d\n", motor_get_efficiency(1));
+ *     printf("Motor Efficiency: %f\n", motor_get_efficiency(1));
  *     delay(2);
  *   }
  * }
@@ -520,7 +520,7 @@ int32_t motor_is_over_current(int8_t port);
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return 1 if the temperature limit is exceeded and 0 if the the temperature
+ * \return 1 if the temperature limit is exceeded and 0 if the temperature
  * is below the limit, or PROS_ERR if the operation failed, setting errno.
  * 
  * \b Example
@@ -835,7 +835,7 @@ double motor_get_torque(int8_t port);
  * void opcontrol() {
  *   while (true) {
  *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Voltage: %lf\n", motor_get_voltage(1));
+ *     printf("Motor Voltage: %d\n", motor_get_voltage(1));
  *     delay(2);
  *   }
  * }
@@ -981,7 +981,7 @@ typedef struct motor_pid_full_s {
 	uint8_t filter;
 	/// The integral limit
 	uint16_t limit;
-	/// The threshold for determining if a position movement hasreached its goa l. This has no effect for velocity PID calculations.
+	/// The threshold for determining if a position movement has reached its goal. This has no effect for velocity PID calculations.
 	uint8_t threshold;
 	/// The rate at which the PID computation is run in ms
 	uint8_t loopspeed;

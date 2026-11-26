@@ -73,11 +73,11 @@ class Gps : public Device {
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
-	 * \param xInitial
+	 * \param x_initial
 	 * 				 Cartesian 4-Quadrant X initial position (meters)
-	 * \param yInitial
+	 * \param y_initial
 	 * 				 Cartesian 4-Quadrant Y initial position (meters)
-	 * \param headingInitial
+	 * \param heading_initial
 	 * 				 Initial heading (degrees)
 	 *
 	 * \b Example:
@@ -86,9 +86,9 @@ class Gps : public Device {
 	 * \endcode
 	 *
 	 */
-	explicit Gps(const std::uint8_t port, double xInitial, double yInitial, double headingInitial)
+	explicit Gps(const std::uint8_t port, double x_initial, double y_initial, double heading_initial)
 	    : Device(port, DeviceType::gps) {
-		pros::c::gps_set_position(port, xInitial, yInitial, headingInitial);
+		pros::c::gps_set_position(port, x_initial, y_initial, heading_initial);
 	};
 
 	/**
@@ -102,9 +102,9 @@ class Gps : public Device {
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
-	 * \param xOffset
+	 * \param x_offset
 	 * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
-	 * \param yOffset
+	 * \param y_offset
 	 * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
 	 *
 	 * \b Example:
@@ -113,8 +113,8 @@ class Gps : public Device {
 	 * \endcode
 	 *
 	 */
-	explicit Gps(const std::uint8_t port, double xOffset, double yOffset) : Device(port, DeviceType::gps) {
-		pros::c::gps_set_offset(port, xOffset, yOffset);
+	explicit Gps(const std::uint8_t port, double x_offset, double y_offset) : Device(port, DeviceType::gps) {
+		pros::c::gps_set_offset(port, x_offset, y_offset);
 	};
 
 	/**
@@ -128,15 +128,15 @@ class Gps : public Device {
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
-	 * \param xInitial
+	 * \param x_initial
 	 * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
-	 * \param yInitial
+	 * \param y_initial
 	 * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
-	 * \param headingInitial
+	 * \param heading_initial
 	 * 				 Initial Heading, with 0 being North, 90 being East, 180 being South, and 270 being West (degrees)
-	 * \param xOffset
+	 * \param x_offset
 	 * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
-	 * \param yOffset
+	 * \param y_offset
 	 * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
 	 *
 	 * \b Example:
@@ -145,10 +145,10 @@ class Gps : public Device {
 	 * \endcode
 	 *
 	 */
-	explicit Gps(const std::uint8_t port, double xInitial, double yInitial, double headingInitial, double xOffset,
-	             double yOffset)
+	explicit Gps(const std::uint8_t port, double x_initial, double y_initial, double heading_initial, double x_offset,
+	             double y_offset)
 	    : Device(port, DeviceType::gps) {
-		pros::c::gps_initialize_full(port, xInitial, yInitial, headingInitial, xOffset, yOffset);
+		pros::c::gps_initialize_full(port, x_initial, y_initial, heading_initial, x_offset, y_offset);
 	};
 
 	/**
@@ -161,15 +161,15 @@ class Gps : public Device {
 	 * ENODEV - The port cannot be configured as a GPS
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  xOffset
+	 * \param  x_offset
 	 * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
-	 * \param  yOffset
+	 * \param  y_offset
 	 * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
-	 * \param  xInitial
+	 * \param  x_initial
 	 * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
-	 * \param  yInitial
+	 * \param  y_initial
 	 * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
-	 * \param  headingInitial
+	 * \param  heading_initial
 	 *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -188,8 +188,8 @@ class Gps : public Device {
 	 * }
 	 * \endcode
 	 */
-	virtual std::int32_t initialize_full(double xInitial, double yInitial, double headingInitial, double xOffset,
-	                                     double yOffset) const;
+	virtual std::int32_t initialize_full(double x_initial, double y_initial, double heading_initial, double x_offset,
+	                                     double y_offset) const;
 
 	/**
 	 * Set the GPS's offset relative to the center of turning in meters.
@@ -200,9 +200,9 @@ class Gps : public Device {
 	 * ENODEV - The port cannot be configured as a GPS
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  xOffset
+	 * \param  x_offset
 	 * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
-	 * \param  yOffset
+	 * \param  y_offset
 	 * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -221,7 +221,7 @@ class Gps : public Device {
 	 * }
 	 * \endcode
 	 */
-	virtual std::int32_t set_offset(double xOffset, double yOffset) const;
+	virtual std::int32_t set_offset(double x_offset, double y_offset) const;
 
 	/**
 
@@ -247,10 +247,9 @@ class Gps : public Device {
 	 * ENODEV - The port cannot be configured as a GPS
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 GPS port number from 1-21
-	 * \return A struct (gps_position_s_t) containing the X and Y values if the operation
-	 * failed, setting errno.
+	 * \return A struct (gps_position_s_t) containing the X and Y values. If the
+	 * operation failed, all the structure's members are filled with PROS_ERR_F and
+	 * errno is set.
 	 *
 	 * \b Example
 	 * \code
@@ -261,7 +260,7 @@ class Gps : public Device {
 	 * 	Gps gps(GPS_PORT);
 	 *   while (true) {
 	 *     pos = gps.get_offset();
-	 *     screen_print(TEXT_MEDIUM, 1, "X Offset: %4d, Y Offset: %4d", pos.x, pos.y);
+	 *     pros::screen::print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
 	 *     delay(20);
 	 *   }
 	 * }
@@ -278,11 +277,11 @@ class Gps : public Device {
 	 * ENODEV - The port cannot be configured as a GPS
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  xInitial
+	 * \param  x_initial
 	 * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
-	 * \param  yInitial
+	 * \param  y_initial
 	 * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
-	 * \param  headingInitial
+	 * \param  heading_initial
 	 *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -296,13 +295,13 @@ class Gps : public Device {
 	 *  gps.set_position(1.3, 1.4, 180);
 	 *   while (true) {
 	 *     printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x,
-	 * 	   gps.get_position().y, gps.get_position().heading);
+	 * 	   gps.get_position().y, gps.get_heading());
 	 *     delay(20);
 	 *   }
 	 * }
 	 * \endcode
 	 */
-	virtual std::int32_t set_position(double xInitial, double yInitial, double headingInitial) const;
+	virtual std::int32_t set_position(double x_initial, double y_initial, double heading_initial) const;
 
 	/**
 	 * Set the GPS sensor's data rate in milliseconds, only applies to IMU on GPS.
@@ -327,7 +326,7 @@ class Gps : public Device {
 	 *  gps.set_data_rate(10);
 	 *   while (true) {
 	 *	 	printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x,
-	 * 	   gps.get_position().y, gps.get_position().heading);
+	 * 	   gps.get_position().y, gps.get_heading());
 	 *	 	delay(10);
 	 *   }
 	 * }
@@ -511,7 +510,7 @@ class Gps : public Device {
 	virtual pros::gps_orientation_s_t get_orientation() const;
 
 	/**
-	 * Gets the pitch of the robot in degrees relative to the starting oreintation.
+	 * Gets the pitch of the robot in degrees relative to the starting orientation.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -539,7 +538,7 @@ class Gps : public Device {
 	virtual double get_pitch() const;
 
 	/**
-	 * Gets the roll of the robot in degrees relative to the starting oreintation.
+	 * Gets the roll of the robot in degrees relative to the starting orientation.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -567,7 +566,7 @@ class Gps : public Device {
 	virtual double get_roll() const;
 
 	/**
-	 * Gets the yaw of the robot in degrees relative to the starting oreintation.
+	 * Gets the yaw of the robot in degrees relative to the starting orientation.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:
@@ -670,8 +669,8 @@ class Gps : public Device {
 	 * void opcontrol() {
 	 * 	Gps gps(GPS_PORT);
 	 *  while(true) {
-	 *		double gyro_z = gps.get_gyro_z();
-	 *		printf("gyro_z: %f\n", gyro_z);
+	 *		pros::gps_gyro_s_t gyro = gps.get_gyro_rate();
+	 *		printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
 	 *  	pros::delay(20);
 	 *  }
 	 * }
@@ -698,7 +697,7 @@ class Gps : public Device {
 	 * void opcontrol() {
 	 * 	Gps gps(GPS_PORT);
 	 *  while(true) {
-	 *		double gyro_x = gps.get_gyro_x();
+	 *		double gyro_x = gps.get_gyro_rate_x();
 	 *		printf("gyro_x: %f\n", gyro_x);
 	 *  	pros::delay(20);
 	 *  }
@@ -726,7 +725,7 @@ class Gps : public Device {
 	 * void opcontrol() {
 	 * 	Gps gps(GPS_PORT);
 	 *  while(true) {
-	 *		double gyro_y = gps.get_gyro_y();
+	 *		double gyro_y = gps.get_gyro_rate_y();
 	 *		printf("gyro_y: %f\n", gyro_y);
 	 *  	pros::delay(20);
 	 *  }
@@ -754,7 +753,7 @@ class Gps : public Device {
 	 * void opcontrol() {
 	 * 	Gps gps(GPS_PORT);
 	 *  while(true) {
-	 *		double gyro_z = gps.get_gyro_z();
+	 *		double gyro_z = gps.get_gyro_rate_z();
 	 *		printf("gyro_z: %f\n", gyro_z);
 	 *  	pros::delay(20);
 	 *  }
@@ -889,7 +888,7 @@ class Gps : public Device {
 	 * If this function is called multiple times, it will cycle through all the ports.
 	 * For example, if you have 1 gps sensor on the robot
 	 * this function will always return a gps sensor object for that port.
-	 * If you have 2 gps sensors, all the odd numered calls to this function will return objects
+	 * If you have 2 gps sensors, all the odd numbered calls to this function will return objects
 	 * for the lower port number,
 	 * all the even number calls will return gps objects for the higher port number
 	 *
@@ -912,13 +911,13 @@ namespace literals {
  *
  * \b Example
  * \code
- * using namespace literals;
+ * using namespace pros::literals;
  *
  * void opcontrol() {
  * 	 pros::Gps gps = 1_gps;
  *   while (true) {
- *     pos = gps.get_position();
- *     screen_print(TEXT_MEDIUM, 1, "X Position: %4d, Y Position: %4d", pos.x, pos.y);
+ *     pros::gps_position_s_t pos = gps.get_position();
+ *     pros::screen::print(TEXT_MEDIUM, 1, "X Position: %f, Y Position: %f", pos.x, pos.y);
  *     delay(20);
  *   }
  * }

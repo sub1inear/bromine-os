@@ -108,7 +108,7 @@ adi_port_config_e_t ext_adi_port_get_config(uint8_t smart_port, uint8_t adi_port
  * 
  * void opcontrol() {
  *   ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   printf("Port Value: %d\n", ext_adi_get_value(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *   printf("Port Value: %d\n", ext_adi_port_get_value(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -175,7 +175,7 @@ int32_t ext_adi_port_set_config(uint8_t smart_port, uint8_t adi_port, adi_port_c
  * 
  * void initialize() {
  *   ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
- *   ext_adi_set_value(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, HIGH);
+ *   ext_adi_port_set_value(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, HIGH);
  * }
  * \endcode
  */
@@ -374,7 +374,7 @@ int32_t ext_adi_analog_read_calibrated_HR(uint8_t smart_port, uint8_t adi_port);
  * 
  * void opcontrol() {
  *   while (true) {
- *     printf(“Sensor Value: %dn”, 
+ *     printf("Sensor Value: %d\n", 
  *       ext_adi_digital_read(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT)); 
  *     delay(5);
  *   }
@@ -505,7 +505,7 @@ int32_t ext_adi_pin_mode(uint8_t smart_port, uint8_t adi_port, uint8_t mode);
  * reached:
  * ENXIO - Either the ADI port value or the smart port value is not within its
  *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -540,7 +540,7 @@ int32_t ext_adi_motor_set(uint8_t smart_port, uint8_t adi_port, int8_t speed);
  * reached:
  * ENXIO - Either the ADI port value or the smart port value is not within its
  *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -552,13 +552,13 @@ int32_t ext_adi_motor_set(uint8_t smart_port, uint8_t adi_port, int8_t speed);
  * \b Example
  * \code
  * 
- * #define ADI_EXPANDER_PORT 20 #
- * define MOTOR_PORT 1
+ * #define ADI_EXPANDER_PORT 20
+ * #define MOTOR_PORT 1
  * 
  * void opcontrol() {
  *   ext_adi_motor_set(ADI_EXPANDER_PORT,
  *     MOTOR_PORT, 127); // Go full speed forward 
- *   printf(“Commanded Motor Power: %dn”,
+ *   printf("Commanded Motor Power: %d\n",
  *     ext_adi_motor_get(ADI_EXPANDER_PORT, MOTOR_PORT)); // Will display 127
  *   delay(1000); 
  *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
@@ -574,7 +574,7 @@ int32_t ext_adi_motor_get(uint8_t smart_port, uint8_t adi_port);
  * reached:
  * ENXIO - Either the ADI port value or the smart port value is not within its
  *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -628,13 +628,14 @@ typedef int32_t ext_adi_encoder_t;
  * \code
  * 
  * #define ADI_EXPANDER_PORT 20 
- * #define PORT_TOP 1 #define PORT_BOTTOM 2
+ * #define PORT_TOP 1
+ * #define PORT_BOTTOM 2
  * 
  * void opcontrol() {
  *   ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT,
  *     PORT_TOP, PORT_BOTTOM, false); 
  *   while (true) {
- *     printf(“Encoder Value: %dn”,
+ *     printf("Encoder Value: %d\n",
  *       ext_adi_encoder_get(enc));
  *     delay(5);
  *   }
@@ -1058,8 +1059,10 @@ typedef int32_t ext_adi_potentiometer_t;
  * ENXIO - The given value is not within the range of ADI Ports
  * EADDRINUSE - The port is not configured as a potentiometer
  *
- * \param port
- *        The ADI port to initialize as a gyro (from 1-8, 'a'-'h', 'A'-'H')
+ * \param smart_port
+ *        The smart port number that the ADI Expander is in
+ * \param adi_port
+ *        The ADI port to initialize as a potentiometer (from 1-8, 'a'-'h', 'A'-'H')
  * \param potentiometer_type
  *        An adi_potentiometer_type_e_t enum value specifying the potentiometer version type
  *

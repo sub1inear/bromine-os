@@ -61,7 +61,7 @@ const char* convert_args(const std::string& arg) {
      * 
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param color	The pen color to set (it is recommended to use values
      * 		 from the enum defined in colors.hpp)
@@ -72,7 +72,7 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      * }
      * 
      * void opcontrol() {
@@ -92,7 +92,7 @@ const char* convert_args(const std::string& arg) {
      * 
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param color	The pen color to set (in hex form)
      * 
@@ -123,7 +123,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      * 
      * \param color	The background color to set (it is recommended to use values
      * 					from the enum defined in colors.hpp)
@@ -135,7 +135,7 @@ const char* convert_args(const std::string& arg) {
      * \code
      * void initialize() {
      *   //set eraser color to red
-     *   set_eraser(red);
+     *   pros::screen::set_eraser(pros::Color::red);
      * }
      * 
      * void opcontrol() {
@@ -155,7 +155,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      * 
      * \param color	The background color to set to set (in hex form)
      * 
@@ -184,7 +184,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      * 
      * \return The current pen color in the form of a value from the enum 
      * defined in colors.h, or PROS_ERR if there was an error taking or 
@@ -193,13 +193,13 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      * }
      *
      * void opcontrol() {
      *   while(1){
      *     // Should print number equivalent to red defined in colors.hpp.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", get_pen());
+     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_pen());
      *   }
      * }
      * \endcode
@@ -211,7 +211,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \return The current eraser color in the form of a value from the enum
      *  defined in colors.h, or PROS_ERR if there was an error taking or 
@@ -220,13 +220,13 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_eraser(red);
+     *   pros::screen::set_eraser(pros::Color::red);
      * }
      *
      * void opcontrol() {
      *   while(1){
      *     // Should print number equivalent to red defined in colors.h.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", get_eraser());
+     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_eraser());
      *   }
      * }
      * \endcode
@@ -238,15 +238,15 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      *         taking or returning the screen mutex.
      * 
      *  * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_eraser(red);
+     *   pros::screen::set_eraser(pros::Color::red);
      * }
      *
      * void opcontrol() {
@@ -264,12 +264,12 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param start_line    The line from which scrolling will start
      * \param lines			The number of lines to scroll up
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred
      *  taking or returning the screen mutex.
      * 
      * \b Example
@@ -292,7 +292,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0	The (x,y) coordinates of the first corner of the
      * 						rectangular region
@@ -300,7 +300,7 @@ const char* convert_args(const std::string& arg) {
      * 						rectangular region
      * \param lines 	The number of lines to scroll upwards
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
@@ -320,7 +320,7 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0 	The (x,y) coordinates of the first corner of the
      * 						rectangular region of the screen
@@ -330,13 +330,13 @@ const char* convert_args(const std::string& arg) {
      * \param stride	Off-screen buffer width in pixels, such that image size
      * 						is stride-padding
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured taking
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred taking
      *  or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
-     *   uint32_t* buf = malloc(sizeof(uint32_t) * 400 * 200);
+     *   uint32_t* buf = (uint32_t*)malloc(sizeof(uint32_t) * 400 * 200);
      *   pros::screen::print(TEXT_MEDIUM, 1, "Line Here");
      *   // Copies area of the screen including text
      *   pros::screen::copy_area(0, 0, 400, 200, (uint32_t*)buf, 400 + 1);
@@ -351,11 +351,11 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x, y 	The (x,y) coordinates of the pixel
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
@@ -377,18 +377,18 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x, y 	The (x,y) coordinates of the erased
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *   // Color the Screen in Red
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::fill_rect(0,0,400,200);
      *   int i = 0;
      *   while(i < 200){
@@ -406,18 +406,18 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0	The (x, y) coordinates of the first point of the line
      * \param x1, y1 	The (x, y) coordinates of the second point of the line
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
-     * 	 pros::screen::set_pen(red);
+     * 	 pros::screen::set_pen(pros::Color::red);
      *   // Draw line down the screen at x = 100
      *   pros::screen::draw_line(100,0,100,200);
      * }
@@ -430,19 +430,19 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0	The (x, y) coordinates of the first point of the line
      * \param x1, y1 	The (x, y) coordinates of the second point of the line
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *   // Color the Screen in Red
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::fill_rect(0,0,400,200);
      *   // Erase line down the screen at x = 100
      *   pros::screen::erase_line(100,0,100,200);
@@ -456,18 +456,18 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
      * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::draw_rect(1,1,480,200);
      * }
      * \endcode
@@ -479,19 +479,19 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
      * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *   // Draw Box Around Half the Screen in Red
-     *   pros::screen::set_eraser(red);
+     *   pros::screen::set_eraser(pros::Color::red);
      *   pros::screen::erase_rect(5,5,240,200);
      * }
      * \endcode
@@ -504,19 +504,19 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
      * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *   // Fill Around Half the Screen in Red
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::fill_rect(5,5,240,200);
      * }
      * \endcode
@@ -528,19 +528,19 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x, y 	The (x,y) coordinates of the center of the circle
-     * \param r 	The radius of the circle
+     * \param radius 	The radius of the circle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *   // Draw a circle with radius of 100 in red
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::draw_circle(240, 200, 100);
      * }
      * \endcode
@@ -552,21 +552,21 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x, y 	The (x,y) coordinates of the center of the circle
-     * \param r 	The radius of the circle
+     * \param radius 	The radius of the circle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::fill_rect(5,5,240,200);
      *   // Erase a circle with radius of 100 in blue
-     *   pros::screen::set_pen(blue);
+     *   pros::screen::set_pen(pros::Color::blue);
      *   pros::screen::erase_circle(240, 200, 100);
      * }
      * \endcode
@@ -579,21 +579,21 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      *
      * \param x, y 	The (x,y) coordinates of the center of the circle
-     * \param r 	The radius of the circle
+     * \param radius 	The radius of the circle
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * taking or returning the screen mutex.
      * 
      * \b Example
      * \code
     * void opcontrol() {
-     *   pros::screen::set_pen(red);
+     *   pros::screen::set_pen(pros::Color::red);
      *   pros::screen::fill_rect(5,5,240,200);
-     *   // Fill a circlular area with radius of 100 in blue
-     *   pros::screen::set_pen(blue);
+     *   // Fill a circular area with radius of 100 in blue
+     *   pros::screen::set_pen(pros::Color::blue);
      *   pros::screen::fill_circle(240, 200, 100);
      * }
      * \endcode
@@ -615,20 +615,21 @@ const char* convert_args(const std::string& arg) {
      * \param line The line number on which to print
      * \param x The (x,y) coordinates of the top left corner of the string
      * \param y The (x,y) coordinates of the top left corner of the string
-     * \param fmt  Format string
+     * \param text  Format string
      * \param ...  Optional list of arguments for the format string
      * 
      * \b Example
      * \code
      * void opcontrol() {
      *    int i = 0;
-     *    pros::screen::set_pen(blue);
+     *    pros::screen::set_pen(pros::Color::blue);
      *    while(1){
      *       // Will print seconds started since program started on line 3
      *       pros::screen::print(pros::TEXT_MEDIUM, 3, "Seconds Passed: %3d", i++);
      *       pros::delay(1000);
      *    }
      * }
+     * \endcode
      */
     template <typename... Params>
     void print(pros::text_format_e_t txt_fmt, const std::int16_t line, const char* text, Params... args){
@@ -652,7 +653,7 @@ const char* convert_args(const std::string& arg) {
      * 
      * \return The last_touch_e_t enum specifier that indicates the last touch status of the screen (E_TOUCH_EVENT_RELEASE, E_TOUCH_EVENT_PRESS, or E_TOUCH_EVENT_PRESS_AND_HOLD).
      * This will be released by default if no action was taken. 
-     * If an error occured, the screen_touch_status_s_t will have its 
+     * If an error occurred, the screen_touch_status_s_t will have its 
      * last_touch_e_t enum specifier set to E_TOUCH_ERR, and other values set to -1.
      * 
      * \b Example
@@ -661,7 +662,7 @@ const char* convert_args(const std::string& arg) {
      *   int i = 0;
      *   pros::screen_touch_status_s_t status;
      *   while(1){
-     *     status = pros::touch_status();
+     *     status = pros::screen::touch_status();
      *
      *     // Will print various information about the last touch
      *     pros::screen::print(TEXT_MEDIUM, 1, "Touch Status (Type): %d", status.touch_status);
@@ -681,12 +682,12 @@ const char* convert_args(const std::string& arg) {
      *
      * This function uses the following values of errno when an error state is
      * reached:
-     * EACCESS - Another resource is currently trying to access the screen mutex.
+     * EACCES - Another resource is currently trying to access the screen mutex.
      * 
      * \param cb Function pointer to callback when event type happens
      * \param event_type Touch event that will trigger the callback.
      * 
-     * \return 1 if there were no errors, or PROS_ERR if an error occured 
+     * \return 1 if there were no errors, or PROS_ERR if an error occurred 
      * while taking or returning the screen mutex.
      * 
      * \b Example

@@ -95,7 +95,7 @@ class Imu : public Device {
 	 * If this function is called multiple times, it will cycle through all the ports.
 	 * For example, if you have 1 IMU sensor on the robot
 	 * this function will always return a IMU sensor object for that port.
-	 * If you have 2 IMU sensors, all the odd numered calls to this function will return objects
+	 * If you have 2 IMU sensors, all the odd numbered calls to this function will return objects
 	 * for the lower port number,
 	 * all the even number calls will return IMU objects for the higher port number
 	 *
@@ -219,8 +219,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The degree value or PROS_ERR_F if the operation failed, setting
 	 * errno.
 	 *
@@ -255,8 +253,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The degree value or PROS_ERR_F if the operation failed, setting
 	 * errno.
 	 *
@@ -286,8 +282,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The quaternion representing the sensor's orientation. If the
 	 * operation failed, all the quaternion's members are filled with PROS_ERR_F and
 	 * errno is set.
@@ -319,8 +313,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The Euler angles representing the sensor's orientation. If the
 	 * operation failed, all the structure's members are filled with PROS_ERR_F and
 	 * errno is set.
@@ -352,8 +344,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The pitch angle, or PROS_ERR_F if the operation failed, setting
 	 * errno.
 	 *
@@ -383,8 +373,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The roll angle, or PROS_ERR_F if the operation failed, setting errno.
 	 *
 	 * \b Example
@@ -413,8 +401,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The yaw angle, or PROS_ERR_F if the operation failed, setting errno.
 	 *
 	 * \b Example
@@ -443,8 +429,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The raw gyroscope values. If the operation failed, all the
 	 * structure's members are filled with PROS_ERR_F and errno is set.
 	 *
@@ -475,8 +459,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -512,8 +494,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -549,8 +529,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -586,8 +564,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -623,8 +599,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -660,8 +634,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -691,8 +663,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -723,8 +693,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target value for the heading value to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -758,8 +726,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target value for the rotation value to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -794,8 +760,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target value for yaw value to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -829,8 +793,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target value for the pitch value to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -865,8 +827,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target euler values for the euler values to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -901,8 +861,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \param  target
 	 * 				 Target euler values for the euler values to be set to
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -918,7 +876,7 @@ class Imu : public Device {
 	 *
 	 *   while (true) {
 	 *     // Set the sensor's euler values to 50
-	 *     imu.set_euler(50);
+	 *     imu.set_euler({50, 50, 50});
 	 *     delay(20);
 	 *
 	 *     // Do something with sensor
@@ -936,8 +894,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The raw accelerometer values. If the operation failed, all the
 	 * structure's members are filled with PROS_ERR_F and errno is set.
 	 *
@@ -970,8 +926,6 @@ class Imu : public Device {
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
 	 * \return The Inertial Sensor's status code, or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -986,7 +940,7 @@ class Imu : public Device {
 	 *   while (true) {
 	 *     // Get the sensor's status
 	 *     pros::ImuStatus status = imu.get_status();
-	 *     cout << "Status: " << status << endl;
+	 *     cout << "Status: " << static_cast<int>(status) << endl;
 	 *     delay(20);
 	 *
 	 *     // Do something with sensor
@@ -1033,9 +987,7 @@ class Imu : public Device {
 	 * ENXIO - The given value is not within the range of V5 ports (1-21).
 	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 *
-	 * \param  port
-	 * 				 The V5 Inertial Sensor port number from 1-21
-	 * \returns The physical orientation of the Inertial Sensor or PROS_ERR if an error occured.
+	 * \returns The physical orientation of the Inertial Sensor or PROS_ERR if an error occurred.
 	 *
 	 */
 	virtual imu_orientation_e_t get_physical_orientation() const;

@@ -95,7 +95,6 @@ int32_t rotation_reset(uint8_t port);
  * #define ROTATION_PORT 1
  * 
  * void initialize() {
- *   pros::Rotation rotation_sensor(ROTATION_PORT);
  *   rotation_set_data_rate(ROTATION_PORT, 5);
  * }
  * \endcode
@@ -267,7 +266,6 @@ int32_t rotation_get_angle(uint8_t port);
  * #define ROTATION_PORT 1
  * 
  * void opcontrol() {
- *   Rotation rotation_sensor(ROTATION_PORT);
  *   while (true) {
  * 
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
@@ -299,7 +297,6 @@ int32_t rotation_set_reversed(uint8_t port, bool value);
  * #define ROTATION_PORT 1
  * 
  * void opcontrol() {
- *   Rotation rotation_sensor(ROTATION_PORT);
  *   while (true) {
  * 
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
@@ -333,7 +330,6 @@ int32_t rotation_reverse(uint8_t port);
  * #define ROTATION_PORT 1
  * 
  * void opcontrol() {
- *   Rotation rotation_sensor(ROTATION_PORT);
  *   bool reverse_flag = true;
  *   while (true) {
  * 
@@ -366,7 +362,6 @@ int32_t rotation_init_reverse(uint8_t port, bool reverse_flag);
  * #define ROTATION_PORT 1
  * 
  * void opcontrol() {
- *   Rotation rotation_sensor(ROTATION_PORT);
  *   while (true) {
  * 
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){

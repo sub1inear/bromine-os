@@ -70,7 +70,7 @@ typedef enum {
 	E_TOUCH_PRESSED,
 	/// User is holding screen down
 	E_TOUCH_HELD,
-	/// An error occured while taking/returning the mutex
+	/// An error occurred while taking/returning the mutex
 	E_TOUCH_ERROR
 } last_touch_e_t;
 
@@ -123,7 +123,7 @@ namespace c {
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param color	The pen color to set (it is recommended to use values
  * 		 from the enum defined in colors.h)
@@ -153,7 +153,7 @@ uint32_t screen_set_pen(uint32_t color);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param color	The background color to set (it is recommended to use values
  * 					from the enum defined in colors.h)
@@ -182,7 +182,7 @@ uint32_t screen_set_eraser(uint32_t color);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \return The current pen color in the form of a value from the enum defined
  *         in colors.h, or PROS_ERR if there was an error taking or returning
@@ -209,7 +209,7 @@ uint32_t screen_get_pen(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \return The current eraser color in the form of a value from the enum
  *         defined in colors.h, or PROS_ERR if there was an error taking or
@@ -236,9 +236,9 @@ uint32_t screen_get_eraser(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -262,12 +262,12 @@ uint32_t screen_erase(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param start_line    The line from which scrolling will start
  * \param lines			The number of lines to scroll up
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -290,7 +290,7 @@ uint32_t screen_scroll(int16_t start_line, int16_t lines);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0	The (x,y) coordinates of the first corner of the
  * 						rectangular region
@@ -298,7 +298,7 @@ uint32_t screen_scroll(int16_t start_line, int16_t lines);
  * 						rectangular region
  * \param lines 	The number of lines to scroll upwards
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *           taking or returning the screen mutex.
  *
  * \b Example
@@ -318,7 +318,7 @@ uint32_t screen_scroll_area(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int1
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0 	The (x,y) coordinates of the first corner of the
  * 						rectangular region of the screen
@@ -328,7 +328,7 @@ uint32_t screen_scroll_area(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int1
  * \param stride	Off-screen buffer width in pixels, such that image size
  * 						is stride-padding
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -349,11 +349,11 @@ uint32_t screen_copy_area(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint32
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x, y 	The (x,y) coordinates of the pixel
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -375,11 +375,11 @@ uint32_t screen_draw_pixel(int16_t x, int16_t y);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x, y 	The (x,y) coordinates of the erased
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -404,12 +404,12 @@ uint32_t screen_erase_pixel(int16_t x, int16_t y);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0	The (x, y) coordinates of the first point of the line
  * \param x1, y1 	The (x, y) coordinates of the second point of the line
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -428,12 +428,12 @@ uint32_t screen_draw_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0	The (x, y) coordinates of the first point of the line
  * \param x1, y1 	The (x, y) coordinates of the second point of the line
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -454,12 +454,12 @@ uint32_t screen_erase_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
  * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -477,12 +477,12 @@ uint32_t screen_draw_rect(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
  * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -502,12 +502,12 @@ uint32_t screen_erase_rect(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x0, y0 	The (x,y) coordinates of the first point of the rectangle
  * \param x1, y1 	The (x,y) coordinates of the second point of the rectangle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -526,12 +526,12 @@ uint32_t screen_fill_rect(int16_t x0, int16_t y0, int16_t x1, int16_t y1);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x, y 	The (x,y) coordinates of the center of the circle
- * \param r 	The radius of the circle
+ * \param radius 	The radius of the circle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -550,12 +550,12 @@ uint32_t screen_draw_circle(int16_t x, int16_t y, int16_t radius);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x, y 	The (x,y) coordinates of the center of the circle
- * \param r 	The radius of the circle
+ * \param radius 	The radius of the circle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -577,12 +577,12 @@ uint32_t screen_erase_circle(int16_t x, int16_t y, int16_t radius);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param x, y 	The (x,y) coordinates of the center of the circle
- * \param r 	The radius of the circle
+ * \param radius 	The radius of the circle
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *         taking or returning the screen mutex.
  *
  * \b Example
@@ -590,7 +590,7 @@ uint32_t screen_erase_circle(int16_t x, int16_t y, int16_t radius);
  * void opcontrol() {
  *   screen_set_pen(COLOR_RED);
  *   screen_fill_rect(5,5,240,200);
- *   // Fill a circlular area with radius of 100 in COLOR_BLUE
+ *   // Fill a circular area with radius of 100 in COLOR_BLUE
  *   screen_set_pen(COLOR_BLUE);
  *   screen_fill_circle(240, 200, 100);
  * }
@@ -613,7 +613,7 @@ uint32_t screen_fill_circle(int16_t x, int16_t y, int16_t radius);
  * NOT SUPPORT SMALL) \param line The line number on which to print \param text  Format string \param ...  Optional list
  * of arguments for the format string
  *
- *  \return 1 if there were no errors, or PROS_ERR if an error occured
+ *  \return 1 if there were no errors, or PROS_ERR if an error occurred
  *          taking or returning the screen mutex.
  *
  * \b Example
@@ -645,7 +645,7 @@ uint32_t screen_print(text_format_e_t txt_fmt, const int16_t line, const char* t
  * \param text  Format string
  * \param ...  Optional list of arguments for the format string
  *
- *  \return 1 if there were no errors, or PROS_ERR if an error occured
+ *  \return 1 if there were no errors, or PROS_ERR if an error occurred
  *          taking or returning the screen mutex.
  *
  * \b Example
@@ -656,7 +656,7 @@ uint32_t screen_print(text_format_e_t txt_fmt, const int16_t line, const char* t
  *   screen_set_pen(COLOR_BLUE);
  *   while(1){
  *     // Will print seconds started since program started.
- *     screen_print_at(TEXT_SMALL, 3, "Seconds Passed: %3d", i++);
+ *     screen_print_at(TEXT_SMALL, 3, 3, "Seconds Passed: %3d", i++);
  *     delay(1000);
  *   }
  * }
@@ -675,13 +675,13 @@ uint32_t screen_print_at(text_format_e_t txt_fmt, const int16_t x, const int16_t
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param txt_fmt Text format enum that determines if the text is medium, large, medium_center, or large_center. (DOES
  * NOT SUPPORT SMALL) \param line The line number on which to print \param text  Format string \param args List of
  * arguments for the format string
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *          while taking or returning the screen mutex.
  *
  * 
@@ -701,14 +701,14 @@ uint32_t screen_vprintf(text_format_e_t txt_fmt, const int16_t line, const char*
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param txt_fmt Text format enum that determines if the text is small, medium, or large.
  * \param x, y The (x,y) coordinates of the top left corner of the string
  * \param text  Format string
  * \param args List of arguments for the format string
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *          while taking or returning the screen mutex.
  *
  */
@@ -725,7 +725,7 @@ uint32_t screen_vprintf_at(text_format_e_t txt_fmt, const int16_t x, const int16
  *
  * \return The last_touch_e_t enum specifier that indicates the last touch status of the screen (E_TOUCH_EVENT_RELEASE,
  * E_TOUCH_EVENT_PRESS, or E_TOUCH_EVENT_PRESS_AND_HOLD). This will be released by default if no action was taken. If an
- * error occured, the screen_touch_status_s_t will have its last_touch_e_t enum specifier set to E_TOUCH_ERR, and other
+ * error occurred, the screen_touch_status_s_t will have its last_touch_e_t enum specifier set to E_TOUCH_ERR, and other
  * values set to -1.
  *
  * \b Example
@@ -754,12 +754,12 @@ screen_touch_status_s_t screen_touch_status(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * EACCESS - Another resource is currently trying to access the screen mutex.
+ * EACCES - Another resource is currently trying to access the screen mutex.
  *
  * \param cb Function pointer to callback when event type happens
  * \param event_type Touch event that will trigger the callback.
  *
- * \return 1 if there were no errors, or PROS_ERR if an error occured
+ * \return 1 if there were no errors, or PROS_ERR if an error occurred
  *          while taking or returning the screen mutex.
  *
  * \b Example

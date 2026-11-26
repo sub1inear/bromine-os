@@ -414,7 +414,7 @@ class Optical : public Device {
 	/**
 	 * Set integration time (update rate) of the optical sensor in milliseconds, with
 	 * minimum time being 3 ms and maximum time being 712 ms. Default is 100 ms, with the
-	 * optical sensor communciating with the V5 brain every 20 ms.
+	 * optical sensor communicating with the V5 brain every 20 ms.
 	 *
 	 * This function uses the following values of errno when an error state is
 	 * reached:

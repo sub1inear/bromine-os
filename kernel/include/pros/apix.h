@@ -4,7 +4,7 @@
  *
  * PROS Extended API header
  *
- * Contains additional declarations for use by advaned users of PROS. These
+ * Contains additional declarations for use by advanced users of PROS. These
  * functions do not typically have as much error handling or require deeper
  * knowledge of real time operating systems.
  *
@@ -67,7 +67,7 @@ typedef void* sem_t;
  * task_t task = task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
  *                           TASK_STACK_DEPTH_DEFAULT, "task_fn");
  * task_delay(1000);
- * // in another task somewhere else, this will abort the task_delay bove:
+ * // in another task somewhere else, this will abort the task_delay above:
  * task_abort_delay(task);
  * \endcode
  */
@@ -92,7 +92,7 @@ bool task_abort_delay(task_t task);
     * task_t task_to_notify = task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
     *                           TASK_STACK_DEPTH_DEFAULT, "task_fn2");
     * 
-    * task_notify_ext(task_to_notify, 0, NOTIFY_ACTION_INCREMENT, NULL);
+    * task_notify_ext(task_to_notify, 0, NOTIFY_ACTION_INCR, NULL);
     * 
     * task_notify_when_deleting(task_to_delete, task_get_current(), 0, NOTIFY_ACTION_NONE);
     * task_delete(task_to_delete);
@@ -127,7 +127,7 @@ void task_notify_when_deleting(task_t target_task, task_t task_to_notify, uint32
  *
  * void opcontrol(void) {
 *   while (1) {
-*     if (joystick_get_digital(1, 7, JOY_UP)) {
+*     if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
 *       task_t owner = mutex_get_owner(mutex);
 *       if (owner != NULL) {
 *         printf("Mutex is owned by task %s", task_get_name(owner));
@@ -143,7 +143,7 @@ void task_notify_when_deleting(task_t target_task, task_t task_to_notify, uint32
 task_t mutex_get_owner(mutex_t mutex);
 
 /**
- * Creates a counting sempahore.
+ * Creates a counting semaphore.
  *
  * \param max_count
  *        The maximum count value that can be reached.
@@ -160,9 +160,9 @@ task_t mutex_get_owner(mutex_t mutex);
  *
  * void task_fn(void* param) {
  *   while(1) {
- *     sem_take(sem, 1000);
+ *     sem_wait(sem, 1000);
  *     // critical section
- *     sem_give(sem);
+ *     sem_post(sem);
  *     task_delay(1000);
  *   }
  * }
@@ -186,9 +186,9 @@ sem_t sem_create(uint32_t max_count, uint32_t init_count);
  * 
  * void task_fn(void* param) { 
  *   while(1) {
- *     sem_take(sem, 1000);
+ *     sem_wait(sem, 1000);
  *     // critical section
- *     sem_give(sem);
+ *     sem_post(sem);
  *     task_delay(1000);
  *   }
  * }
@@ -197,7 +197,7 @@ sem_t sem_create(uint32_t max_count, uint32_t init_count);
  *
  * void opcontrol(void) {
  *   while (1) {
- *     if (joystick_get_digital(1, 7, JOY_UP)) {
+ *     if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
  *       // honestly this is a bad example because you should never 
  *       // delete a semaphore like this
  *       sem_delete(sem);
@@ -222,9 +222,9 @@ void sem_delete(sem_t sem);
  *
  * void task_fn(void* param) {
  *   while(1) {
- *     sem_take(sem, 1000);
+ *     sem_wait(sem, 1000);
  *     // critical section
- *     sem_give(sem);
+ *     sem_post(sem);
  *     task_delay(1000);
  *   }
  * }
@@ -243,11 +243,11 @@ sem_t sem_binary_create(void);
  *        Semaphore to wait on
  * \param timeout
  *        Time to wait before the semaphore's becomes available. A timeout of 0
- *        can be used to poll the sempahore. TIMEOUT_MAX can be used to block
+ *        can be used to poll the semaphore. TIMEOUT_MAX can be used to block
  *        indefinitely.
  *
  * \return True if the semaphore was successfully take, false otherwise. If
- * false is returned, then errno is set with a hint about why the sempahore
+ * false is returned, then errno is set with a hint about why the semaphore
  * couldn't be taken.
  * 
  * \b Example:
@@ -263,7 +263,7 @@ sem_t sem_binary_create(void);
  *       continue;
  *     }
  *     // critical section
- *     sem_give(sem);
+ *     sem_post(sem);
  *     task_delay(1000);
  *   }
  * }
@@ -272,7 +272,7 @@ sem_t sem_binary_create(void);
  *
  * void opcontrol(void) {
  *   while (1) {
- *     if (sem_wait(sem, 0))) {
+ *     if (sem_wait(sem, 0)) {
  *       printf("Semaphore is available");
  *     }
  *     task_delay(20);
@@ -301,7 +301,7 @@ bool sem_wait(sem_t sem, uint32_t timeout);
  *   while(1) {
  *     sem_post(sem); // increments, mimicking to "claim"
  *     // critical section
- *     sem_give(sem);
+ *     sem_post(sem);
  *     task_delay(1000);
  *   }
  * }
@@ -327,10 +327,10 @@ bool sem_post(sem_t sem);
  * sem_t sem = sem_create(1, 0);
  * printf("semaphore count: %d", sem_get_count(sem));
  *  // semaphore count: 0
- * sem_take(sem, 1000);
+ * sem_post(sem);
  * printf("semaphore count: %d", sem_get_count(sem));
  *  // semaphore count: 1
- * sem_give(sem);
+ * sem_wait(sem, 1000);
  * printf("semaphore count: %d", sem_get_count(sem));
  *  // semaphore count: 0
  *
@@ -356,7 +356,7 @@ uint32_t sem_get_count(sem_t sem);
  *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
  *   queue_prepend(queue, item, 1000);
  *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_length(queue));
+ *   printf("queue length: %d", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -375,7 +375,7 @@ queue_t queue_create(uint32_t length, uint32_t item_size);
  *        to attempt to post without blocking. TIMEOUT_MAX can be used to block
  *        indefinitely.
  *
- * \return True if the item was preprended, false otherwise.
+ * \return True if the item was prepended, false otherwise.
  *
  * \b Example:
  * \code
@@ -384,8 +384,9 @@ queue_t queue_create(uint32_t length, uint32_t item_size);
  *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
  *   queue_prepend(queue, item, 1000);
  *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_length(queue));
+ *   printf("queue length: %d", queue_get_waiting(queue));
  * }
+ * \endcode
  */
 bool queue_prepend(queue_t queue, const void* item, uint32_t timeout);
 
@@ -402,7 +403,7 @@ bool queue_prepend(queue_t queue, const void* item, uint32_t timeout);
  *        to attempt to post without blocking. TIMEOUT_MAX can be used to block
  *        indefinitely.
  *
- * \return True if the item was preprended, false otherwise.
+ * \return True if the item was prepended, false otherwise.
  * 
  * \b Example:
  * \code
@@ -411,7 +412,7 @@ bool queue_prepend(queue_t queue, const void* item, uint32_t timeout);
  *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
  *   queue_prepend(queue, item, 1000);
  *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_length(queue));
+ *   printf("queue length: %d", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -575,7 +576,7 @@ void queue_reset(queue_t queue);
  *
  * \param port
  *        The port number to register the device
- * \param device
+ * \param device_type
  *        The type of device to register
  *
  * \return 1 upon success, PROS_ERR upon failure
@@ -592,7 +593,7 @@ int registry_bind_port(uint8_t port, v5_device_e_t device_type);
 /**
  * Deregisters a devices from the given zero-indexed port
  *
- * Removes the device registed in the given port, if there is one.
+ * Removes the device registered in the given port, if there is one.
  *
  * This function uses the following values of errno when an error state is
  * reached:
@@ -668,10 +669,10 @@ v5_device_e_t registry_get_plugged_type(uint8_t port);
  * Enable/disable the PROS banner printed to the serial stream.
  *
  * \warning This function must be called BEFORE the PROS daemon starts.
- * The easiest way to acheive this is to NOT call this function directly, 
+ * The easiest way to achieve this is to NOT call this function directly, 
  * and instead use the BANNER_ENABLE macro.
  *
- * \param enable
+ * \param enabled
  *          Whether the banner should be enabled or disabled.
  */
 void enable_banner(bool enabled);
@@ -687,7 +688,7 @@ void enable_banner(bool enabled);
  *
  * \warning This macro must be used in global scope, outside of any function.
  *
- * \param enable
+ * \param enabled
  *          Whether the banner should be enabled or disabled.
  */
 #ifdef __cplusplus
@@ -718,8 +719,9 @@ void enable_banner(bool enabled);
  * \b Example:
  * \code
  * void opcontrol(void) {
- *   serctl(SERCTL_SET_BAUDRATE, (void*) 9600);
+ *   serctl(SERCTL_DISABLE_COBS, NULL);
  * }
+ * \endcode
  */
 int32_t serctl(const uint32_t action, void* const extra_arg);
 
@@ -751,8 +753,8 @@ int32_t serctl(const uint32_t action, void* const extra_arg);
  * \b Example:
  * \code
  * void opcontrol(void) {
- *   int32_t fd = open("serial", O_RDWR);
- *   fdctl(fd, SERCTL_SET_BAUDRATE, (void*) 9600);
+ *   int32_t fd = open("/dev/1", O_RDWR);
+ *   fdctl(fd, DEVCTL_SET_BAUDRATE, (void*) 9600);
  * }
  * \endcode
  */

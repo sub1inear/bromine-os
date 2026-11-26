@@ -149,7 +149,7 @@ namespace c {
 ///@{
 
 /**
- * Clears the vision sensor LED color, reseting it back to its default behavior,
+ * Clears the vision sensor LED color, resetting it back to its default behavior,
  * displaying the most prominent object signature color.
  *
  * This function uses the following values of errno when an error state is
@@ -208,7 +208,7 @@ int32_t vision_clear_led(uint8_t port);
  *   vision_signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
  * vision_set_signature(VISION_PORT, EXAMPLE_SIG, &RED_SIG);
  * while (true) {
- *   vision_signature_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
+ *   vision_object_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
  *   // Gets the largest object of the EXAMPLE_SIG signature
  *   printf("sig: %d", rtn.signature);
  *   // Prints "sig: 1"
@@ -253,7 +253,7 @@ vision_signature_s_t vision_signature_from_utility(const int32_t id, const int32
  * #define OTHER_SIG 2
  * 
  * void opcontrol() {
- *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG);
+ *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
  * }
  * \endcode
  */
@@ -311,7 +311,7 @@ vision_object_s_t vision_get_by_size(uint8_t port, const uint32_t size_id);
  * \param size_id
  *        The object to read from a list roughly ordered by object size
  *        (0 is the largest item, 1 is the second largest, etc.)
- * \param signature
+ * \param sig_id
  *        The signature ID [1-7] for which an object will be returned.
  *
  * \return The vision_object_s_t object corresponding to the given signature and
@@ -362,7 +362,7 @@ vision_object_s_t vision_get_by_sig(uint8_t port, const uint32_t size_id, const 
  * #define OTHER_SIG 2
  * 
  * void opcontrol() {
- *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG);
+ *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
  *   while (true) {
  *     vision_object_s_t rtn = vision_get_by_code(VISION_PORT, 0, code1);
  *     // Gets the largest object
@@ -460,7 +460,7 @@ int32_t vision_get_white_balance(uint8_t port);
  * \param sig
  *        The signature for which the contents will be printed
  *
- * \return 1 if no errors occured, PROS_ERR otherwise
+ * \return 1 if no errors occurred, PROS_ERR otherwise
  * 
  * \b Example
  * \code
@@ -537,7 +537,7 @@ int32_t vision_read_by_size(uint8_t port, const uint32_t size_id, const uint32_t
  * \param size_id
  *        The object to read from a list roughly ordered by object size
  *        (0 is the largest item, 1 is the second largest, etc.)
- * \param signature
+ * \param sig_id
  *        The signature ID [1-7] for which objects will be returned.
  * \param[out] object_arr
  *             A pointer to copy the objects into
@@ -653,7 +653,7 @@ vision_signature_s_t vision_get_signature(uint8_t port, const uint8_t signature_
  * \param[in] signature_ptr
  *            A pointer to the signature to save
  *
- * \return 1 if no errors occured, PROS_ERR otherwise
+ * \return 1 if no errors occurred, PROS_ERR otherwise
  * 
  * \b Example
  * \code
@@ -680,7 +680,7 @@ int32_t vision_set_signature(uint8_t port, const uint8_t signature_id, vision_si
  *
  * \param port
  * 		    The V5 port number from 1-21
- * \param enabled
+ * \param enable
  * 		    Pass 0 to disable, 1 to enable
  *
  * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -707,7 +707,7 @@ int32_t vision_set_auto_white_balance(uint8_t port, const uint8_t enable);
  *
  * \param port
  *        The V5 port number from 1-21
- * \param percent
+ * \param exposure
  *        The new exposure setting from [0,150]
  *
  * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -817,7 +817,7 @@ int32_t vision_set_zero_point(uint8_t port, vision_zero_e_t zero_point);
  * This functions uses the following values of errno when an error state is
  * reached:
  * ENXIO - The given port is not within the range of V5 ports (1-21)
- * EACCESS - Anothe resources is currently trying to access the port
+ * EACCES - Another resource is currently trying to access the port
  *
  * \param port
  *        The V5 port number from 1-21

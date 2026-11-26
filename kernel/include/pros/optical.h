@@ -202,7 +202,7 @@ double optical_get_brightness(uint8_t port);
  *
  * \param port
  *        The V5 Optical Sensor port number from 1-21
- * \return poximity value if the operation was successful or PROS_ERR if
+ * \return proximity value if the operation was successful or PROS_ERR if
  * the operation failed, setting errno.
  * 
  * \b Example
@@ -222,8 +222,6 @@ int32_t optical_get_proximity(uint8_t port);
 /**
  * Set the pwm value of the White LED
  *
- * value that ranges from 0 to 100
- *
  * This function uses the following values of errno when an error state is
  * reached:
  * ENXIO - The given value is not within the range of V5 ports (1-21).
@@ -231,6 +229,8 @@ int32_t optical_get_proximity(uint8_t port);
  *
  * \param port
  *        The V5 Optical Sensor port number from 1-21
+ * \param value
+ *        value that ranges from 0 to 100
  * \return 1 if the operation is successful or PROS_ERR if the operation failed,
  * setting errno.
  * 

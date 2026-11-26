@@ -117,15 +117,15 @@ namespace c {
  *
  * \param  port
  * 				 The V5 GPS port number from 1-21
- * \param  xOffset
+ * \param  x_offset
  * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
- * \param  yOffset
+ * \param  y_offset
  * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
- * \param  xInitial
+ * \param  x_initial
  * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
- * \param  yInitial
+ * \param  y_initial
  * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
- * \param  headingInitial
+ * \param  heading_initial
  *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
  * \return 1 if the operation was successful or PROS_ERR if the operation
  * failed, setting errno.
@@ -144,8 +144,8 @@ namespace c {
  * }
  * \endcode
  */
-int32_t gps_initialize_full(uint8_t port, double xInitial, double yInitial, double headingInitial, double xOffset,
-                            double yOffset);
+int32_t gps_initialize_full(uint8_t port, double x_initial, double y_initial, double heading_initial, double x_offset,
+                            double y_offset);
 
 /**
  * Set the GPS's offset relative to the center of turning in meters.
@@ -158,9 +158,9 @@ int32_t gps_initialize_full(uint8_t port, double xInitial, double yInitial, doub
  *
  * \param  port
  * 				 The V5 GPS port number from 1-21
- * \param  xOffset
+ * \param  x_offset
  * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
- * \param  yOffset
+ * \param  y_offset
  * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
  * \return 1 if the operation was successful or PROS_ERR if the operation
  * failed, setting errno.
@@ -176,7 +176,7 @@ int32_t gps_initialize_full(uint8_t port, double xInitial, double yInitial, doub
  * }
  * \endcode
  */
-int32_t gps_set_offset(uint8_t port, double xOffset, double yOffset);
+int32_t gps_set_offset(uint8_t port, double x_offset, double y_offset);
 
 /**
  * Get the GPS's cartesian location relative to the center of turning/origin in meters.
@@ -189,8 +189,9 @@ int32_t gps_set_offset(uint8_t port, double xOffset, double yOffset);
  *
  * \param  port
  * 				 The V5 GPS port number from 1-21
- * \return A struct (gps_position_s_t) containing the X and Y values if the operation
- * failed, setting errno.
+ * \return A struct (gps_position_s_t) containing the X and Y values. If the
+ * operation failed, all the structure's members are filled with PROS_ERR_F and
+ * errno is set.
  * 
  * \b Example
  * \code
@@ -201,7 +202,7 @@ int32_t gps_set_offset(uint8_t port, double xOffset, double yOffset);
  * 
  *   while (true) {
  *     pos = gps_get_offset(GPS_PORT);
- *     screen_print(TEXT_MEDIUM, 1, "X Offset: %4d, Y Offset: %4d", pos.x, pos.y);
+ *     screen_print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
  *     delay(20);
  *   }
  * }
@@ -220,11 +221,11 @@ gps_position_s_t gps_get_offset(uint8_t port);
  *
  * \param  port
  * 				 The V5 GPS port number from 1-21
- * \param  xInitial
+ * \param  x_initial
  * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
- * \param  yInitial
+ * \param  y_initial
  * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
- * \param  headingInitial
+ * \param  heading_initial
  *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
  * \return 1 if the operation was successful or PROS_ERR if the operation
  * failed, setting errno.
@@ -241,7 +242,7 @@ gps_position_s_t gps_get_offset(uint8_t port);
  * }
  * \endcode
  */
-int32_t gps_set_position(uint8_t port, double xInitial, double yInitial, double headingInitial);
+int32_t gps_set_position(uint8_t port, double x_initial, double y_initial, double heading_initial);
 
 /**
  * Set the GPS sensor's data rate in milliseconds, only applies to IMU on GPS.
@@ -296,7 +297,7 @@ int32_t gps_set_data_rate(uint8_t port, uint32_t rate);
  * void opcontrol() {
  *   double error;
  *   error = gps_get_error(GPS_PORT);
- *   screen_print(TEXT_MEDIUM, 1, "Error: %4d", error);
+ *   screen_print(TEXT_MEDIUM, 1, "Error: %f", error);
  * }
  * \endcode
  */
@@ -466,7 +467,7 @@ double gps_get_position_y(uint8_t port);
 gps_orientation_s_t gps_get_orientation(uint8_t port);
 
 /**
- * Gets the pitch of the robot in degrees relative to the starting oreintation.
+ * Gets the pitch of the robot in degrees relative to the starting orientation.
  *
  * This function uses the following values of errno when an error state is
  * reached:
@@ -498,7 +499,7 @@ gps_orientation_s_t gps_get_orientation(uint8_t port);
 double gps_get_pitch(uint8_t port);
 
 /**
- * Gets the roll of the robot in degrees relative to the starting oreintation.
+ * Gets the roll of the robot in degrees relative to the starting orientation.
  *
  * This function uses the following values of errno when an error state is
  * reached:
@@ -530,7 +531,7 @@ double gps_get_pitch(uint8_t port);
 double gps_get_roll(uint8_t port);
 
 /**
- * Gets the yaw of the robot in degrees relative to the starting oreintation.
+ * Gets the yaw of the robot in degrees relative to the starting orientation.
  *
  * This function uses the following values of errno when an error state is
  * reached:
@@ -648,7 +649,7 @@ double gps_get_heading_raw(uint8_t port);
  *   gps_gyro_s_t gyro;
  *
  *   while (true) {
- *     gyro = gps_get_gyro(GPS_PORT);
+ *     gyro = gps_get_gyro_rate(GPS_PORT);
  *     printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
  *     delay(20);
  *   }
@@ -679,7 +680,7 @@ gps_gyro_s_t gps_get_gyro_rate(uint8_t port);
  *   double gyro_x;
  *
  *   while (true) {
- *     gyro_x = gps_get_gyro_x(GPS_PORT);
+ *     gyro_x = gps_get_gyro_rate_x(GPS_PORT);
  *     printf("gyro_x: %f\n", gyro_x);
  *     delay(20);
  *   }
@@ -710,7 +711,7 @@ double gps_get_gyro_rate_x(uint8_t port);
  *   double gyro_y;
  *
  *   while (true) {
- *     gyro_y = gps_get_gyro_y(GPS_PORT);
+ *     gyro_y = gps_get_gyro_rate_y(GPS_PORT);
  *     printf("gyro_y: %f\n", gyro_y);
  *     delay(20);
  *   }
@@ -741,7 +742,7 @@ double gps_get_gyro_rate_y(uint8_t port);
  *   double gyro_z;
  *
  *   while (true) {
- *     gyro_z = gps_get_gyro_z(GPS_PORT);
+ *     gyro_z = gps_get_gyro_rate_z(GPS_PORT);
  *     printf("gyro_z: %f\n", gyro_z);
  *     delay(20);
  *   }

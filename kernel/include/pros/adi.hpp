@@ -72,7 +72,7 @@ class Port {
 	 *   pros::ADIPotentiometer potentiometer (POTENTIOMETER_PORT, POTENTIOMETER_TYPE);
 	 *   while (true) {
 	 *     // Get the potentiometer angle
-	 *     std::cout << "Angle: " << potnetiometer.get_angle();
+	 *     std::cout << "Angle: " << potentiometer.get_angle();
 	 *     pros::delay(10);
 	 *   }
 	 * }
@@ -117,9 +117,9 @@ class Port {
 	 * \code
 	 * #define ANALOG_SENSOR_PORT 1
 	 *   void initialize() {
-	 *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+	 *     pros::adi::Port sensor (ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
 	 *     // Displays the value of E_ADI_ANALOG_IN
-	 *     printf("Port Type: %d\n", adi_port_get_config(ANALOG_SENSOR_PORT));
+	 *     printf("Port Type: %d\n", sensor.get_config());
 	 *   }
 	 * \endcode
 	 */
@@ -183,7 +183,7 @@ class Port {
 	 *
 	 * void initialize() {
 	 *   pros::adi::Port sensor (DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
-	 *   sensor.set_value(DIGITAL_SENSOR_PORT, HIGH);
+	 *   sensor.set_value(HIGH);
 	 * }
 	 * \endcode
 	 */
@@ -239,9 +239,6 @@ class AnalogIn : protected Port {
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
-	 *
 	 * \b Example
 	 * \code
 	 * #define ANALOG_SENSOR_PORT 1
@@ -264,15 +261,13 @@ class AnalogIn : protected Port {
 	 * ENXIO - Either the ADI port value or the smart port value is not within its
 	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
-	 * \param adi_port
-	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \param port_pair
+	 *        The pair of the smart port number (from 1-22) and the
+	 * 		  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
 	 * \b Example
 	 * \code
-	 * #define EXT_ADI_SENSOR_PORT 1
+	 * #define EXT_ADI_SMART_PORT 1
 	 * #define ADI_PORT 'a'
 	 *
 	 * void opcontrol() {
@@ -316,7 +311,7 @@ class AnalogIn : protected Port {
 	 *
 	 * void initialize() {
 	 *   pros::adi::AnalogIn sensor (ANALOG_SENSOR_PORT);
-	 *   sensor.calibrate(ANALOG_SENSOR_PORT);
+	 *   sensor.calibrate();
 	 *   std::cout << "Calibrated Reading:" << sensor.get_value_calibrated();
 	 *   // All readings from then on will be calibrated
 	 * }
@@ -345,7 +340,7 @@ class AnalogIn : protected Port {
 	 *
 	 * void initialize() {
 	 *   pros::adi::AnalogIn sensor (ANALOG_SENSOR_PORT);
-	 *   sensor.calibrate(ANALOG_SENSOR_PORT);
+	 *   sensor.calibrate();
 	 *   std::cout << "Calibrated Reading:" << sensor.get_value_calibrated();
 	 *   // All readings from then on will be calibrated
 	 * }
@@ -379,7 +374,7 @@ class AnalogIn : protected Port {
 	 *
 	 * void initialize() {
 	 *   pros::adi::AnalogIn sensor (ANALOG_SENSOR_PORT);
-	 *   sensor.calibrate(ANALOG_SENSOR_PORT);
+	 *   sensor.calibrate();
 	 *   std::cout << "Calibrated Reading:" << sensor.get_value_calibrated();
 	 *   // All readings from then on will be calibrated
 	 * }
@@ -456,7 +451,7 @@ class AnalogOut : private Port {
 	 * #define ANALOG_SENSOR_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::AnalogOut sensor (ANALOG_SENSOR_PORT);
+	 *   pros::adi::AnalogOut sensor (ANALOG_SENSOR_PORT);
 	 *   // Use the sensor
 	 * }
 	 * @endcode
@@ -481,7 +476,7 @@ class AnalogOut : private Port {
 	 * #define ADI_PORT 'a'
 	 *
 	 * void opcontrol() {
-	 *   pros::AnalogOut sensor ({EXT_ADI_SMART_PORT, ADI_PORT});
+	 *   pros::adi::AnalogOut sensor ({EXT_ADI_SMART_PORT, ADI_PORT});
 	 *   // Use the sensor
 	 * }
 	 * \endcode
@@ -507,7 +502,7 @@ class AnalogOut : private Port {
 	 * #define ANALOG_SENSOR_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::AnalogOut sensor (ANALOG_SENSOR_PORT);
+	 *   pros::adi::AnalogOut sensor (ANALOG_SENSOR_PORT);
 	 *   sensor.set_value(4095); // Set the port to 5V
 	 * }
 	 * \endcode
@@ -661,7 +656,7 @@ class DigitalIn : private Port {
 	 * #define DIGITAL_SENSOR_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::adi::DigitalIn sensor (ANALOG_SENSOR_PORT);
+	 *   pros::adi::DigitalIn sensor (DIGITAL_SENSOR_PORT);
 	 *   // Use the sensor
 	 * }
 	 * \endcode
@@ -934,7 +929,7 @@ class Encoder : private Port {
 	 *        The  "top" wire from the encoder sensor with the removable cover side up
 	 * \param adi_port_bottom
 	 *       The "bottom" wire from the encoder sensor
-	 * \param reverse
+	 * \param reversed
 	 *        If "true", the sensor will count in the opposite direction
 	 *
 	 * \b Example
@@ -962,8 +957,8 @@ class Encoder : private Port {
 	 *        The tuple of the smart port number, the "top" wire from the encoder
 	 * 		  sensor with the removable cover side up, and the "bottom" wire from
 	 * 		  the encoder sensor
-	 * \param reverse
-	 *        If "true", the sensor will count in theopposite direction
+	 * \param reversed
+	 *        If "true", the sensor will count in the opposite direction
 	 *
 	 * \b Example
 	 * \code
@@ -1063,10 +1058,10 @@ class Ultrasonic : private Port {
 	 * ENXIO - Either the ADI port value or the smart port value is not within its
 	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
-	 * \param port_ping
+	 * \param adi_port_ping
 	 *        The port connected to the orange OUTPUT cable. This should be in port
 	 *        1, 3, 5, or 7 ('A', 'C', 'E', 'G').
-	 * \param port_echo
+	 * \param adi_port_echo
 	 *        The port connected to the yellow INPUT cable. This should be in the
 	 *        next highest port following port_ping.
 	 *
@@ -1108,7 +1103,7 @@ class Ultrasonic : private Port {
 	 * #define SMART_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::adi::Ultrasonic sensor ( {{ SMART_PORT, PORT_PING, PORT_ECHO }} );
+	 *   pros::adi::Ultrasonic sensor ({SMART_PORT, PORT_PING, PORT_ECHO});
 	 *   while (true) {
 	 *     // Print the distance read by the ultrasonic
 	 *     std::cout << "Distance: " << sensor.get_value();
@@ -1352,7 +1347,7 @@ class Potentiometer : public AnalogIn {
 	 * ENXIO - Either the ADI port value or the smart port value is not within its
 	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
-	 * \param adi_port
+	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
 	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param potentiometer_type
@@ -1394,7 +1389,7 @@ class Potentiometer : public AnalogIn {
 	 * #define SMART_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::adi::Potentiometer potentiometer ({{ SMART_PORT , ADI_POTENTIOMETER_PORT }});
+	 *   pros::adi::Potentiometer potentiometer ({SMART_PORT, ADI_POTENTIOMETER_PORT});
 	 *   while (true) {
 	 *     // Get the potentiometer angle
 	 *     std::cout << "Angle: " << potentiometer.get_angle();
@@ -1495,7 +1490,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set entire LED strip to red
 	 *     led.set_all(0xFF0000);
@@ -1528,7 +1523,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led ({SMART_PORT, LED_PORT}, LED_LENGTH);
+	 *   pros::adi::Led led ({SMART_PORT, LED_PORT}, LED_LENGTH);
 	 *   while (true) {
 	 *     // Set entire LED strip to red
 	 *     led.set_all(0xFF0000);
@@ -1543,7 +1538,7 @@ class Led : protected Port {
 	 * @brief Operator overload to access the buffer in the ADILed class, it is
 	 * recommended that you call .update(); after doing any operations with this.
 	 *
-	 * @param i 0 indexed pixel of the lED
+	 * @param i 0 indexed pixel of the LED
 	 * @return uint32_t& the address of the buffer at i to modify
 	 *
 	 * \b Example:
@@ -1552,7 +1547,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the first 3 pixels to red, green, and blue
 	 * 	   led.set_pixel(0xFF0000, 0);
@@ -1566,6 +1561,7 @@ class Led : protected Port {
 	 * 	   pros::delay(20);
 	 *   }
 	 * }
+	 * \endcode
 	 */
 	std::uint32_t& operator[](size_t i);
 
@@ -1586,7 +1582,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the first 3 pixels to red, green, and blue
 	 * 	   led.set_pixel(0xFF0000, 0);
@@ -1621,7 +1617,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the first 3 pixels to red, green, and blue
 	 * 	   led.set_pixel(0xFF0000, 0);
@@ -1657,7 +1653,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the entire led strip to blue
 	 * 	   led.set_all(0x0000FF);
@@ -1686,7 +1682,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the first pixel to blue
 	 * 	   led.set_pixel(0x0000FF, 0);
@@ -1714,7 +1710,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Set the first pixel to blue
 	 * 	   led.set_pixel(0x0000FF, 0);
@@ -1745,7 +1741,7 @@ class Led : protected Port {
 	 * #define LED_LENGTH 3
 	 *
 	 * void opcontrol() {
-	 *   pros::Led led (LED_PORT, LED_LENGTH);
+	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
 	 * 	   // Get the length of the led strip
 	 * 	   int length = led.length();
@@ -1786,12 +1782,12 @@ class Pneumatics : public DigitalOut {
 	 * 		  If true, the pneumatic will start extended when the program starts.
 	 *		  By default, the piston starts retracted when the program starts.
 	 * \param extended_is_low
-	 * 		  A flag to set whether the the pneumatic is extended when the ADI
+	 * 		  A flag to set whether the pneumatic is extended when the ADI
 	 * 		  it receives a high or a low value. When true, the extended state
 	 * 		  corresponds to a output low on the ADI port. This allows the user
 	 * 		  to reverse the behavior of the pneumatics if needed.
 	 *
-	 * /b Example:
+	 * \b Example:
 	 * \code
 	 * void opcontrol() {
 	 * 	 pros::adi::Pneumatics left_piston('a', false);			// Starts retracted, extends when the ADI port is high
@@ -1808,15 +1804,15 @@ class Pneumatics : public DigitalOut {
 	 *     }
 	 *
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-	 *       left_piston.extend();
+	 *       right_piston.extend();
 	 *     }
-	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_2)) {
-	 *       left_piston.retract();
+	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+	 *       right_piston.retract();
 	 *     }
 	 *
 	 *     pros::delay(10);
 	 *   }
-	 *
+	 * }
 	 * \endcode
 	 */
 	explicit Pneumatics(std::uint8_t adi_port, bool start_extended, bool extended_is_low = false);
@@ -1835,17 +1831,16 @@ class Pneumatics : public DigitalOut {
 	 * 		  If true, the pneumatic will start extended when the program starts.
 	 *		  By default, the piston starts retracted when the program starts.
 	 * \param extended_is_low
-	 * 		  A flag to set whether the the pneumatic is extended when the ADI
+	 * 		  A flag to set whether the pneumatic is extended when the ADI
 	 * 		  it receives a high or a low value. When true, the extended state
 	 * 		  corresponds to a output low on the ADI port. This allows the user
 	 * 		  to reverse the behavior of the pneumatics if needed.
 	 *
-	 * /b Example:
+	 * \b Example:
 	 * \code
 	 * void opcontrol() {
 	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);			// Starts retracted, extends when the ADI port is high
-	 *   pros::adi::Pneumatics right_piston({1, 'b'}, false, true);	    // Starts retracted, extends when the ADI port is
-	 *low
+	 *   pros::adi::Pneumatics right_piston({1, 'b'}, false, true);	    // Starts retracted, extends when the ADI port is low
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1858,10 +1853,10 @@ class Pneumatics : public DigitalOut {
 	 *     }
 	 *
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-	 *       left_piston.extend();
+	 *       right_piston.extend();
 	 *     }
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-	 *       left_piston.retract();
+	 *       right_piston.retract();
 	 *     }
 	 *
 	 *     pros::delay(10);
@@ -1880,7 +1875,7 @@ class Pneumatics : public DigitalOut {
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics piston({1, 'a'}, false);            // Starts retracted, extends when the ADI port is high
+	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1891,7 +1886,7 @@ class Pneumatics : public DigitalOut {
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
 	 *       left_piston.retract();
 	 *     }
-	 *     if(mastetr.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
 	 *       left_piston.toggle();
 	 *     }
 	 *
@@ -1911,7 +1906,7 @@ class Pneumatics : public DigitalOut {
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics piston({1, 'a'}, false);            // Starts retracted, extends when the ADI port is high
+	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1922,7 +1917,7 @@ class Pneumatics : public DigitalOut {
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
 	 *       left_piston.retract();
 	 *     }
-	 *     if(mastetr.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
 	 *       left_piston.toggle();
 	 *     }
 	 *
@@ -1946,7 +1941,7 @@ class Pneumatics : public DigitalOut {
 	 *\b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics piston({1, 'a'}, false);            // Starts retracted, extends when the ADI port is high
+	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1957,7 +1952,7 @@ class Pneumatics : public DigitalOut {
 	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
 	 *       left_piston.retract();
 	 *     }
-	 *     if(mastetr.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *     if(master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
 	 *       left_piston.toggle();
 	 *     }
 	 *
@@ -1978,7 +1973,7 @@ class Pneumatics : public DigitalOut {
 	 * #define ADI_PNEUMATICS_PORT 'a'
 	 *
 	 * void opcontrol() {
-	 *   pros::adi::Pneumatics pneumatics (ADI_PNEUMATICS_PORT);
+	 *   pros::adi::Pneumatics pneumatics (ADI_PNEUMATICS_PORT, false);
 	 *   while (true) {
 	 *     // Check if the piston is extended
 	 *     if (pneumatics.is_extended()) {

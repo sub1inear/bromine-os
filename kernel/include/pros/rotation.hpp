@@ -78,7 +78,7 @@ class Rotation : public Device {
 	 *   pros::Rotation rotation_sensor(1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     if(master.get_analog(E_CONTROLLER_DIGITAL_X) {
+	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
 	 * 	     rotation_sensor.reset();
 	 *     }
 	 *     pros::delay(20);
@@ -138,7 +138,7 @@ class Rotation : public Device {
 	 *   pros::Rotation rotation_sensor(1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     if(master.get_analog(E_CONTROLLER_DIGITAL_X) {
+	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
 	 * 	     rotation_sensor.set_position(600);
 	 *     }
 	 *     pros::delay(20);
@@ -156,8 +156,6 @@ class Rotation : public Device {
 	 * ENXIO - The given value is not within the range of V5 ports (1-21).
 	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \param position
-	 * 		  The position in terms of ticks
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -167,7 +165,7 @@ class Rotation : public Device {
 	 *   pros::Rotation rotation_sensor(1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     if(master.get_analog(E_CONTROLLER_DIGITAL_X) {
+	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
 	 * 	     rotation_sensor.reset_position();
 	 *     }
 	 *     pros::delay(20);
@@ -223,8 +221,6 @@ class Rotation : public Device {
 	 * ENXIO - The given value is not within the range of V5 ports (1-21).
 	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \param  port
-	 * 				 The V5 Rotation Sensor port number from 1-21
 	 * \return The velocity value or PROS_ERR if the operation failed, setting
 	 * errno.
 	 *
@@ -233,7 +229,7 @@ class Rotation : public Device {
 	 * void opcontrol() {
 	 * 	 pros::Rotation rotation_sensor(1);
 	 *   while (true) {
-	 *     printf("Velocity: %d centidegrees per second \n", rotation_sensor.get_velocity));
+	 *     printf("Velocity: %d centidegrees per second \n", rotation_sensor.get_velocity());
 	 *     delay(20);
 	 *   }
 	 * }
@@ -286,7 +282,7 @@ class Rotation : public Device {
 	 *   pros::Rotation rotation_sensor(1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     if(master.get_analog(E_CONTROLLER_DIGITAL_X) {
+	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
 	 * 	     rotation_sensor.set_reversed(true); // Reverses the Rotation Sensor
 	 *     }
 	 *     pros::delay(20);
@@ -313,7 +309,7 @@ class Rotation : public Device {
 	 *   pros::Rotation rotation_sensor(1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     if(master.get_analog(E_CONTROLLER_DIGITAL_X) {
+	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
 	 * 	     rotation_sensor.reverse();
 	 *     }
 	 *     pros::delay(20);

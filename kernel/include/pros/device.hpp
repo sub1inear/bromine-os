@@ -188,11 +188,11 @@ class Device {
 	 *
 	 * \param port The V5 port number from 1-21
 	 * 
-	 * \param deviceType The type of the constructed device
+	 * \param device_type The type of the constructed device
 	 */
-	Device(const std::uint8_t port, const enum DeviceType deviceType) : 
+	Device(const std::uint8_t port, const enum DeviceType device_type) : 
 								_port(port), 
-								_deviceType(deviceType) {}
+								_deviceType(device_type) {}
 
 	protected:
 	const std::uint8_t _port;

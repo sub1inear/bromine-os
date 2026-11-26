@@ -9,7 +9,7 @@
  * a kernel upgrade occurs.
  *
  * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
- * All rights reservered.
+ * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -88,7 +88,7 @@ uint8_t competition_get_status(void);
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIO_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  * }
  * \endcode
  */
@@ -125,7 +125,7 @@ uint8_t competition_is_connected(void);
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIO_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  * }
  * \endcode
  */
@@ -155,6 +155,7 @@ uint8_t competition_is_field(void);
  *     // connected to VEXnet Competition Switch
  *   }
  * }
+ * \endcode
  */
 uint8_t competition_is_switch(void);
 
@@ -429,10 +430,10 @@ int32_t controller_get_battery_level(controller_id_e_t id);
  * void opcontrol() {
  *   while (true) {
  *   if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
- *     motor_set(1, 100);
+ *     motor_move(1, 100);
  *   }
  *   else {
- *     motor_set(1, 0);
+ *     motor_move(1, 0);
  *   }
  *     delay(2);
  *   }
@@ -500,6 +501,9 @@ int32_t controller_get_digital_new_press(controller_id_e_t id, controller_digita
  * EACCES - Another resource is currently trying to access the controller
  * port.
  *
+ * \param id
+ *        The ID of the controller (e.g. the master or partner controller).
+ *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
  * \param button
  * 			  The button to read. Must be one of
  *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
@@ -510,9 +514,8 @@ int32_t controller_get_digital_new_press(controller_id_e_t id, controller_digita
  * \b Example
  * \code
  * void opcontrol() {
- * 	pros::Controller master(pros::E_CONTROLLER_MASTER);
  * 	while (true) {
- *   if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A)) {
+ *   if (controller_get_digital_new_release(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
  *     // Toggle pneumatics or other similar actions
  *   }
  *
@@ -762,7 +765,7 @@ int32_t battery_get_current(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery's Temperature: %d\n", battery_get_temperature());
+ *   printf("Battery's Temperature: %f\n", battery_get_temperature());
  * }
  * \endcode
  */
@@ -780,7 +783,7 @@ double battery_get_temperature(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery Level: %d\n", battery_get_capacity());
+ *   printf("Battery Level: %f\n", battery_get_capacity());
  * }
  * \endcode
  */
@@ -802,14 +805,14 @@ int32_t usd_is_installed(void);
 
 /**
  * Lists the files in a directory specified by the path
- * Puts the list of file names (NOT DIRECTORIES) into the buffer seperated by newlines
+ * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines
  *
  * This function uses the following values of errno when an error state is
  * reached:
  *
- * EIO - Hard error occured in the low level disk I/O layer
+ * EIO - Hard error occurred in the low level disk I/O layer
  * EINVAL - file or directory is invalid, or length is invalid
- * EBUSY - THe physical drinve cannot work
+ * EBUSY - The physical drive cannot work
  * ENOENT - cannot find the path or file
  * EINVAL - the path name format is invalid
  * EACCES - Access denied or directory full
@@ -821,7 +824,7 @@ int32_t usd_is_installed(void);
  *
  *
  *
- * \note use a path of "\" to list the files in the main directory NOT "/usd/"
+ * \note use a path of "/" to list the files in the main directory NOT "/usd/"
  *  DO NOT PREPEND YOUR PATHS WITH "/usd/"
  *
  * \return 1 on success or PROS_ERR on failure setting errno
@@ -830,14 +833,14 @@ int32_t usd_is_installed(void);
  * \code
  * void opcontrol() {
  * 	char* test = (char*) malloc(128);
- *	pros::c::usd_list_files("/", test, 128);
- *	pros::delay(200);
- *	printf("%s\n", test); //Prints the file names in the root directory seperated by newlines
- *  pros::delay(100);
- *  pros::c::usd_list_files("/test", test, 128);
- *	pros::delay(200);
- *	printf("%s\n", test); //Prints the names of files in the folder named test seperated by newlines
- *  pros::delay(100);
+ *	usd_list_files("/", test, 128);
+ *	delay(200);
+ *	printf("%s\n", test); //Prints the file names in the root directory separated by newlines
+ *  delay(100);
+ *  usd_list_files("/test", test, 128);
+ *	delay(200);
+ *	printf("%s\n", test); //Prints the names of files in the folder named test separated by newlines
+ *  delay(100);
  * }
  * \endcode
  */

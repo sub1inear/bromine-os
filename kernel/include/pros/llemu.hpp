@@ -27,7 +27,7 @@
 /******************************************************************************/
 /**                        LLEMU Conditional Include                         **/
 /**                                                                          **/
-/**   When the libvgl versions of llemu.hpp is present, common.mk will       **/
+/**   When the liblvgl versions of llemu.hpp is present, common.mk will       **/
 /**   define a macro which lets this file know that liblvgl's llemu.hpp is   **/
 /**   present. If it is, we conditionally include it so that it gets         **/
 /**   included into api.h.                                                   **/
@@ -72,7 +72,7 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
      * the liblvgl template is missing from the project. 
      * 
      * For documentation on these functions, please see the doxygen comments for
-     * these functions in the libvgl llemu headers.
+     * these functions in the liblvgl llemu headers.
      */
     extern __attribute__((weak)) bool is_initialized(void);
     extern __attribute__((weak)) bool initialize(void);

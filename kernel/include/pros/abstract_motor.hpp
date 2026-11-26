@@ -196,8 +196,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \param port
-	 *        The V5 port number from 1-21
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
 	 *
@@ -356,7 +354,7 @@ class AbstractMotor {
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
 	 * 
-	 * \return A vector conatining the motor's/motors' current(s) in mA or PROS_ERR if the operation failed,
+	 * \return A vector containing the motor's/motors' current(s) in mA or PROS_ERR if the operation failed,
 	 * setting errno.
 	 */
 	virtual std::vector<std::int32_t> get_current_draw_all(void) const = 0;
@@ -614,9 +612,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing the motor's/motors' temperature(s) in degrees Celsius or PROS_ERR_F if the
 	 * operation failed, setting errno.
@@ -645,9 +640,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing the motor's/motors' torque(s) in Nm or PROS_ERR_F if the operation failed,
 	 * setting errno.
@@ -676,9 +668,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing the motor's/motors' voltage(s) in mV or PROS_ERR_F if the operation failed,
 	 * setting errno.
@@ -709,9 +698,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return 1 if the motor's current limit is being exceeded and 0 if the
 	 * current limit is not exceeded, or PROS_ERR if the operation failed, setting
@@ -742,9 +728,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return 1 if the temperature limit is exceeded and 0 if the temperature is
 	 * below the limit, or PROS_ERR if the operation failed, setting errno.
@@ -781,9 +764,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing MotorBrake(s), according to what was set for the
 	 * motor(s), or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
@@ -817,9 +797,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing the motor's/motors' current limit(s) in mA or PROS_ERR if the operation failed,
 	 * setting errno.
@@ -849,9 +826,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector of MotorUnits according to what is set for the
 	 * motor(s) or E_MOTOR_ENCODER_INVALID if the operation failed.
@@ -881,9 +855,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector of MotorGears according to what is set for the motor(s),
 	 * or pros::MotorGears::invalid if the operation failed.
@@ -926,9 +897,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A vector containing the motor's/motors' voltage limit(s) in V or PROS_ERR if the operation failed,
 	 * setting errno.
@@ -958,9 +926,6 @@ class AbstractMotor {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 * 
-     * \param index Optional parameter. 
-     *           The index of the motor to get the target position of.
-     *           By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return 1 if the motor has been reversed and 0 if the motor was not
 	 * reversed, or PROS_ERR if the operation failed, setting errno.

@@ -233,7 +233,8 @@ uint32_t millis(void);
  *   uint64_t now = micros();
  *   while (true) {
  *     // Do opcontrol things
- *     task_delay_until(&now, 2000);
+ *     printf("Microseconds since start: %llu\n", micros() - now);
+ *     delay(2);
  *   }
  * }
  * \endcode
@@ -255,10 +256,10 @@ uint64_t micros(void);
  *        from dynamically (i.e., malloc'd) or statically allocated memory.
  * \param prio
  *        The priority at which the task should run.
- *        TASK_PRIO_DEFAULT plus/minus 1 or 2 is typically used.
+ *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
  * \param stack_depth
  *        The number of words (i.e. 4 * stack_depth) available on the task's
- *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficienct.
+ *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
  * \param name
  *        A descriptive name for the task.  This is mainly used to facilitate
  *        debugging. The name may be up to 32 characters long.
@@ -472,20 +473,21 @@ task_state_e_t task_get_state(task_t task);
  *     mutex_take(counter_mutex, TIMEOUT_MAX);// Mutexes are used for protecting shared resources
  *     counter++;
  *     mutex_give(counter_mutex);
- *     pros::delay(10);
+ *     delay(10);
  *   }
  * }
  * 
  * void opcontrol() {
- *   task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,;
+ *   task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
+ *                             TASK_STACK_DEPTH_DEFAULT, "My Task");
  * 
  *   while(true) {
  * 	   mutex_take(counter_mutex, TIMEOUT_MAX);
  *     if(counter > 100) {
- *       task_suspepend(task);
+ *       task_suspend(task);
  * 	   }
  *     mutex_give(counter_mutex);
- *     pros::delay(10);
+ *     delay(10);
  *   }
  * }
  * \endcode
@@ -525,7 +527,7 @@ void task_suspend(task_t task);
  * 
  * void opcontrol() {
  *   task_resume(task);
- *   // Opctonrol code here
+ *   // Opcontrol code here
  *   task_suspend(task);
  * }
  * 
@@ -575,7 +577,7 @@ uint32_t task_get_count(void);
  * void initialize() {
  *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
  *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   printf("Task Name: %d\n", task_get_name(my_task));
+ *   printf("Task Name: %s\n", task_get_name(my_task));
  * }
  * \endcode
  */
@@ -618,7 +620,7 @@ task_t task_get_by_name(const char* name);
  * \code
  * void my_task_fn(void* param) {
  *   task_t this_task = task_get_current();
- *   if (task_get_state(this_take) == E_TASK_STATE_RUNNING) {
+ *   if (task_get_state(this_task) == E_TASK_STATE_RUNNING) {
  *     printf("This task is currently running\n");
  *   }
  * // ...
@@ -643,7 +645,7 @@ task_t task_get_current();
  * \b Example
  * \code
  * void my_task_fn(void* ign) {
- *   while(task_notify_take(true) == 0) {
+ *   while(task_notify_take(true, TIMEOUT_MAX) == 0) {
  *     // Code while waiting
  *   }
  *   puts("I was unblocked!");
@@ -731,11 +733,11 @@ void task_join(task_t task);
  * 	 task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
  * 						   TASK_STACK_DEPTH_DEFAULT, "My Task");
  *   
- *   int count = 0;
+ *   uint32_t count = 0;
  *   
  *   while(true) {
  *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
- *       task_notify_ext(task, 1, NOTIFY_ACTION_INCREMENT, &count);
+ *       task_notify_ext(task, 1, NOTIFY_ACTION_INCR, &count);
  *     }
  *     
  *     delay(20);
@@ -765,7 +767,7 @@ uint32_t task_notify_ext(task_t task, uint32_t value, notify_action_e_t action, 
  * \code
  * void my_task_fn(void* ign) {
  *   task_t current_task = task_get_current();
- *   while(task_notify_take(current_task, true, TIMEOUT_MAX)) {
+ *   while(task_notify_take(true, TIMEOUT_MAX)) {
  *     puts("I was unblocked!");
  *   }
  * }
@@ -800,10 +802,10 @@ uint32_t task_notify_take(bool clear_on_exit, uint32_t timeout);
  *   task_t task = task_get_current();
  *   while(true) {
  *     printf("Waiting for notification...\n");
- * 	   printf("Got a notification: %d\n", task_notify_take(task, false, TIMEOUT_MAX));
+ * 	   printf("Got a notification: %d\n", task_notify_take(false, TIMEOUT_MAX));
  * 
  * 	   task_notify_clear(task);
- *     delay(10):
+ *     delay(10);
  *   }
  * }
  * 
@@ -851,7 +853,7 @@ bool task_notify_clear(task_t task);
  *     // keep the size of the critical section as small as possible. This lets
  *     // other tasks that need to use the odometry data run until we need to
  *     // update it again.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double x_old = odom_x;
  *     double y_old = odom_y;
  *     double heading_old = odom_heading;
@@ -864,7 +866,7 @@ bool task_notify_clear(task_t task);
  *     // --- Calculate new pose for the robot here ---
  * 
  *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     odom_x = x_new;
  *     odom_y = y_new;
  *     odom_heading = heading_new;
@@ -880,7 +882,7 @@ bool task_notify_clear(task_t task);
  *     // we can use them without worrying about the odometry task changing say,
  *     // the y value right after we've read the x. This ensures our values are
  *     // sound.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double current_x = odom_x;
  *     double current_y = odom_y;
  *     double current_heading = odom_heading;
@@ -917,7 +919,7 @@ mutex_t mutex_create(void);
  *        indefinitely.
  *
  * \return True if the mutex was successfully taken, false otherwise. If false
- * is returned, then errno is set with a hint about why the the mutex
+ * is returned, then errno is set with a hint about why the mutex
  * couldn't be taken.
  * 
  * \b Example
@@ -940,7 +942,7 @@ mutex_t mutex_create(void);
  *     // keep the size of the critical section as small as possible. This lets
  *     // other tasks that need to use the odometry data run until we need to
  *     // update it again.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double x_old = odom_x;
  *     double y_old = odom_y;
  *     double heading_old = odom_heading;
@@ -953,7 +955,7 @@ mutex_t mutex_create(void);
  *     // --- Calculate new pose for the robot here ---
  * 
  *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     odom_x = x_new;
  *     odom_y = y_new;
  *     odom_heading = heading_new;
@@ -969,7 +971,7 @@ mutex_t mutex_create(void);
  *     // we can use them without worrying about the odometry task changing say,
  *     // the y value right after we've read the x. This ensures our values are
  *     // sound.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double current_x = odom_x;
  *     double current_y = odom_y;
  *     double current_heading = odom_heading;
@@ -1024,7 +1026,7 @@ bool mutex_take(mutex_t mutex, uint32_t timeout);
  *     // keep the size of the critical section as small as possible. This lets
  *     // other tasks that need to use the odometry data run until we need to
  *     // update it again.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double x_old = odom_x;
  *     double y_old = odom_y;
  *     double heading_old = odom_heading;
@@ -1037,7 +1039,7 @@ bool mutex_take(mutex_t mutex, uint32_t timeout);
  *     // --- Calculate new pose for the robot here ---
  * 
  *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     odom_x = x_new;
  *     odom_y = y_new;
  *     odom_heading = heading_new;
@@ -1053,7 +1055,7 @@ bool mutex_take(mutex_t mutex, uint32_t timeout);
  *     // we can use them without worrying about the odometry task changing say,
  *     // the y value right after we've read the x. This ensures our values are
  *     // sound.
- *     mutex_take(odom_mutex, MAX_DELAY);
+ *     mutex_take(odom_mutex, TIMEOUT_MAX);
  *     double current_x = odom_x;
  *     double current_y = odom_y;
  *     double current_heading = odom_heading;
@@ -1104,7 +1106,7 @@ mutex_t mutex_recursive_create(void);
  *
  * \param mutex
  *        A mutex handle created by mutex_recursive_create
- * \param wait_time
+ * \param timeout
  *        Amount of time to wait before timing out
  *
  * \return 1 if the mutex was obtained, 0 otherwise
@@ -1167,7 +1169,7 @@ bool mutex_recursive_give(mutex_t mutex);
  * // Acquire the mutex; other tasks using this command will wait until the mutex is released
  * // timeout can specify the maximum time to wait, or MAX_DELAY to wait forever
  * // If the timeout expires, "false" will be returned, otherwise "true"
- * mutex_take(mutex, MAX_DELAY);
+ * mutex_take(mutex, TIMEOUT_MAX);
  * // do some work
  * // Release the mutex for other tasks
  * mutex_give(mutex);

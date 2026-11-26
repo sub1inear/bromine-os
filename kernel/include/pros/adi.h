@@ -196,7 +196,7 @@ adi_port_config_e_t adi_port_get_config(uint8_t port);
  * 
  * void opcontrol() {
  *   adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   printf("Port Value: %d\n", adi_get_value(ANALOG_SENSOR_PORT));
+ *   printf("Port Value: %d\n", adi_port_get_value(ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -253,7 +253,7 @@ int32_t adi_port_set_config(uint8_t port, adi_port_config_e_t type);
  * 
  * void initialize() {
  *   adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
- *   adi_set_value(DIGITAL_SENSOR_PORT, HIGH);
+ *   adi_port_set_value(DIGITAL_SENSOR_PORT, HIGH);
  * }
  * \endcode
  */
@@ -273,7 +273,7 @@ int32_t adi_port_set_value(uint8_t port, int32_t value);
  * Do not use this function when the sensor value might be unstable
  * (gyro rotation, accelerometer movement).
  * 
- * \note The ADI currently returns data at 10ms intervals, in constrast to the
+ * \note The ADI currently returns data at 10ms intervals, in contrast to the
  * calibrate function’s 1ms sample rate. 
  *
  * This function uses the following values of errno when an error state is
@@ -495,14 +495,14 @@ int32_t adi_digital_get_new_press(uint8_t port);
  * 
  * \b Example
  * \code
- * #define DIGITAL_SENSOR_PORT
+ * #define DIGITAL_SENSOR_PORT 1
  * 
  * void opcontrol() {
  *   bool state = LOW;
  *   while (true) {
- *     state != state;
+ *     state = !state;
  *     adi_digital_write(DIGITAL_SENSOR_PORT, state);
- *     delay(5); // toggle the sensor value every 50ms
+ *     delay(50); // toggle the sensor value every 50ms
  *   }
  * }
  * \endcode
@@ -541,7 +541,7 @@ int32_t adi_pin_mode(uint8_t port, uint8_t mode);
  * This function uses the following values of errno when an error state is
  * reached:
  * ENXIO - The given value is not within the range of ADI Ports
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param port
  *        The ADI port to set (from 1-8, 'a'-'h', 'A'-'H')
@@ -571,7 +571,7 @@ int32_t adi_motor_set(uint8_t port, int8_t speed);
  * This function uses the following values of errno when an error state is
  * reached:
  * ENXIO - The given value is not within the range of ADI Ports
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param port
  *        The ADI port to get (from 1-8, 'a'-'h', 'A'-'H')
@@ -598,7 +598,7 @@ int32_t adi_motor_get(uint8_t port);
  * This function uses the following values of errno when an error state is
  * reached:
  * ENXIO - The given value is not within the range of ADI Ports
- * EADDRINUSE - The port is not configured as an motor
+ * EADDRINUSE - The port is not configured as a motor
  *
  * \param port
  *        The ADI port to set (from 1-8, 'a'-'h', 'A'-'H')
@@ -1114,9 +1114,9 @@ adi_potentiometer_t adi_potentiometer_type_init(uint8_t port, adi_potentiometer_
  * #define POTENTIOMETER_PORT 1
  * 
  * void opcontrol() {
- *   adi_potentiometer_t potentiometer = adi_potentiometer_t(POTENTIOMETER_PORT);
+ *   adi_potentiometer_t potentiometer = adi_potentiometer_init(POTENTIOMETER_PORT);
  *   while (true) {
- *     // Print the potnetiometer's angle
+ *     // Print the potentiometer's angle
  *     printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
  *     delay(5);
  *   }
@@ -1192,7 +1192,7 @@ adi_led_t adi_led_init(uint8_t port);
  *     delay(5);
  * 
  *     // Clear the led strip
- *     adi_led_clear(led);
+ *     adi_led_clear_all(led, buffer, 10);
  *     delay(5);
  *   }
  * }

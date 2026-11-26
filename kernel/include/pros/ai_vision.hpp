@@ -1,5 +1,5 @@
 /**
- * \file pros/aivision.hpp
+ * \file pros/ai_vision.hpp
  * \ingroup cpp-aivision
  *
  * Contains prototypes for the VEX AI Vision Sensor-related functions in C++.
@@ -107,15 +107,14 @@ class AIVision : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<AIVision> aivision_all = pros::AIVision::get_all_devices();  // All AI vision sensors that are
-	 * connected
+	 *   std::vector<AIVision> aivision_all = pros::AIVision::get_all_devices();  // All AI vision sensors that are connected
 	 * }
 	 * \endcode
 	 */
 	static std::vector<AIVision> get_all_devices();
 
 	/**
-	 * Check if the dected type is the same as the given type.
+	 * Check if the detected type is the same as the given type.
 	 *
 	 * \return true if the type is the same, false otherwise
 	 *
@@ -124,13 +123,13 @@ class AIVision : public Device {
 	 * void opcontrol() {
 	 *   pros::AIVision aivision(1);
 	 *   pros::AIVision::Object object = aivision.get_object(0);
-	 *   if (AIVision::is_type(AivisionDetectType::color, object)) {
+	 *   if (AIVision::is_type(object, AivisionDetectType::color)) {
 	 *       printf("is color\n");
-	 *   } else if (AIVision::is_type(AivisionDetectType::object, object)) {
+	 *   } else if (AIVision::is_type(object, AivisionDetectType::object)) {
 	 *       printf("is object\n");
-	 *   } else if (AIVision::is_type(AivisionDetectType::code, object)) {
+	 *   } else if (AIVision::is_type(object, AivisionDetectType::code)) {
 	 *       printf("is code\n");
-	 *   } else if (AIVision::is_type(AivisionDetectType::tag, object)) {
+	 *   } else if (AIVision::is_type(object, AivisionDetectType::tag)) {
 	 *       printf("is tag\n");
 	 *   } else {
 	 *       printf("unknown\n");
@@ -183,7 +182,7 @@ class AIVision : public Device {
 	 * void initialize() {
 	 *   pros::AIVision aivision(AIVISION_PORT);
 	 *   int32_t enabled_types = aivision.get_enabled_detection_types();
-	 *   printf("is tag: %d\n", enabled_types | AivisionModeType::tags);
+	 *   printf("is tag: %d\n", enabled_types & static_cast<int32_t>(AivisionModeType::tags));
 	 * }
 	 * \endcode
 	 */
@@ -207,8 +206,8 @@ class AIVision : public Device {
 	 * void initialize() {
 	 *   pros::AIVision aivision(AIVISION_PORT);
 	 *   // start or continue looking for AI model objects
-	 *   // enable aivision to look for tags and objects
-	 * 	 aivision.enable_detection_types(AivisionModeType::tags | AivisionModeType::objects);
+	 *   // enable aivision to look for tags
+	 * 	 aivision.enable_detection_types(AivisionModeType::tags);
 	 * }
 	 * \endcode
 	 *
@@ -241,7 +240,7 @@ class AIVision : public Device {
 	 * }
 	 * \endcode
 	 *
-	 * \param types_mask The types to enable
+	 * \param flags The types to enable
 	 * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 */
@@ -269,12 +268,12 @@ class AIVision : public Device {
 	 * void initialize() {
 	 *   pros::AIVision aivision(AIVISION_PORT);
 	 *   // stop looking for AI model objects (competition elements, for example)
-	 *   // disable aivision to look for tags and objects
-	 * 	 aivision.disable_detection_types(AivisionModeType::tags | AivisionModeType::objects);
+	 *   // disable aivision to look for tags
+	 * 	 aivision.disable_detection_types(AivisionModeType::tags);
 	 * }
 	 * \endcode
 	 *
-	 * \param types_mask The types to enable
+	 * \param types_mask The types to disable
 	 * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 */
@@ -298,11 +297,11 @@ class AIVision : public Device {
 	 *   pros::AIVision aivision(AIVISION_PORT);
 	 *   // stop looking for AI model objects (competition elements, for example)
 	 *   // disable aivision to look for tags and objects
-	 * 	 aivision.disable_detection_types(AivisionModeType::tags | AivisionModeType::objects);
+	 * 	 aivision.disable_detection_types(AivisionModeType::tags, AivisionModeType::objects);
 	 * }
 	 * \endcode
 	 *
-	 * \param types_mask The types to enable
+	 * \param flags The types to disable
 	 * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 */
@@ -408,7 +407,7 @@ class AIVision : public Device {
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
 	 *  pros::AIVision aivision(AIVISION_PORT);
-	 *  AIVision::Code code = {1, 207, 19, 25, 10.00, 0.20};
+	 *  AIVision::Code code = {1, 2, 1, 2, 0, 0, 0};
 	 *  aivision.set_code(code);
 	 * }
 	 *
@@ -437,7 +436,6 @@ class AIVision : public Device {
 	 *  AIVision::Code code = aivision.get_code(0);
 	 *  printf("id: %d, length: %d, c1: %d, c2: %d, c3: %d, c4: %d, c5: %d\n",
 	 *  code.id, code.length, code.c1, code.c2, code.c3, code.c4, code.c5);
-	 *  )
 	 * }
 	 *
 	 * \endcode

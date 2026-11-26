@@ -67,29 +67,30 @@ static const struct gps_raw_s gps_raw_error = {
     .z = PROS_ERR_F,
 };
 
-int32_t gps_initialize_full(uint8_t port, double xInitial, double yInitial,
-                            double headingInitial, double xOffset,
-                            double yOffset)
+int32_t gps_initialize_full(uint8_t port, double x_initial, double y_initial,
+                            double heading_initial, double x_offset,
+                            double y_offset)
 {
     V5_DeviceT device = gps_claim(port);
     if (device == NULL)
     {
         return PROS_ERR;
     }
-    vexDeviceGpsOriginSet(device, xOffset, yOffset);
-    vexDeviceGpsInitialPositionSet(device, xInitial, yInitial, headingInitial);
+    vexDeviceGpsOriginSet(device, x_offset, y_offset);
+    vexDeviceGpsInitialPositionSet(device, x_initial, y_initial,
+                                   heading_initial);
     gps_release(port);
     return PROS_SUCCESS;
 }
 
-int32_t gps_set_offset(uint8_t port, double xOffset, double yOffset)
+int32_t gps_set_offset(uint8_t port, double x_offset, double y_offset)
 {
     V5_DeviceT device = gps_claim(port);
     if (device == NULL)
     {
         return PROS_ERR;
     }
-    vexDeviceGpsOriginSet(device, xOffset, yOffset);
+    vexDeviceGpsOriginSet(device, x_offset, y_offset);
     gps_release(port);
     return PROS_SUCCESS;
 }
@@ -108,15 +109,16 @@ gps_position_s_t gps_get_offset(uint8_t port)
     return (gps_position_s_t){.x = x, .y = y};
 }
 
-int32_t gps_set_position(uint8_t port, double xInitial, double yInitial,
-                         double headingInitial)
+int32_t gps_set_position(uint8_t port, double x_initial, double y_initial,
+                         double heading_initial)
 {
     V5_DeviceT device = gps_claim(port);
     if (device == NULL)
     {
         return PROS_ERR;
     }
-    vexDeviceGpsInitialPositionSet(device, xInitial, yInitial, headingInitial);
+    vexDeviceGpsInitialPositionSet(device, x_initial, y_initial,
+                                   heading_initial);
     gps_release(port);
     return PROS_SUCCESS;
 }

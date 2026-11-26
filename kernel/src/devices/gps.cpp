@@ -13,25 +13,25 @@ inline namespace v5
 {
 using namespace pros::c;
 
-std::int32_t Gps::initialize_full(double xInitial, double yInitial,
-                                  double headingInitial, double xOffset,
-                                  double yOffset) const
+std::int32_t Gps::initialize_full(double x_initial, double y_initial,
+                                  double heading_initial, double x_offset,
+                                  double y_offset) const
 {
-    return gps_initialize_full(_port, xInitial, yInitial, headingInitial,
-                               xOffset, yOffset);
+    return gps_initialize_full(_port, x_initial, y_initial, heading_initial,
+                               x_offset, y_offset);
 }
 
-std::int32_t Gps::set_offset(double xOffset, double yOffset) const
+std::int32_t Gps::set_offset(double x_offset, double y_offset) const
 {
-    return gps_set_offset(_port, xOffset, yOffset);
+    return gps_set_offset(_port, x_offset, y_offset);
 }
 
 pros::gps_position_s_t Gps::get_offset() const { return gps_get_offset(_port); }
 
-std::int32_t Gps::set_position(double xInitial, double yInitial,
-                               double headingInitial) const
+std::int32_t Gps::set_position(double x_initial, double y_initial,
+                               double heading_initial) const
 {
-    return gps_set_position(_port, xInitial, yInitial, headingInitial);
+    return gps_set_position(_port, x_initial, y_initial, heading_initial);
 }
 
 std::int32_t Gps::set_data_rate(std::uint32_t rate) const

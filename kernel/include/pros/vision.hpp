@@ -62,7 +62,7 @@ class Vision : public Device {
 	Vision(const Device& device) : Vision(device.get_port()){};
 
 	/**
-	 * Clears the vision sensor LED color, reseting it back to its default
+	 * Clears the vision sensor LED color, resetting it back to its default
 	 * behavior, displaying the most prominent object signature color.
 	 *
 	 * This function uses the following values of errno when an error state is
@@ -99,7 +99,7 @@ class Vision : public Device {
 	 *        Maximum value on V axis
 	 * \param v_mean
 	 *        Mean value on V axis
-	 * \param rgb
+	 * \param range
 	 *        Scale factor
 	 * \param type
 	 *        Signature type
@@ -115,10 +115,10 @@ class Vision : public Device {
 	 * pros::Vision vision_sensor(VISION_PORT);
 	 * // values acquired from the vision utility
 	 * vision_signature_s_t RED_SIG =
-	 *   vision_signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
+	 *   pros::Vision::signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
 	 * vision_sensor.set_signature(EXAMPLE_SIG, &RED_SIG);
 	 * while (true) {
-	 *   vision_signature_s_t rtn = vision_sensor.get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
+	 *   vision_object_s_t rtn = vision_sensor.get_by_sig(0, EXAMPLE_SIG);
 	 *   // Gets the largest object of the EXAMPLE_SIG signature
 	 *   printf("sig: %d", rtn.signature);
 	 *   // Prints "sig: 1"
@@ -231,7 +231,7 @@ class Vision : public Device {
 	 * \param size_id
 	 *        The object to read from a list roughly ordered by object size
 	 *        (0 is the largest item, 1 is the second largest, etc.)
-	 * \param signature
+	 * \param sig_id
 	 *        The vision_signature_s_t signature for which an object will be
 	 *        returned.
 	 *
@@ -449,7 +449,7 @@ class Vision : public Device {
 	 * \param size_id
 	 *        The object to read from a list roughly ordered by object size
 	 *        (0 is the largest item, 1 is the second largest, etc.)
-	 * \param signature
+	 * \param sig_id
 	 *        The vision_signature_s_t signature for which an object will be
 	 *        returned.
 	 * \param[out] object_arr
@@ -536,7 +536,7 @@ class Vision : public Device {
 	 * \param sig
 	 *        The signature for which the contents will be printed
 	 *
-	 * \return 1 if no errors occured, PROS_ERR otherwise
+	 * \return 1 if no errors occurred, PROS_ERR otherwise
 	 *
 	 * \b Example
 	 * \code
@@ -545,8 +545,8 @@ class Vision : public Device {
 	 *
 	 * void opcontrol() {
 	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_signature_s_t sig = visionsensor.get_signature(EXAMPLE_SIG);
-	 *   vision_print_signature(sig);
+	 *   vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
+	 *   pros::Vision::print_signature(sig);
 	 * }
 	 * \endcode
 	 */
@@ -559,7 +559,7 @@ class Vision : public Device {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a vision sensor
 	 *
-	 * \param enabled
+	 * \param enable
 	 * 		    Pass 0 to disable, 1 to enable
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -584,7 +584,7 @@ class Vision : public Device {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a vision sensor
 	 *
-	 * \param percent
+	 * \param exposure
 	 *        The new exposure setting from [0,150].
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
@@ -622,7 +622,7 @@ class Vision : public Device {
 	 *
 	 * void initialize() {
 	 *	 pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_led(COLOR_BLANCHED_ALMOND);
+	 *   vision_sensor.set_led(pros::c::COLOR_BLANCHED_ALMOND);
 	 * }
 	 * \endcode
 	 */
@@ -644,7 +644,7 @@ class Vision : public Device {
 	 * \param[in] signature_ptr
 	 *            A pointer to the signature to save
 	 *
-	 * \return 1 if no errors occured, PROS_ERR otherwise
+	 * \return 1 if no errors occurred, PROS_ERR otherwise
 	 *
 	 *  \b Example
 	 * \code
@@ -748,7 +748,7 @@ class Vision : public Device {
 	 * If this function is called multiple times, it will cycle through all the ports.
 	 * For example, if you have 1 vision sensor on the robot
 	 * this function will always return a vision sensor object for that port.
-	 * If you have 2 vision sensors, all the odd numered calls to this function will return objects
+	 * If you have 2 vision sensors, all the odd numbered calls to this function will return objects
 	 * for the lower port number,
 	 * all the even number calls will return vision objects for the higher port number
 	 *
@@ -769,7 +769,7 @@ class Vision : public Device {
 }  // namespace v5
 namespace literals {
 /**
- * Constructs a Vision sensor from a litteral ending in _vis
+ * Constructs a Vision sensor from a literal ending in _vis
  *
  * \return a pros::Vision for the corresponding port
  *

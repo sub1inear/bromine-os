@@ -49,7 +49,7 @@ class Motor : public AbstractMotor, public Device {
 	 * \param port
 	 *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors.
 	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistant behavior with non-reversed motors
+	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::green
 	 * 		  Optional parameter for the gearset for the motor.
@@ -100,7 +100,7 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor Motor (1);
+	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
@@ -237,8 +237,6 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \param port
-	 *        The V5 port number from 1-21
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
 	 *
@@ -407,7 +405,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void opcontrol() {
 	 *   pros::Motor motor (1);
 	 *   while (true) {
-	 *     motor = controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     printf("Actual velocity: %lf\n", motor.get_actual_velocity());
 	 *     pros::delay(2);
 	 *   }
@@ -443,7 +441,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Current Draw: " << motor.get_current_draw();
 	 *     pros::delay(2);
 	 *   }
@@ -479,7 +477,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Direction: " << motor.get_direction();
 	 *     pros::delay(2);
 	 *   }
@@ -520,7 +518,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Efficiency: " << motor.get_efficiency();
 	 *     pros::delay(2);
 	 *   }
@@ -558,7 +556,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << motor.get_faults();pros::delay(2);
 	 *   }
 	 * }
@@ -594,7 +592,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << motor.get_faults();
 	 *     pros::delay(2);
 	 *   }
@@ -630,7 +628,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << motor.get_position();
 	 *     pros::delay(2);
 	 *   }
@@ -666,7 +664,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Power: " << motor.get_power();
 	 *     pros::delay(2);
 	 *   }
@@ -711,7 +709,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << motor.get_raw_position(&now);
 	 *     pros::delay(2);
 	 *   }
@@ -747,7 +745,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Temperature: " << motor.get_temperature();
 	 *     pros::delay(2);
 	 *   }
@@ -783,7 +781,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Torque: " << motor.get_torque();
 	 *     pros::delay(2);
 	 *   }
@@ -819,7 +817,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Voltage: " << motor.get_voltage();
 	 *     pros::delay(2);
 	 *   }
@@ -856,7 +854,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Is the motor over its current limit?: " << motor.is_over_current();
 	 *     pros::delay(2);
 	 *   }
@@ -892,7 +890,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp();
 	 *     pros::delay(2);
 	 *   }
@@ -933,7 +931,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -997,8 +995,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Encoder Units: " << motor.get_encoder_units();
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1028,8 +1026,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Gearing: " << motor.get_gearing();
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1120,8 +1118,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Type: " << motor.get_type();
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Type: " << static_cast<int>(motor.get_type());
 	 * }
 	 * \endcode
 	 */
@@ -1156,7 +1154,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1190,7 +1188,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1227,7 +1225,7 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * motor.set_current_limit(1000);
 	 * while (true) {
-	 *   motor = controller_get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *   motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
 	 *   pros::delay(2);
 	 *   }
@@ -1247,6 +1245,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \param units
 	 *        The new motor encoder units
 	 *
+	 * \param index Optional parameter.
+	 * 		  By default index is 0, and will return an error for a non-zero index
+	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -1255,7 +1256,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_encoder_units(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << motor.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1290,7 +1291,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_encoder_units(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << motor.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1324,7 +1325,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_gearing(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << motor.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1361,7 +1362,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_gearing(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << motor.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1412,6 +1413,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
+	 * \param index Optional parameter.
+	 * 		  By default index is 0, and will return an error for a non-zero index
+	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
 	 *
@@ -1423,7 +1427,7 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 *   motor.set_voltage_limit(10000);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     // The motor will not output more than 10 V
 	 *     pros::delay(2);
 	 *   }
@@ -1638,7 +1642,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Current Draw: " << motor.get_current_draw_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1666,7 +1670,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Direction: " << motor.get_direction_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1697,7 +1701,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Efficiency: " << motor.get_efficiency();
 	 *     pros::delay(2);
 	 *   }
@@ -1724,7 +1728,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << motor.get_faults_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1752,7 +1756,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Faults: " << motor.get_faults_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1779,7 +1783,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << motor.get_position_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1805,7 +1809,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Power: " << motor.get_power_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1838,7 +1842,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Position: " << motor.get_raw_position(&now);
 	 *     pros::delay(2);
 	 *   }
@@ -1854,7 +1858,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return A vector contaioning the motor's temperature in degrees Celsius
+	 * \return A vector containing the motor's temperature in degrees Celsius
 	 * or PROS_ERR_F if the operation failed, setting errno.
 	 *
 	 * \b Example
@@ -1863,7 +1867,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Temperature: " << motor.get_temperature_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1888,7 +1892,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Torque: " << motor.get_torque();
 	 *     pros::delay(2);
 	 *   }
@@ -1914,7 +1918,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Motor Voltage: " << motor.get_voltage_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1940,7 +1944,7 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     std::cout << "Is the motor over its current limit?: " << motor.is_over_current_all()[0];
 	 *     pros::delay(2);
 	 *   }
@@ -1965,8 +1969,8 @@ class Motor : public AbstractMotor, public Device {
 	 *   pros::Motor motor (1);
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
-	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp_all();
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
+	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp_all()[0];
 	 *     pros::delay(2);
 	 *   }
 	 * }
@@ -1989,7 +1993,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -2033,8 +2037,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Encoder Units: " << motor.get_encoder_units_all()[0];
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -2053,8 +2057,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Gearing: " << motor.get_gearing_all()[0];
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -2091,7 +2095,7 @@ class Motor : public AbstractMotor, public Device {
 	std::vector<std::int32_t> get_voltage_limit_all(void) const;
 
 	/**
-	 * Gets a vector containg whether the motor is reversed or not
+	 * Gets a vector containing whether the motor is reversed or not
 	 *
 	 * \return A vector containing 1 if the motor has been reversed and 0 if the motor was not
 	 * reversed, or PROS_ERR if the operation failed, setting errno.
@@ -2120,8 +2124,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, E_MOTOR_GEARSET_06, E_MOTOR_ENCODER_COUNTS);
-	 *   std::cout << "Motor Type: " << motor.get_type_all()[0];
+	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *   std::cout << "Motor Type: " << static_cast<int>(motor.get_type_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -2145,7 +2149,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -2169,7 +2173,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << motor.get_brake_mode();
+	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -2196,7 +2200,7 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * motor.set_current_limit_all(1000);
 	 * while (true) {
-	 *   motor = controller_get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *   motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
 	 *   pros::delay(2);
 	 *   }
@@ -2223,9 +2227,6 @@ class Motor : public AbstractMotor, public Device {
 	 * * \param units
 	 *        The new motor encoder units
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -2235,7 +2236,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << motor.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -2260,7 +2261,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << motor.get_encoder_units();
+	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -2285,7 +2286,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << motor.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2310,7 +2311,7 @@ class Motor : public AbstractMotor, public Device {
 	 * void initialize() {
 	 *   pros::Motor motor (1);
 	 *   motor.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << motor.get_gearing();
+	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2355,9 +2356,6 @@ class Motor : public AbstractMotor, public Device {
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return 1 if the operation was successful or PROS_ERR if the operation
 	 * failed, setting errno.
@@ -2370,7 +2368,7 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 *   motor.set_voltage_limit_all(10000);
 	 *   while (true) {
-	 *     motor = master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
+	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
 	 *     // The motor will not output more than 10 V
 	 *     pros::delay(2);
 	 *   }
@@ -2466,7 +2464,7 @@ const pros::Motor operator""_mtr(const unsigned long long int m);
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::motor motor = 2_rmtr; //Makes an reversed Motor object on port 2
+ *	pros::Motor motor = 2_rmtr; //Makes a reversed Motor object on port 2
  * }
  * \endcode
  */
