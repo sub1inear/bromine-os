@@ -56,10 +56,10 @@ static void display_task(void *parameter)
     uint32_t wake_time = millis();
     for (;;)
     {
+        task_delay_until(&wake_time, DISPLAY_PERIOD_MS);
         liblvgl_lock();
         lv_timer_handler();
         liblvgl_unlock();
-        task_delay_until(&wake_time, DISPLAY_PERIOD_MS);
     }
 }
 
