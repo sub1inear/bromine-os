@@ -4,3 +4,6 @@
 [submodule "kernel/liblvgl/lvgl"]
 	path = kernel/liblvgl/lvgl
 	url = https://github.com/lvgl/lvgl.git
+[submodule "site/docs/doxygen-awesome-css"]
+	path = site/docs/doxygen-awesome-css
+	url = https://github.com/jothepro/doxygen-awesome-css.git

@@ -10,13 +10,19 @@ INPUT                  = kernel/include/api.h \
                          site/docs
 FILE_PATTERNS          = *.h *.hpp *.md *.dox
 RECURSIVE              = YES
-EXCLUDE                = site/docs/html
+EXCLUDE                = site/docs/html \
+                         site/docs/doxygen-awesome-css
 STRIP_FROM_PATH        = kernel/include
 STRIP_FROM_INC_PATH    = kernel/include
 FULL_PATH_NAMES        = YES
 MARKDOWN_SUPPORT       = YES
 TAB_SIZE               = 4
 GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = site/docs/doxygen-awesome-css/doxygen-awesome.css \
+                         site/docs/doxygen-awesome-css/doxygen-awesome-sidebar-only.css
 GENERATE_LATEX         = NO
 TIMESTAMP              = NO
 QUIET                  = YES

@@ -37,6 +37,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Fetch documentation theme
+        run: git submodule update --init --depth 1 site/docs/doxygen-awesome-css
+
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -71,11 +74,13 @@ jobs:
         working-directory: ${{ steps.kernel.outputs.root }}
         env:
           VERSION: ${{ steps.kernel.outputs.version }}
+          THEME: ${{ github.workspace }}/site/docs/doxygen-awesome-css
         run: |
           mkdir -p "$RUNNER_TEMP/doxygen"
           { cat "$GITHUB_WORKSPACE/site/docs/Doxyfile"
             echo "PROJECT_NUMBER = $VERSION"
             echo "OUTPUT_DIRECTORY = $RUNNER_TEMP/doxygen"
+            echo "HTML_EXTRA_STYLESHEET = $THEME/doxygen-awesome.css $THEME/doxygen-awesome-sidebar-only.css"
           } | doxygen -
           cp -R "$RUNNER_TEMP/doxygen/html" "$SITE/docs"
 
