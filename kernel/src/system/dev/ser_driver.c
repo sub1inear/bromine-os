@@ -8,7 +8,6 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -91,6 +90,14 @@ static uint8_t output_storage[OUTPUT_STORAGE_SIZE];
 static StreamBufferHandle_t output;
 static uint8_t frame[FRAME_SIZE_MAX];
 static uint8_t flush_buffer[SER_USB_BUFFER_SIZE];
+static volatile size_t flush_in_flight;
+
+static const char dropped_report[] =
+    MESSAGE_ERROR "serial output was dropped\n";
+static struct ser_file dropped_report_file = {
+    .stream_id = STREAM_KDBG,
+    .nonblocking = true,
+};
 
 static bool is_guaranteed(uint32_t stream_id)
 {
@@ -392,10 +399,14 @@ void ser_output_flush(void)
     {
         return;
     }
-    if (vexSerialWriteBuffer(SER_USB_CHANNEL, flush_buffer, length) !=
-        (int32_t)length)
+    flush_in_flight = length;
+    int32_t written =
+        vexSerialWriteBuffer(SER_USB_CHANNEL, flush_buffer, length);
+    flush_in_flight = 0;
+    if (written != (int32_t)length)
     {
-        dprintf(KDBG_FILENO, MESSAGE_ERROR "serial output was dropped\n");
+        ser_write(&dropped_report_file, (const uint8_t *)dropped_report,
+                  sizeof(dropped_report) - 1);
     }
 }
 
@@ -423,19 +434,34 @@ static void write_direct(const uint8_t *data, size_t length)
     }
 }
 
-void ser_output_drain(void) { wait_for_space(SER_USB_BUFFER_SIZE); }
+static void write_pending(void)
+{
+    if (output == NULL)
+    {
+        return;
+    }
+    size_t pending = flush_in_flight;
+    if (pending > 0)
+    {
+        flush_in_flight = 0;
+        write_direct(flush_buffer, pending);
+    }
+    while ((pending = xStreamBufferReceiveFromISR(
+                output, flush_buffer, sizeof(flush_buffer), NULL)) > 0)
+    {
+        write_direct(flush_buffer, pending);
+    }
+}
+
+void ser_output_drain(void)
+{
+    write_pending();
+    wait_for_space(SER_USB_BUFFER_SIZE);
+}
 
 void ser_fatal_write(const char *text, size_t length)
 {
-    if (output != NULL)
-    {
-        size_t pending;
-        while ((pending = xStreamBufferReceiveFromISR(
-                    output, flush_buffer, sizeof(flush_buffer), NULL)) > 0)
-        {
-            write_direct(flush_buffer, pending);
-        }
-    }
+    write_pending();
 
     if (length > FRAME_PAYLOAD_MAX)
     {
@@ -446,8 +472,6 @@ void ser_fatal_write(const char *text, size_t length)
         write_direct((const uint8_t *)text, length);
         return;
     }
-    static const uint8_t delimiter = FRAME_DELIMITER;
-    write_direct(&delimiter, sizeof(delimiter));
     size_t frame_length =
         cobs_encode(frame, STREAM_STDERR, (const uint8_t *)text, length);
     frame[frame_length++] = FRAME_DELIMITER;
