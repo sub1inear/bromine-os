@@ -1,0 +1,52 @@
+/*
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+*/
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+pre, code {
+  font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 992px) {
+  main .m-col-l-10.m-push-l-1 {
+    width: 100%;
+    left: 0;
+  }
+  main .m-container-inflatable .m-col-l-10 .m-container-inflate:not([class*='m-left-']):not([class*='m-right-']),
+  main .m-container-inflatable .m-col-l-10 .m-container-inflate.m-left-l,
+  main .m-container-inflatable .m-col-l-10 .m-container-inflate.m-right-l {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+main p {
+  text-indent: 0;
+  text-align: left;
+  hyphens: manual;
+}
+
+main li {
+  hyphens: manual;
+}
+
+main p, main ul, main ol, main dl, main table, main pre {
+  margin-bottom: 1.25rem;
+}
+
+main li + li {
+  margin-top: 0.25rem;
+}
+
+main h2, main h3 {
+  margin-top: 2rem;
+  line-height: 1.3;
+}

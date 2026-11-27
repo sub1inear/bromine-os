@@ -31,19 +31,13 @@ GENERATE_XML           = YES
 XML_PROGRAMLISTING     = NO
 XML_NS_MEMB_FILE_SCOPE = YES
 GENERATE_LATEX         = NO
-HTML_EXTRA_STYLESHEET  = m.css/css/m-dark+documentation.compiled.css
+HTML_EXTRA_STYLESHEET  = m.css/css/m-dark+documentation.compiled.css \
+                         bromine.css
 TIMESTAMP              = NO
 QUIET                  = YES
 WARN_IF_UNDOCUMENTED   = NO
 
 ##! M_SHOW_UNDOCUMENTED = YES
 ##! M_THEME_COLOR = #22272e
-##! M_LINKS_NAVBAR1 = \
-##!     "getting-started installing first-project migrating faq" \
-##!     "tools extension cli project-file templates creating-templates" \
-##!     "programming project-structure competition conventions terminal c-and-cpp multitasking filesystem uploading debugging troubleshooting"
-##! M_LINKS_NAVBAR2 = \
-##!     "devices motors controller adi imu rotation distance optical gps vision aivision link serial generic-devices" \
-##!     "display screen llemu lvgl" \
-##!     "walkthroughs clawbot autonomous-selector c-project" \
-##!     "api modules namespaces annotated files"
+##! M_LINKS_NAVBAR1 = modules namespaces
+##! M_LINKS_NAVBAR2 = annotated files
