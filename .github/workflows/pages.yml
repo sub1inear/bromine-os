@@ -27,6 +27,8 @@ concurrency:
 
 env:
   SITE: ${{ github.workspace }}/_site
+  DOXYGEN_VERSION: 1.13.2
+  DOXYGEN_SHA256: f2c0a349403bc5b5ade3f501301e32b49ea31b3182666954bc398452fbc0dd1c
 
 jobs:
   build:
@@ -37,8 +39,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch documentation theme
-        run: git submodule update --init --depth 1 site/docs/doxygen-awesome-css
+      - name: Fetch m.css
+        run: git submodule update --init --depth 1 site/docs/m.css
 
       - uses: actions/setup-python@v7
         with:
@@ -49,10 +51,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -I site/depot.py "$SITE/depots"
 
-      - name: Install Doxygen
+      - name: Copy landing page
+        run: cp site/index.html "$SITE/index.html"
+
+      - name: Install Doxygen and m.css dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends doxygen
+          archive="doxygen-$DOXYGEN_VERSION.linux.bin.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/doxygen/doxygen/releases/download/Release_${DOXYGEN_VERSION//./_}/$archive"
+          echo "$DOXYGEN_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/doxygen-$DOXYGEN_VERSION/bin" >> "$GITHUB_PATH"
+          python -m pip install --disable-pip-version-check Jinja2==3.1.6 Pygments==2.21.0
 
       - name: Select kernel release
         id: kernel
@@ -71,18 +81,28 @@ jobs:
           fi
 
       - name: Build documentation
-        working-directory: ${{ steps.kernel.outputs.root }}
+        working-directory: site/docs
         env:
           VERSION: ${{ steps.kernel.outputs.version }}
-          THEME: ${{ github.workspace }}/site/docs/doxygen-awesome-css
+          KERNEL: ${{ steps.kernel.outputs.root }}/kernel
+          DOCS: ${{ github.workspace }}/site/docs
+          OUTPUT: ${{ runner.temp }}/doxygen
         run: |
-          mkdir -p "$RUNNER_TEMP/doxygen"
-          { cat "$GITHUB_WORKSPACE/site/docs/Doxyfile"
+          mkdir -p "$OUTPUT"
+          { echo "@INCLUDE = $DOCS/Doxyfile"
             echo "PROJECT_NUMBER = $VERSION"
-            echo "OUTPUT_DIRECTORY = $RUNNER_TEMP/doxygen"
-            echo "HTML_EXTRA_STYLESHEET = $THEME/doxygen-awesome.css $THEME/doxygen-awesome-sidebar-only.css"
-          } | doxygen -
-          cp -R "$RUNNER_TEMP/doxygen/html" "$SITE/docs"
+            echo "OUTPUT_DIRECTORY = $OUTPUT"
+            echo "INPUT = $KERNEL/include/api.h $KERNEL/include/main.h $KERNEL/include/pros" \
+              "$KERNEL/liblvgl/include/liblvgl/llemu.h $KERNEL/liblvgl/include/liblvgl/llemu.hpp $DOCS"
+            echo "EXCLUDE = $DOCS/html $DOCS/xml $DOCS/m.css"
+            echo "STRIP_FROM_PATH = $KERNEL/include $KERNEL/liblvgl/include $DOCS"
+            echo "STRIP_FROM_INC_PATH = $KERNEL/include $KERNEL/liblvgl/include"
+            echo "HTML_EXTRA_STYLESHEET = $DOCS/m.css/css/m-dark+documentation.compiled.css"
+          } > "$OUTPUT/Doxyfile"
+          doxygen "$OUTPUT/Doxyfile"
+          python -I qualify.py "$OUTPUT/xml"
+          python m.css/documentation/doxygen.py --no-doxygen "$OUTPUT/Doxyfile"
+          cp -R "$OUTPUT/html" "$SITE/docs"
 
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,0 +1,213 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/**
+ * \defgroup c-api C API
+ */
+
+/**
+ * \defgroup cpp-api C++ API
+ */
+
+/**
+ * \addtogroup c-adi
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup ext-adi
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-aivision
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-colors
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-device
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-distance
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup apix
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-gps
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-imu
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-link
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-llemu
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-misc
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-motors
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-optical
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-rotation
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-rtos
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-screen
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-serial
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup c-vision
+ * \ingroup c-api
+ */
+
+/**
+ * \addtogroup cpp-adi
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-aivision
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-colors
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-device
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-distance
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-gps
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-imu
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-link
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-llemu
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-misc
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-motors
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-motor-group
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-abstract-motor Abstract Motor
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-motor-telemetry Motor Telemetry
+ * \ingroup cpp-abstract-motor
+ */
+
+/**
+ * \addtogroup cpp-motor-configuration Motor Configuration
+ * \ingroup cpp-abstract-motor
+ */
+
+/**
+ * \addtogroup cpp-optical
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-rotation
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-rtos
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-screen
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-serial
+ * \ingroup cpp-api
+ */
+
+/**
+ * \addtogroup cpp-vision
+ * \ingroup cpp-api
+ */

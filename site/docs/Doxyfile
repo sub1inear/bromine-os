@@ -3,27 +3,47 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 PROJECT_NAME           = "Bromine OS"
-OUTPUT_DIRECTORY       = site/docs
-INPUT                  = kernel/include/api.h \
-                         kernel/include/main.h \
-                         kernel/include/pros \
-                         site/docs
+PROJECT_BRIEF          = "Open-source PROS 4 for the VEX V5"
+OUTPUT_DIRECTORY       = .
+INPUT                  = ../../kernel/include/api.h \
+                         ../../kernel/include/main.h \
+                         ../../kernel/include/pros \
+                         ../../kernel/liblvgl/include/liblvgl/llemu.h \
+                         ../../kernel/liblvgl/include/liblvgl/llemu.hpp \
+                         .
 FILE_PATTERNS          = *.h *.hpp *.md *.dox
 RECURSIVE              = YES
-EXCLUDE                = site/docs/html \
-                         site/docs/doxygen-awesome-css
-STRIP_FROM_PATH        = kernel/include
-STRIP_FROM_INC_PATH    = kernel/include
+EXCLUDE                = html \
+                         xml \
+                         m.css
+STRIP_FROM_PATH        = ../../kernel/include \
+                         ../../kernel/liblvgl/include \
+                         .
+STRIP_FROM_INC_PATH    = ../../kernel/include \
+                         ../../kernel/liblvgl/include
 FULL_PATH_NAMES        = YES
 MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 0
+SORT_GROUP_NAMES       = YES
 TAB_SIZE               = 4
-GENERATE_TREEVIEW      = YES
-DISABLE_INDEX          = NO
-FULL_SIDEBAR           = NO
-HTML_COLORSTYLE        = LIGHT
-HTML_EXTRA_STYLESHEET  = site/docs/doxygen-awesome-css/doxygen-awesome.css \
-                         site/docs/doxygen-awesome-css/doxygen-awesome-sidebar-only.css
+GENERATE_HTML          = NO
+GENERATE_XML           = YES
+XML_PROGRAMLISTING     = NO
+XML_NS_MEMB_FILE_SCOPE = YES
 GENERATE_LATEX         = NO
+HTML_EXTRA_STYLESHEET  = m.css/css/m-dark+documentation.compiled.css
 TIMESTAMP              = NO
 QUIET                  = YES
 WARN_IF_UNDOCUMENTED   = NO
+
+##! M_SHOW_UNDOCUMENTED = YES
+##! M_THEME_COLOR = #22272e
+##! M_LINKS_NAVBAR1 = \
+##!     "getting-started installing first-project migrating faq" \
+##!     "tools extension cli project-file templates creating-templates" \
+##!     "programming project-structure competition conventions terminal c-and-cpp multitasking filesystem uploading debugging troubleshooting"
+##! M_LINKS_NAVBAR2 = \
+##!     "devices motors controller adi imu rotation distance optical gps vision aivision link serial generic-devices" \
+##!     "display screen llemu lvgl" \
+##!     "walkthroughs clawbot autonomous-selector c-project" \
+##!     "api modules namespaces annotated files"
