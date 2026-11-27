@@ -1347,7 +1347,8 @@ class Mutex {
 	 */
 	template <typename Duration>
 	bool try_lock_until(const std::chrono::time_point<Clock, Duration>& abs_time) {
-		return take(std::max(static_cast<uint32_t>(0), (abs_time - Clock::now()).count()));
+		auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(abs_time - Clock::now()).count();
+		return take(remaining > 0 ? static_cast<std::uint32_t>(remaining) : 0);
 	}
 	~Mutex();
 	///@}
@@ -1873,7 +1874,8 @@ class RecursiveMutex {
 	 */
 	template <typename Duration>
 	bool try_lock_until(const std::chrono::time_point<Clock, Duration>& abs_time) {
-		return take(std::max(static_cast<uint32_t>(0), (abs_time - Clock::now()).count()));
+		auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(abs_time - Clock::now()).count();
+		return take(remaining > 0 ? static_cast<std::uint32_t>(remaining) : 0);
 	}
 
 	~RecursiveMutex();
@@ -1887,12 +1889,17 @@ template <typename Var>
 class MutexVarLock {
 	Mutex& mutex;
 	Var& var;
+	bool owned = true;
 
 	friend class MutexVar<Var>;
 
 	constexpr MutexVarLock(Mutex& mutex, Var& var) : mutex(mutex), var(var) {}
 
 	public:
+	MutexVarLock(MutexVarLock&& other) : mutex(other.mutex), var(other.var), owned(other.owned) {
+		other.owned = false;
+	}
+
 	/**
 	 * Accesses the value of the mutex-protected variable.
 	 */
@@ -1908,7 +1915,9 @@ class MutexVarLock {
 	}
 
 	~MutexVarLock() {
-		mutex.unlock();
+		if (owned) {
+			mutex.unlock();
+		}
 	}
 };
 
