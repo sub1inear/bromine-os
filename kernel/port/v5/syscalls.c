@@ -94,7 +94,7 @@ static int unsupported(void)
     return -1;
 }
 
-int getentropy(void *buffer, size_t length)
+int _getentropy(void *buffer, size_t length)
 {
     (void)buffer;
     (void)length;
