@@ -13,7 +13,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  *
- * \defgroup cpp-rotation VEX Rotation Sensor C++ API
+ * \defgroup cpp-rotation Rotation Sensor
  */
 #ifndef _PROS_ROTATION_HPP_
 #define _PROS_ROTATION_HPP_

@@ -13,7 +13,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  *
- * \defgroup cpp-distance VEX Distance Sensor C++ API
+ * \defgroup cpp-distance Distance Sensor
  */
 
 #ifndef _PROS_DISTANCE_HPP_

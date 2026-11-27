@@ -15,7 +15,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  * 
- * \defgroup c-rtos RTOS Facilities C API
+ * \defgroup c-rtos RTOS
  * \note Additional example code for this module can be found in its [Tutorial.](@ref multitasking)
  */	
 
@@ -710,9 +710,9 @@ void task_join(task_t task);
  *        notification, may be NULL
  *
  * \return Dependent on the notification action.
- * For NOTIFY_ACTION_NO_WRITE: return 0 if the value could be written without
- * needing to overwrite, 1 otherwise.
- * For all other NOTIFY_ACTION values: always return 0
+ * For NOTIFY_ACTION_NO_OWRITE: return 1 if the value could be written without
+ * needing to overwrite, 0 otherwise.
+ * For all other NOTIFY_ACTION values: always return 1
  * 
  * \b Example
  * \code

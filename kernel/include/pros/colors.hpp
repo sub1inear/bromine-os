@@ -12,7 +12,7 @@
  * License v. 2.0. If a copy of the MPL was not distributed with this
  * file You can obtain one at http://mozilla.org/MPL/2.0/.
  *
- * \defgroup cpp-colors C++ Color API
+ * \defgroup cpp-colors Colors
  */
 #ifndef _PROS_COLORS_HPP_
 #define _PROS_COLORS_HPP_

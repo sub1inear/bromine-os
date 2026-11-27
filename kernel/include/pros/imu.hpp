@@ -13,7 +13,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  *
- * \defgroup cpp-imu VEX Inertial Sensor C++ API
+ * \defgroup cpp-imu Inertial Sensor
  */
 #ifndef _PROS_IMU_HPP_
 #define _PROS_IMU_HPP_

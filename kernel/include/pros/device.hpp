@@ -12,7 +12,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  *
- * \defgroup cpp-device VEX Generic Device C++ API (For Advanced Users)
+ * \defgroup cpp-device Devices
  */
 
 #ifndef _PROS_DEVICE_HPP_
