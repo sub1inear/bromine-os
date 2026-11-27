@@ -17,7 +17,7 @@
 
 /**
  * \ingroup c-colors
- * \note These functions can be used for dynamic device instantiation. 
+ * \note These functions can be used for dynamic device instantiation.
  */
 
 /**
@@ -43,7 +43,7 @@ namespace c {
  * @brief
  * Enum of possible colors
  *
- * Contains common colors, all members are self descriptive. 
+ * Contains common colors, all members are self descriptive.
  */
 typedef enum color_e {
 	COLOR_ALICE_BLUE = 0x00F0F8FF,

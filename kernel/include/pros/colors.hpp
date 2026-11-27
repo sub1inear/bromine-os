@@ -33,7 +33,7 @@ namespace pros{
  * @brief
  * Enum class of possible colors
  *
- * Contains common colors, all members are self descriptive. 
+ * Contains common colors, all members are self descriptive.
  */
 enum class Color {
   alice_blue = 0x00F0F8FF,

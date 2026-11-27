@@ -42,27 +42,28 @@ class Controller {
 	 * Creates a controller object for the given controller id.
 	 *
 	 * \param id
-	 * 			  The ID of the controller (e.g. the master or partner controller).
-	 * 			  Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+	 *        The ID of the controller (e.g. the master or partner controller).
+	 *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
 	 */
 	explicit Controller(controller_id_e_t id);
 
 	/**
 	 * Checks if the controller is connected.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
 	 *
-	 * \return 1 if the controller is connected, 0 otherwise
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
+	 *
+	 * \return `1` if the controller is connected, `0` otherwise.
 	 *
 	 * \b Example
 	 * \code
 	 * void status_display_controller(){
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   if(!master.is_connected()) {
-	 * 	   pros::lcd::print(0, "Main controller is not connected!");
+	 *     pros::lcd::print(0, "Main controller is not connected!");
 	 *   }
 	 * }
 	 * \endcode
@@ -72,18 +73,19 @@ class Controller {
 	/**
 	 * Gets the value of an analog channel (joystick) on a controller.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param channel
-	 * 			  The analog channel to get.
-	 * 			  Must be one of ANALOG_LEFT_X, ANALOG_LEFT_Y, ANALOG_RIGHT_X,
-	 *        ANALOG_RIGHT_Y
+	 *        The analog channel to get.
+	 *        Must be one of `ANALOG_LEFT_X`, `ANALOG_LEFT_Y`, `ANALOG_RIGHT_X`,
+	 *        `ANALOG_RIGHT_Y`
 	 *
 	 * \return The current reading of the analog channel: [-127, 127].
-	 * If the controller was not connected, then 0 is returned
+	 * If the controller was not connected, then `0` is returned.
 	 *
 	 * \b Example
 	 * \code
@@ -101,12 +103,13 @@ class Controller {
 	/**
 	 * Gets the battery capacity of the controller.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
 	 *
-	 * \return The controller's battery capacity
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
+	 *
+	 * \return The controller's battery capacity.
 	 *
 	 * \b Example
 	 * \code
@@ -121,17 +124,18 @@ class Controller {
 	/**
 	 * Gets the battery level of the controller.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
 	 *
-	 * \return The controller's battery level
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
+	 *
+	 * \return The controller's battery level.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 * 	 pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   printf("Battery Level: %d\n", master.get_battery_level());
 	 * }
 	 * \endcode
@@ -142,29 +146,30 @@ class Controller {
 	 * Checks if a digital channel (button) on the controller is currently
 	 * pressed.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param button
-	 * 			  The button to read. Must be one of
-	 *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+	 *        The button to read. Must be one of
+	 *        `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
 	 *
-	 * \return 1 if the button on the controller is pressed.
-	 * If the controller was not connected, then 0 is returned
+	 * \return `1` if the button on the controller is pressed.
+	 * If the controller was not connected, then `0` is returned.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *   if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *     pros::c::motor_move(1, 100);
-	 *   }
-	 *   else {
-	 *     pros::c::motor_move(1, 0);
-	 *   }
+	 *     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *       pros::c::motor_move(1, 100);
+	 *     }
+	 *     else {
+	 *       pros::c::motor_move(1, 0);
+	 *     }
 	 *     delay(2);
 	 *   }
 	 * }
@@ -183,28 +188,29 @@ class Controller {
 	 * 1 or 2. A typical use-case for this function is to call inside opcontrol
 	 * to detect new button presses, and not in any other tasks.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param button
-	 * 			  The button to read. Must be one of
-	 *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+	 *        The button to read. Must be one of
+	 *        `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
 	 *
-	 * \return 1 if the button on the controller is pressed and had not been
-	 * pressed the last time this function was called, 0 otherwise.
+	 * \return `1` if the button on the controller is pressed and had not been
+	 * pressed the last time this function was called, `0` otherwise.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 * 	while (true) {
-	 *   if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *     // Toggle pneumatics or other similar actions
-	 *   }
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   while (true) {
+	 *     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *       // Toggle pneumatics or other similar actions
+	 *     }
 	 *
-	 *   delay(2);
+	 *     delay(2);
 	 *   }
 	 * }
 	 * \endcode
@@ -222,28 +228,29 @@ class Controller {
 	 * 1 or 2. A typical use-case for this function is to call inside opcontrol
 	 * to detect new button releases, and not in any other tasks.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param button
-	 * 			  The button to read. Must be one of
-	 *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+	 *        The button to read. Must be one of
+	 *        `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
 	 *
-	 * \return 1 if the button on the controller is not pressed and had been
-	 * pressed the last time this function was called, 0 otherwise.
+	 * \return `1` if the button on the controller is not pressed and had been
+	 * pressed the last time this function was called, `0` otherwise.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 * 	while (true) {
-	 *   if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *     // Toggle pneumatics or other similar actions
-	 *   }
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   while (true) {
+	 *     if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *       // Toggle pneumatics or other similar actions
+	 *     }
 	 *
-	 *   delay(2);
+	 *     delay(2);
 	 *   }
 	 * }
 	 * \endcode
@@ -267,10 +274,11 @@ class Controller {
 	 * \note Controller text setting is currently in beta, so continuous, fast
 	 * updates will not work well.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param line
 	 *        The line number at which the text will be displayed [0-2]
@@ -281,19 +289,19 @@ class Controller {
 	 * \param ...
 	 *        The argument list for the format string
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   int count = 0;
-	 * 	 pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *   if (!(count % 25)) {
-	 *     // Only print every 50ms, the controller text update rate is slow
-	 *     master.print(0, 0, "Counter: %d", count);
-	 *   }
+	 *     if (!(count % 25)) {
+	 *       // Only print every 50ms, the controller text update rate is slow
+	 *       master.print(0, 0, "Counter: %d", count);
+	 *     }
 	 *     count++;
 	 *     delay(2);
 	 *   }
@@ -311,10 +319,11 @@ class Controller {
 	 * \note Controller text setting is currently in beta, so continuous, fast
 	 * updates will not work well.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param line
 	 *        The line number at which the text will be displayed [0-2]
@@ -323,8 +332,8 @@ class Controller {
 	 * \param str
 	 *        The pre-formatted string to print to the controller
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -336,8 +345,8 @@ class Controller {
 	 *       // Only print every 50ms, the controller text update rate is slow
 	 *       master.set_text(0, 0, "Example text");
 	 *     }
-	 *   count++;
-	 *   delay(2);
+	 *     count++;
+	 *     delay(2);
 	 *   }
 	 * }
 	 * \endcode
@@ -351,16 +360,17 @@ class Controller {
 	 * \note Controller text setting is currently in beta, so continuous, fast
 	 * updates will not work well.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param line
 	 *        The line number to clear [0-2]
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -380,18 +390,19 @@ class Controller {
 	 * \note Controller rumble activation is currently in beta, so continuous, fast
 	 * updates will not work well.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
+	 *
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
 	 *
 	 * \param rumble_pattern
-	 *				A string consisting of the characters '.', '-', and ' ', where dots
-	 *				are short rumbles, dashes are long rumbles, and spaces are pauses.
-	 *				Maximum supported length is 8 characters.
+	 *        A string consisting of the characters `'.'`, `'-'`, and `' '`, where dots
+	 *        are short rumbles, dashes are long rumbles, and spaces are pauses.
+	 *        Maximum supported length is 8 characters.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -399,12 +410,12 @@ class Controller {
 	 *   int count = 0;
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   while (true) {
-	 *   if (!(count % 25)) {
-	 *     // Only send every 50ms, the controller update rate is slow
-	 *     master.rumble(". - . -");
-	 *   }
-	 *   count++;
-	 *   delay(2);
+	 *     if (!(count % 25)) {
+	 *       // Only send every 50ms, the controller update rate is slow
+	 *       master.rumble(". - . -");
+	 *     }
+	 *     count++;
+	 *     delay(2);
 	 *   }
 	 * }
 	 * \endcode
@@ -418,18 +429,19 @@ class Controller {
 	 * updates will not work well. On vexOS version 1.0.0 this function will
 	 * block for 110ms.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Another resource is currently trying to access the controller
-	 * port.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `EACCES`: Another resource is currently trying to access the controller
+	 *   port.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *   master.set_text(0, 0, "Example");
 	 *   delay(100);
 	 *   master.clear();
@@ -452,11 +464,12 @@ namespace battery {
 /**
  * Gets the current capacity of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current capacity of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current capacity of the battery.
  *
  * \b Example
  * \code
@@ -470,11 +483,12 @@ double get_capacity(void);
 /**
  * Gets the current current of the battery in milliamps, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current current of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current current of the battery.
  *
  * \b Example
  * \code
@@ -488,11 +502,12 @@ int32_t get_current(void);
 /**
  * Gets the current temperature of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current temperature of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current temperature of the battery.
  *
  * \b Example
  * \code
@@ -506,11 +521,12 @@ double get_temperature(void);
 /**
  * Gets the current voltage of the battery in millivolts, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current voltage of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current voltage of the battery.
  *
  * \b Example
  * \code
@@ -528,20 +544,20 @@ namespace competition {
  * Get the current status of the competition control.
  *
  * \return The competition control status as a mask of bits with
- * COMPETITION_{ENABLED,AUTONOMOUS,CONNECTED}.
+ * `COMPETITION_{ENABLED,AUTONOMOUS,CONNECTED}`.
  *
  * \b Example
  * \code
  * void status_display_task(){
- * 	if(!pros::competition::is_connected()) {
- * 	 pros::lcd::print(0, "V5 Brain is not connected!");
- *  }
- *  if(pros::competition::is_autonomous()) {
- * 	 pros::lcd::print(0, "V5 Brain is in autonomous mode!");
- *  }
- *  if(pros::competition::is_disabled()) {
- * 	 pros::lcd::print(0, "V5 Brain is disabled!");
- *  }
+ *   if(!pros::competition::is_connected()) {
+ *     pros::lcd::print(0, "V5 Brain is not connected!");
+ *   }
+ *   if(pros::competition::is_autonomous()) {
+ *     pros::lcd::print(0, "V5 Brain is in autonomous mode!");
+ *   }
+ *   if(pros::competition::is_disabled()) {
+ *     pros::lcd::print(0, "V5 Brain is disabled!");
+ *   }
  * }
  * \endcode
  */
@@ -557,7 +573,7 @@ namespace usd {
 /**
  * Checks if the SD card is installed.
  *
- * \return 1 if the SD card is installed, 0 otherwise
+ * \return `1` if the SD card is installed, `0` otherwise.
  *
  * \b Example
  * \code
@@ -568,47 +584,44 @@ namespace usd {
  */
 std::int32_t is_installed(void);
 /**
- * Lists the files in a directory specified by the path
- * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines
- * 
- * This function uses the following values of errno when an error state is
+ * Lists the files in a directory specified by the path.
+ * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * 
- * EIO - Hard error occurred in the low level disk I/O layer
- * EINVAL - file or directory is invalid, or length is invalid
- * EBUSY - The physical drive cannot work
- * ENOENT - cannot find the path or file
- * EINVAL - the path name format is invalid
- * EACCES - Access denied or directory full
- * EEXIST - Access denied
- * EROFS - SD card is write protected
- * ENXIO - drive number is invalid or not a FAT32 drive
- * ENOBUFS - drive has no work area
- * ENFILE - too many open files
  *
+ * - `EIO`: Hard error occurred in the low level disk I/O layer.
+ * - `EINVAL`: File or directory is invalid, or length is invalid.
+ * - `EBUSY`: The physical drive cannot work.
+ * - `ENOENT`: Cannot find the path or file.
+ * - `EINVAL`: The path name format is invalid.
+ * - `EACCES`: Access denied or directory full.
+ * - `EEXIST`: Access denied.
+ * - `EROFS`: SD card is write protected.
+ * - `ENXIO`: Drive number is invalid or not a FAT32 drive.
+ * - `ENOBUFS`: Drive has no work area.
+ * - `ENFILE`: Too many open files.
  *
+ * \note Use a path of `"/"` to list the files in the main directory NOT `"/usd/"`.
+ * DO NOT PREPEND YOUR PATHS WITH `"/usd/"`.
  *
- * \note use a path of "/" to list the files in the main directory NOT "/usd/"
- *  DO NOT PREPEND YOUR PATHS WITH "/usd/"
- *
- * \return 1 on success or PROS_ERR on failure setting errno
+ * \return `1` on success or `PROS_ERR` on failure setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
- * 	char* test = (char*) malloc(128);
- *	pros::usd::list_files("/", test, 128);
- *	pros::delay(200);
- *	printf("%s\n", test); //Prints the file names in the root directory separated by newlines
- *  pros::delay(100);
- *  pros::usd::list_files("/test", test, 128);
- *	pros::delay(200);
- *	printf("%s\n", test); //Prints the names of files in the folder named test separated by newlines
- *  pros::delay(100);
+ *   char* test = (char*) malloc(128);
+ *   pros::usd::list_files("/", test, 128);
+ *   pros::delay(200);
+ *   printf("%s\n", test); // Prints the file names in the root directory separated by newlines
+ *   pros::delay(100);
+ *   pros::usd::list_files("/test", test, 128);
+ *   pros::delay(200);
+ *   printf("%s\n", test); // Prints the names of files in the folder named test separated by newlines
+ *   pros::delay(100);
  * }
  * \endcode
  */
-
 std::int32_t list_files(const char* path, char* buffer, std::int32_t len);
 }  // namespace usd
 

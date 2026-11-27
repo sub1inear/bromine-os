@@ -27,10 +27,11 @@ namespace c {
 /**
  * Displays a formatted string on the emulated three-button LCD screen.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
- * EINVAL - The line number specified is not in the range [0-7]
+ *
+ * - `ENXIO`: The LCD has not been initialized. Call `lcd_initialize()` first.
+ * - `EINVAL`: The line number specified is not in the range [0-7].
  *
  * \param line
  *        The line on which to display the text [0-7]
@@ -39,8 +40,8 @@ namespace c {
  * \param ...
  *        Optional list of arguments for the format string
  *
- * \return True if the operation was successful, or false otherwise, setting
- * errno values as specified above.
+ * \return `true` if the operation was successful, or `false` otherwise, setting
+ * `errno` values as specified above.
  */
 bool __attribute__((weak)) lcd_print(__attribute__((unused)) int16_t line, __attribute__((unused)) const char* fmt, ...)  {
     return false;

@@ -29,7 +29,7 @@ extern "C" {
 
 /**
  * \ingroup c-device
- * \note These functions can be used for dynamic device instantiation. 
+ * \note These functions can be used for dynamic device instantiation.
  */
 
 /**

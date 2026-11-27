@@ -60,11 +60,12 @@ class Imu : public Device {
 
 	public:
 	/**
-	 * Creates an Imu object for the given port
+	 * Creates an Imu object for the given port.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 *
 	 * \param port
 	 *        The V5 Inertial Sensor port number from 1-21
@@ -82,56 +83,53 @@ class Imu : public Device {
 	 * }
 	 * \endcode
 	 */
-
-
 	Imu(const std::uint8_t port) : Device(port, DeviceType::imu){};
 
 	Imu(const Device& device) : Imu(device.get_port()){};
 
 	/**
-	 * Gets a IMU sensor that is plugged in to the brain
+	 * Gets an IMU sensor that is plugged in to the brain.
 	 *
-	 * \note The first time this function is called it returns the IMU sensor at the lowest port
+	 * \note The first time this function is called it returns the IMU sensor at the lowest port.
 	 * If this function is called multiple times, it will cycle through all the ports.
 	 * For example, if you have 1 IMU sensor on the robot
-	 * this function will always return a IMU sensor object for that port.
+	 * this function will always return an IMU sensor object for that port.
 	 * If you have 2 IMU sensors, all the odd numbered calls to this function will return objects
 	 * for the lower port number,
-	 * all the even number calls will return IMU objects for the higher port number
+	 * all the even number calls will return IMU objects for the higher port number.
 	 *
-	 *
-	 * This functions uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - No IMU sensor is plugged into the brain
 	 *
-	 * \return A IMU object corresponding to a port that a IMU sensor is connected to the brain
-	 * If no IMU sensor is plugged in, it returns a IMU sensor on port PROS_ERR_BYTE
+	 * - `ENODEV`: No IMU sensor is plugged into the brain.
 	 *
+	 * \return An IMU object corresponding to a port that an IMU sensor is connected to the brain.
+	 * If no IMU sensor is plugged in, it returns an IMU sensor on port `PROS_ERR_BYTE`.
 	 */
 	static Imu get_imu();
 	/**
-	 * Calibrate IMU
+	 * Calibrate IMU.
 	 *
 	 * Calibration takes approximately 2 seconds and blocks during this period if
-	 * the blocking param is true, with a timeout for this operation being set a 3
+	 * the blocking param is `true`, with a timeout for this operation being set a 3
 	 * seconds as a safety margin. This function also blocks until the IMU
-	 * status flag is set properly to E_IMU_STATUS_CALIBRATING, with a minimum
+	 * status flag is set properly to `E_IMU_STATUS_CALIBRATING`, with a minimum
 	 * blocking time of 5ms and a timeout of 1 second if it's never set.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is already calibrating, or time out setting the status flag.
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is already calibrating, or time out setting the status flag.
 	 *
 	 * \param blocking
-	 *			Whether this function blocks during calibration.
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 *        Whether this function blocks during calibration.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -155,19 +153,20 @@ class Imu : public Device {
 	 * sensor's values any faster. However, it will guarantee that the data is as
 	 * recent as possible.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param rate The data refresh interval in milliseconds
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param rate
+	 *        The data refresh interval in milliseconds
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -193,47 +192,46 @@ class Imu : public Device {
 
 	/**
 	 * Gets all IMU sensors.
-	 * 
+	 *
 	 * \return A vector of Imu sensor objects.
 	 *
 	 * \b Example
- 	 * \code
+	 * \code
 	 * void opcontrol() {
 	 *   std::vector<Imu> imu_all = pros::Imu::get_all_devices();  // All IMU sensors that are connected
 	 * }
- 	 * \endcode
+	 * \endcode
 	 */
-
 	static std::vector<Imu> get_all_devices();
 
 	/**
-	 * Get the total number of degrees the Inertial Sensor has spun about the z-axis
+	 * Get the total number of degrees the Inertial Sensor has spun about the z-axis.
 	 *
 	 * This value is theoretically unbounded. Clockwise rotations are represented
 	 * with positive degree values, while counterclockwise rotations are represented
 	 * with negative ones.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The degree value or PROS_ERR_F if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The degree value or `PROS_ERR_F` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
 	 *   pros::Imu imu(IMU_PORT);
 	 *
 	 *   while (true) {
-	 *    // Get the total number of degrees the sensor has spun
-	 *    printf("Total rotation: %f\n", imu.get_rotation());
-	 *    delay(20);
+	 *     // Get the total number of degrees the sensor has spun
+	 *     printf("Total rotation: %f\n", imu.get_rotation());
+	 *     delay(20);
 	 *   }
 	 * }
 	 * \endcode
@@ -241,24 +239,24 @@ class Imu : public Device {
 	virtual double get_rotation() const;
 	/**
 	 * Get the Inertial Sensor's heading relative to the initial direction of its
-	 * x-axis
+	 * x-axis.
 	 *
 	 * This value is bounded by [0,360). Clockwise rotations are represented with
 	 * positive degree values, while counterclockwise rotations are represented with
 	 * negative ones.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The degree value or PROS_ERR_F if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The degree value or `PROS_ERR_F` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -274,21 +272,21 @@ class Imu : public Device {
 	 */
 	virtual double get_heading() const;
 	/**
-	 * Get a quaternion representing the Inertial Sensor's orientation
+	 * Get a quaternion representing the Inertial Sensor's orientation.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
 	 *
 	 * \return The quaternion representing the sensor's orientation. If the
-	 * operation failed, all the quaternion's members are filled with PROS_ERR_F and
-	 * errno is set.
+	 * operation failed, all the quaternion's members are filled with `PROS_ERR_F` and
+	 * `errno` is set.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -305,21 +303,21 @@ class Imu : public Device {
 	 */
 	virtual pros::quaternion_s_t get_quaternion() const;
 	/**
-	 * Get the Euler angles representing the Inertial Sensor's orientation
+	 * Get the Euler angles representing the Inertial Sensor's orientation.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
 	 *
 	 * \return The Euler angles representing the sensor's orientation. If the
-	 * operation failed, all the structure's members are filled with PROS_ERR_F and
-	 * errno is set.
+	 * operation failed, all the structure's members are filled with `PROS_ERR_F` and
+	 * `errno` is set.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -336,20 +334,20 @@ class Imu : public Device {
 	 */
 	virtual pros::euler_s_t get_euler() const;
 	/**
-	 * Get the Inertial Sensor's pitch angle bounded by (-180,180)
+	 * Get the Inertial Sensor's pitch angle bounded by (-180,180).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The pitch angle, or PROS_ERR_F if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The pitch angle, or `PROS_ERR_F` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -365,19 +363,19 @@ class Imu : public Device {
 	 */
 	virtual double get_pitch() const;
 	/**
-	 * Get the Inertial Sensor's roll angle bounded by (-180,180)
+	 * Get the Inertial Sensor's roll angle bounded by (-180,180).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The roll angle, or PROS_ERR_F if the operation failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The roll angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -393,19 +391,19 @@ class Imu : public Device {
 	 */
 	virtual double get_roll() const;
 	/**
-	 * Get the Inertial Sensor's yaw angle bounded by (-180,180)
+	 * Get the Inertial Sensor's yaw angle bounded by (-180,180).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The yaw angle, or PROS_ERR_F if the operation failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The yaw angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -421,20 +419,20 @@ class Imu : public Device {
 	 */
 	virtual double get_yaw() const;
 	/**
-	 * Get the Inertial Sensor's raw gyroscope values
+	 * Get the Inertial Sensor's raw gyroscope values.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
 	 *
 	 * \return The raw gyroscope values. If the operation failed, all the
-	 * structure's members are filled with PROS_ERR_F and errno is set.
+	 * structure's members are filled with `PROS_ERR_F` and `errno` is set.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -451,20 +449,20 @@ class Imu : public Device {
 	 */
 	virtual pros::imu_gyro_s_t get_gyro_rate() const;
 	/**
-	 * Resets the current reading of the Inertial Sensor's rotation to zero
+	 * Resets the current reading of the Inertial Sensor's rotation to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -486,20 +484,20 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t tare_rotation() const;
 	/**
-	 * Resets the current reading of the Inertial Sensor's heading to zero
+	 * Resets the current reading of the Inertial Sensor's heading to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -521,20 +519,20 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t tare_heading() const;
 	/**
-	 * Resets the current reading of the Inertial Sensor's pitch to zero
+	 * Resets the current reading of the Inertial Sensor's pitch to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -556,20 +554,20 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t tare_pitch() const;
 	/**
-	 * Resets the current reading of the Inertial Sensor's yaw to zero
+	 * Resets the current reading of the Inertial Sensor's yaw to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -591,20 +589,20 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t tare_yaw() const;
 	/**
-	 * Resets the current reading of the Inertial Sensor's roll to zero
+	 * Resets the current reading of the Inertial Sensor's roll to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -628,18 +626,18 @@ class Imu : public Device {
 	/**
 	 * Resets all 5 values of the Inertial Sensor to 0.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -657,18 +655,18 @@ class Imu : public Device {
 	/**
 	 * Reset all 3 euler values of the Inertial Sensor to 0.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -684,23 +682,23 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t tare_euler() const;
 	/**
-	 * Sets the current reading of the Inertial Sensor's heading to target value
+	 * Sets the current reading of the Inertial Sensor's heading to target value.
 	 * Target will default to 360 if above 360 and default to 0 if below 0.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target value for the heading value to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target value for the heading value to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -718,22 +716,22 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t set_heading(const double target) const;
 	/**
-	 * Sets the current reading of the Inertial Sensor's rotation to target value
+	 * Sets the current reading of the Inertial Sensor's rotation to target value.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target value for the rotation value to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target value for the rotation value to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -751,23 +749,23 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t set_rotation(const double target) const;
 	/**
-	 * Sets the current reading of the Inertial Sensor's yaw to target value
+	 * Sets the current reading of the Inertial Sensor's yaw to target value.
 	 * Will default to +/- 180 if target exceeds +/- 180.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target value for yaw value to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target value for yaw value to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -785,22 +783,22 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t set_yaw(const double target) const;
 	/**
-	 * Sets the current reading of the Inertial Sensor's pitch to target value
+	 * Sets the current reading of the Inertial Sensor's pitch to target value.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target value for the pitch value to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target value for the pitch value to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -818,23 +816,23 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t set_pitch(const double target) const;
 	/**
-	 * Sets the current reading of the Inertial Sensor's roll to target value
+	 * Sets the current reading of the Inertial Sensor's roll to target value.
 	 * Will default to +/- 180 if target exceeds +/- 180.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target euler values for the euler values to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target euler values for the euler values to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -855,20 +853,20 @@ class Imu : public Device {
 	 * Sets the current reading of the Inertial Sensor's euler values to
 	 * target euler values. Will default to +/- 180 if target exceeds +/- 180.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \param  target
-	 * 				 Target euler values for the euler values to be set to
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \param target
+	 *        Target euler values for the euler values to be set to
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -886,20 +884,20 @@ class Imu : public Device {
 	 */
 	virtual std::int32_t set_euler(const pros::euler_s_t target) const;
 	/**
-	 * Get the Inertial Sensor's raw accelerometer values
+	 * Get the Inertial Sensor's raw accelerometer values.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
 	 *
 	 * \return The raw accelerometer values. If the operation failed, all the
-	 * structure's members are filled with PROS_ERR_F and errno is set.
+	 * structure's members are filled with `PROS_ERR_F` and `errno` is set.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -918,20 +916,20 @@ class Imu : public Device {
 	 */
 	virtual pros::imu_accel_s_t get_accel() const;
 	/**
-	 * Get the Inertial Sensor's status
+	 * Get the Inertial Sensor's status.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
-	 * EAGAIN - The sensor is still calibrating
 	 *
-	 * \return The Inertial Sensor's status code, or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+	 * - `EAGAIN`: The sensor is still calibrating.
+	 *
+	 * \return The Inertial Sensor's status code, or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -950,14 +948,13 @@ class Imu : public Device {
 	 */
 	virtual pros::ImuStatus get_status() const;
 	/**
-	 * Check whether the IMU is calibrating
+	 * Check whether the IMU is calibrating.
 	 *
-	 * \return true if the V5 Inertial Sensor is calibrating or false
-	 * false if it is not.
+	 * \return `true` if the V5 Inertial Sensor is calibrating or `false`
+	 * if it is not.
 	 *
 	 * \b Example
 	 * \code
-	 *
 	 * #define IMU_PORT 1
 	 *
 	 * void opcontrol() {
@@ -980,25 +977,24 @@ class Imu : public Device {
 	 */
 	virtual bool is_calibrating() const;
 	/**
-	 * Returns the physical orientation of the IMU
+	 * Returns the physical orientation of the IMU.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Inertial Sensor
 	 *
-	 * \returns The physical orientation of the Inertial Sensor or PROS_ERR if an error occurred.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
 	 *
+	 * \returns The physical orientation of the Inertial Sensor or `PROS_ERR` if an error occurred.
 	 */
 	virtual imu_orientation_e_t get_physical_orientation() const;
 
 	/**
-	 * This is the overload for the << operator for printing to streams
+	 * This is the overload for the `<<` operator for printing to streams.
 	 *
-	 * Prints in format(this below is all in one line with no new line):
-	 * Imu [port: imu._port, rotation: (rotation), heading: (heading),
-	 * pitch: (pitch angle), roll: (roll angle), yaw: (yaw angle),
-	 * gyro rate: {x,y,z}, get accel: {x,y,z}, calibrating: (calibrating boolean)]
+	 * Prints in the following format (all on one line, with no new line):
+	 *
+	 * `Imu [port: imu._port, rotation: (rotation), heading: (heading), pitch: (pitch angle), roll: (roll angle), yaw: (yaw angle), gyro rate: {x,y,z}, get accel: {x,y,z}, calibrating: (calibrating boolean)]`
 	 */
 	friend std::ostream& operator<<(std::ostream& os, const pros::Imu& imu);
 
@@ -1007,15 +1003,15 @@ class Imu : public Device {
 
 namespace literals {
 /**
- * Constructs a Imu from a literal ending in _imu via calling the constructor
+ * Constructs an Imu from a literal ending in `_imu` via calling the constructor.
  *
- * \return a pros::Imu for the corresponding port
+ * \return A `pros::Imu` for the corresponding port.
  *
  * \b Example
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::Imu imu = 2_imu; //Makes an IMU object on port 2
+ *   pros::Imu imu = 2_imu; // Makes an IMU object on port 2
  * }
  * \endcode
  */

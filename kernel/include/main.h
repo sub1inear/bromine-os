@@ -20,33 +20,33 @@
  * a shorter, more convenient naming pattern. If this isn't desired, simply
  * comment the following line out.
  *
- * For instance, E_CONTROLLER_MASTER has a shorter name: CONTROLLER_MASTER.
- * E_CONTROLLER_MASTER is pedantically correct within the PROS styleguide, but
+ * For instance, `E_CONTROLLER_MASTER` has a shorter name: `CONTROLLER_MASTER`.
+ * `E_CONTROLLER_MASTER` is pedantically correct within the PROS styleguide, but
  * not convenient for most student programmers.
  */
 #define PROS_USE_SIMPLE_NAMES
 
 /**
  * If defined, C++ literals will be available for use. All literals are in the
- * pros::literals namespace.
+ * `pros::literals` namespace.
  *
- * For instance, you can do `4_mtr = 50` to set motor 4's target velocity to 50
+ * For instance, you can do `4_mtr = 50` to set motor 4's target velocity to 50.
  */
 #define PROS_USE_LITERALS
 
 #include "api.h"
 
 /**
- * You should add more #includes here
+ * You should add more `#include`s here
  */
 //#include "okapi/api.hpp"
 
 /**
- * If you find doing pros::Motor() to be tedious and you'd prefer just to do
- * Motor, you can use the namespace with the following commented out line.
+ * If you find doing `pros::Motor()` to be tedious and you'd prefer just to do
+ * `Motor`, you can use the namespace with the following commented out line.
  *
- * IMPORTANT: Only the okapi or pros namespace may be used, not both
- * concurrently! The okapi namespace will export all symbols inside the pros
+ * IMPORTANT: Only the `okapi` or `pros` namespace may be used, not both
+ * concurrently! The `okapi` namespace will export all symbols inside the `pros`
  * namespace.
  */
 // using namespace pros;
@@ -55,8 +55,8 @@
 
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
- * that they can be called from user code (i.e. calling autonomous from a
- * button press in opcontrol() for testing purposes).
+ * that they can be called from user code (i.e. calling `autonomous` from a
+ * button press in `opcontrol()` for testing purposes).
  */
 #ifdef __cplusplus
 extern "C" {

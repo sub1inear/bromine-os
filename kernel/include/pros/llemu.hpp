@@ -1,7 +1,7 @@
 /**
  * \file pros/llemu.hpp
  * \ingroup cpp-llemu
- * 
+ *
  * Legacy LCD Emulator
  *
  * \details This file defines a high-level API for emulating the three-button, UART-based
@@ -45,7 +45,7 @@
 namespace pros {
     
 /**
- * \ingroup cpp-llemu 
+ * \ingroup cpp-llemu
  */
 #if defined(_PROS_KERNEL_SUPPRESS_LLEMU_WARNING) || defined(_PROS_INCLUDE_LIBLVGL_LLEMU_HPP)
 namespace lcd {
@@ -67,10 +67,10 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
 
     using lcd_btn_cb_fn_t = void (*)(void);
 
-    /* 
-     * These weak symbols allow the example main.cpp in to compile even when 
-     * the liblvgl template is missing from the project. 
-     * 
+    /*
+     * These weak symbols allow the example main.cpp in to compile even when
+     * the liblvgl template is missing from the project.
+     *
      * For documentation on these functions, please see the doxygen comments for
      * these functions in the liblvgl llemu headers.
      */
@@ -89,20 +89,21 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
     
     /**
      * \addtogroup cpp-llemu
-     * @{ 
+     * @{
      */
-    
+
     /*
-     * Note: This template resides in this file since the 
+     * Note: This template resides in this file since the
      */
 
     /**
      * Displays a formatted string on the emulated three-button LCD screen.
      *
-     * This function uses the following values of errno when an error state is
+     * This function uses the following values of `errno` when an error state is
      * reached:
-     * ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
-     * EINVAL - The line number specified is not in the range [0-7]
+     *
+     * - `ENXIO`: The LCD has not been initialized. Call `lcd_initialize()` first.
+     * - `EINVAL`: The line number specified is not in the range [0-7].
      *
      * \param line
      *        The line on which to display the text [0-7]
@@ -111,13 +112,13 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
      * \param ...args
      *        Optional list of arguments for the format string
      *
-     * \return True if the operation was successful, or false otherwise, setting
-     * errno values as specified above.
-     * 
+     * \return `true` if the operation was successful, or `false` otherwise, setting
+     * `errno` values as specified above.
+     *
      * \b Example
      * \code
      * #include "pros/llemu.hpp"
-     * 
+     *
      * void initialize() {
      *   pros::lcd::initialize();
      *   pros::lcd::print(0, "My formatted text: %d!", 2);

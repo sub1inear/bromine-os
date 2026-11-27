@@ -60,7 +60,7 @@ namespace c {
  * Get the current status of the competition control.
  *
  * \return The competition control status as a mask of bits with
- * COMPETITION_{ENABLED,AUTONOMOUS,CONNECTED}.
+ * `COMPETITION_{ENABLED,AUTONOMOUS,CONNECTED}`.
  *
  * \b Example
  * \code
@@ -77,13 +77,13 @@ uint8_t competition_get_status(void);
 /**
  * \fn competition_is_disabled()
  *
- * \return True if the V5 Brain is disabled, false otherwise.
+ * \return `true` if the V5 Brain is disabled, `false` otherwise.
  *
  * \b Example
  * \code
  * void my_task_fn(void* ignore) {
  *   while (!competition_is_disabled()) {
- *   // Run competition tasks (like Lift Control or similar)
+ *     // Run competition tasks (like Lift Control or similar)
  *   }
  * }
  *
@@ -95,7 +95,7 @@ uint8_t competition_get_status(void);
 uint8_t competition_is_disabled(void);
 
 /**
- * \return True if the V5 Brain is connected to competition control, false otherwise.
+ * \return `true` if the V5 Brain is connected to competition control, `false` otherwise.
  *
  * \b Example
  * \code
@@ -110,7 +110,7 @@ uint8_t competition_is_disabled(void);
 uint8_t competition_is_connected(void);
 
 /**
- * \return True if the V5 Brain is in autonomous mode, false otherwise.
+ * \return `true` if the V5 Brain is in autonomous mode, `false` otherwise.
  *
  * \b Example
  * \code
@@ -121,7 +121,7 @@ uint8_t competition_is_connected(void);
  *   }
  *   while (competition_is_autonomous()) {
  *     // Run whatever code is desired to just execute in autonomous
- *     }
+ *   }
  * }
  *
  * void initialize() {
@@ -132,7 +132,7 @@ uint8_t competition_is_connected(void);
 uint8_t competition_is_autonomous(void);
 
 /**
- * \return True if the V5 Brain is connected to VEXnet Field Controller, false otherwise.
+ * \return `true` if the V5 Brain is connected to VEXnet Field Controller, `false` otherwise.
  *
  * \b Example
  * \code
@@ -146,7 +146,7 @@ uint8_t competition_is_autonomous(void);
 uint8_t competition_is_field(void);
 
 /**
- * \return True if the V5 Brain is connected to VEXnet Competition Switch, false otherwise.
+ * \return `true` if the V5 Brain is connected to VEXnet Competition Switch, `false` otherwise.
  *
  * \b Example
  * \code
@@ -302,17 +302,18 @@ namespace c {
 /**
  * Checks if the controller is connected.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  *
- * \return 1 if the controller is connected, 0 otherwise
+ * \return `1` if the controller is connected, `0` otherwise.
  *
  * \b Example
  * \code
@@ -329,22 +330,23 @@ int32_t controller_is_connected(controller_id_e_t id);
 /**
  * Gets the value of an analog channel (joystick) on a controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param channel
  *        The analog channel to get.
- *        Must be one of ANALOG_LEFT_X, ANALOG_LEFT_Y, ANALOG_RIGHT_X,
- *        ANALOG_RIGHT_Y
+ *        Must be one of `ANALOG_LEFT_X`, `ANALOG_LEFT_Y`, `ANALOG_RIGHT_X`,
+ *        `ANALOG_RIGHT_Y`
  *
  * \return The current reading of the analog channel: [-127, 127].
- * If the controller was not connected, then 0 is returned
+ * If the controller was not connected, then `0` is returned.
  *
  * \b Example
  * \code
@@ -361,17 +363,18 @@ int32_t controller_get_analog(controller_id_e_t id, controller_analog_e_t channe
 /**
  * Gets the battery capacity of the given controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER
+ *        Must be one of `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER`
  *
- * \return The controller's battery capacity
+ * \return The controller's battery capacity.
  *
  * \b Example
  * \code
@@ -385,17 +388,18 @@ int32_t controller_get_battery_capacity(controller_id_e_t id);
 /**
  * Gets the battery level of the given controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER
+ *        Must be one of `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER`
  *
- * \return The controller's battery level
+ * \return The controller's battery level.
  *
  * \b Example
  * \code
@@ -409,36 +413,36 @@ int32_t controller_get_battery_level(controller_id_e_t id);
 /**
  * Checks if a digital channel (button) on the controller is currently pressed.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param button
  *        The button to read.
- *        Must be one of DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+ *        Must be one of `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
  *
- * \return 1 if the button on the controller is pressed.
- * If the controller was not connected, then 0 is returned
+ * \return `1` if the button on the controller is pressed.
+ * If the controller was not connected, then `0` is returned.
  *
  * \b Example
  * \code
  * void opcontrol() {
  *   while (true) {
- *   if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
- *     motor_move(1, 100);
- *   }
- *   else {
- *     motor_move(1, 0);
- *   }
+ *     if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
+ *       motor_move(1, 100);
+ *     }
+ *     else {
+ *       motor_move(1, 0);
+ *     }
  *     delay(2);
  *   }
  * }
-
  * \endcode
  */
 int32_t controller_get_digital(controller_id_e_t id, controller_digital_e_t button);
@@ -454,31 +458,32 @@ int32_t controller_get_digital(controller_id_e_t id, controller_digital_e_t butt
  * use-case for this function is to call inside opcontrol to detect new button
  * presses, and not in any other tasks.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param button
- * 			  The button to read. Must be one of
- *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+ *        The button to read. Must be one of
+ *        `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
  *
- * \return 1 if the button on the controller is pressed and had not been pressed
- * the last time this function was called, 0 otherwise.
+ * \return `1` if the button on the controller is pressed and had not been pressed
+ * the last time this function was called, `0` otherwise.
  *
  * \b Example
  * \code
  * void opcontrol() {
- * while (true) {
- *   if (controller_get_digital_new_press(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
- *     // Toggle pneumatics or other similar actions
- *   }
+ *   while (true) {
+ *     if (controller_get_digital_new_press(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
+ *       // Toggle pneumatics or other similar actions
+ *     }
  *
- *   delay(2);
+ *     delay(2);
  *   }
  * }
  * \endcode
@@ -496,30 +501,31 @@ int32_t controller_get_digital_new_press(controller_id_e_t id, controller_digita
  * 1 or 2. A typical use-case for this function is to call inside opcontrol
  * to detect new button releases, and not in any other tasks.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the controller
- * port.
+ *
+ * - `EACCES`: Another resource is currently trying to access the controller
+ *   port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param button
- * 			  The button to read. Must be one of
- *        DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}
+ *        The button to read. Must be one of
+ *        `DIGITAL_{RIGHT,DOWN,LEFT,UP,A,B,Y,X,R1,R2,L1,L2}`
  *
- * \return 1 if the button on the controller is not pressed and had been
- * pressed the last time this function was called, 0 otherwise.
+ * \return `1` if the button on the controller is not pressed and had been
+ * pressed the last time this function was called, `0` otherwise.
  *
  * \b Example
  * \code
  * void opcontrol() {
- * 	while (true) {
- *   if (controller_get_digital_new_release(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
- *     // Toggle pneumatics or other similar actions
- *   }
+ *   while (true) {
+ *     if (controller_get_digital_new_release(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_A)) {
+ *       // Toggle pneumatics or other similar actions
+ *     }
  *
- *   delay(2);
+ *     delay(2);
  *   }
  * }
  * \endcode
@@ -532,16 +538,17 @@ int32_t controller_get_digital_new_release(controller_id_e_t id, controller_digi
  * \note Controller text setting is a slow process, so updates faster than 10ms
  * when on a wired connection or 50ms over Vexnet will not be applied to the controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
- * EAGAIN - Could not send the text to the controller.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
+ * - `EAGAIN`: Could not send the text to the controller.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param line
  *        The line number at which the text will be displayed [0-2]
  * \param col
@@ -551,18 +558,18 @@ int32_t controller_get_digital_new_release(controller_id_e_t id, controller_digi
  * \param ...
  *        The argument list for the format string
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
  *   int count = 0;
  *   while (true) {
- *   if (!(count % 25)) {
- *     // Only print every 50ms, the controller text update rate is slow
- *     controller_print(E_CONTROLLER_MASTER, 0, 0, "Counter: %d", count);
- *   }
+ *     if (!(count % 25)) {
+ *       // Only print every 50ms, the controller text update rate is slow
+ *       controller_print(E_CONTROLLER_MASTER, 0, 0, "Counter: %d", count);
+ *     }
  *     count++;
  *     delay(2);
  *   }
@@ -577,16 +584,17 @@ int32_t controller_print(controller_id_e_t id, uint8_t line, uint8_t col, const 
  * \note Controller text setting is a slow process, so updates faster than 10ms
  * when on a wired connection or 50ms over Vexnet will not be applied to the controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
- * EAGAIN - Could not send the text to the controller.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
+ * - `EAGAIN`: Could not send the text to the controller.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param line
  *        The line number at which the text will be displayed [0-2]
  * \param col
@@ -594,8 +602,8 @@ int32_t controller_print(controller_id_e_t id, uint8_t line, uint8_t col, const 
  * \param str
  *        The pre-formatted string to print to the controller
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -606,8 +614,8 @@ int32_t controller_print(controller_id_e_t id, uint8_t line, uint8_t col, const 
  *       // Only print every 50ms, the controller text update rate is slow
  *       controller_set_text(E_CONTROLLER_MASTER, 0, 0, "Example text");
  *     }
- *   count++;
- *   delay(2);
+ *     count++;
+ *     delay(2);
  *   }
  * }
  * \endcode
@@ -620,20 +628,21 @@ int32_t controller_set_text(controller_id_e_t id, uint8_t line, uint8_t col, con
  * \note Controller text setting is currently in beta, so continuous, fast
  * updates will not work well.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param line
  *        The line number to clear [0-2]
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -652,19 +661,20 @@ int32_t controller_clear_line(controller_id_e_t id, uint8_t line);
  * \note Controller text setting is a slow process, so updates faster than 10ms
  * when on a wired connection or 50ms over Vexnet will not be applied to the controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
- * EAGAIN - Could not send the text to the controller.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
+ * - `EAGAIN`: Could not send the text to the controller.
  *
  * \param id
  *        The ID of the controller (e.g. the master or partner controller).
- *        Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -683,34 +693,35 @@ int32_t controller_clear(controller_id_e_t id);
  * \note Controller rumble activation is a slow process, so updates faster than 10ms
  * when on a wired connection or 50ms over Vexnet will not be applied to the controller.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EINVAL - A value other than E_CONTROLLER_MASTER or E_CONTROLLER_PARTNER is
- * given.
- * EACCES - Another resource is currently trying to access the controller port.
+ *
+ * - `EINVAL`: A value other than `E_CONTROLLER_MASTER` or `E_CONTROLLER_PARTNER` is
+ *   given.
+ * - `EACCES`: Another resource is currently trying to access the controller port.
  *
  * \param id
- *				The ID of the controller (e.g. the master or partner controller).
- *				Must be one of CONTROLLER_MASTER or CONTROLLER_PARTNER
+ *        The ID of the controller (e.g. the master or partner controller).
+ *        Must be one of `CONTROLLER_MASTER` or `CONTROLLER_PARTNER`
  * \param rumble_pattern
- *				A string consisting of the characters '.', '-', and ' ', where dots
- *				are short rumbles, dashes are long rumbles, and spaces are pauses.
- *				Maximum supported length is 8 characters.
+ *        A string consisting of the characters `'.'`, `'-'`, and `' '`, where dots
+ *        are short rumbles, dashes are long rumbles, and spaces are pauses.
+ *        Maximum supported length is 8 characters.
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
  *   int count = 0;
  *   while (true) {
- *   if (!(count % 25)) {
- *     // Only send every 50ms, the controller update rate is slow
- *     controller_rumble(E_CONTROLLER_MASTER, ". - . -");
- *   }
- *   count++;
- *   delay(2);
+ *     if (!(count % 25)) {
+ *       // Only send every 50ms, the controller update rate is slow
+ *       controller_rumble(E_CONTROLLER_MASTER, ". - . -");
+ *     }
+ *     count++;
+ *     delay(2);
  *   }
  * }
  * \endcode
@@ -720,11 +731,12 @@ int32_t controller_rumble(controller_id_e_t id, const char* rumble_pattern);
 /**
  * Gets the current voltage of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current voltage of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current voltage of the battery.
  *
  * \b Example
  * \code
@@ -738,11 +750,12 @@ int32_t battery_get_voltage(void);
 /**
  * Gets the current current of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current current of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current current of the battery.
  *
  * \b Example
  * \code
@@ -756,11 +769,12 @@ int32_t battery_get_current(void);
 /**
  * Gets the current temperature of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current temperature of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current temperature of the battery.
  *
  * \b Example
  * \code
@@ -774,11 +788,12 @@ double battery_get_temperature(void);
 /**
  * Gets the current capacity of the battery, as reported by VEXos.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * EACCES - Another resource is currently trying to access the battery port.
  *
- * \return The current capacity of the battery
+ * - `EACCES`: Another resource is currently trying to access the battery port.
+ *
+ * \return The current capacity of the battery.
  *
  * \b Example
  * \code
@@ -792,7 +807,7 @@ double battery_get_capacity(void);
 /**
  * Checks if the SD card is installed.
  *
- * \return 1 if the SD card is installed, 0 otherwise
+ * \return `1` if the SD card is installed, `0` otherwise.
  *
  * \b Example
  * \code
@@ -804,43 +819,41 @@ double battery_get_capacity(void);
 int32_t usd_is_installed(void);
 
 /**
- * Lists the files in a directory specified by the path
- * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines
+ * Lists the files in a directory specified by the path.
+ * Puts the list of file names (NOT DIRECTORIES) into the buffer separated by newlines.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * EIO - Hard error occurred in the low level disk I/O layer
- * EINVAL - file or directory is invalid, or length is invalid
- * EBUSY - The physical drive cannot work
- * ENOENT - cannot find the path or file
- * EINVAL - the path name format is invalid
- * EACCES - Access denied or directory full
- * EEXIST - Access denied
- * EROFS - SD card is write protected
- * ENXIO - drive number is invalid or not a FAT32 drive
- * ENOBUFS - drive has no work area
- * ENFILE - too many open files
+ * - `EIO`: Hard error occurred in the low level disk I/O layer.
+ * - `EINVAL`: File or directory is invalid, or length is invalid.
+ * - `EBUSY`: The physical drive cannot work.
+ * - `ENOENT`: Cannot find the path or file.
+ * - `EINVAL`: The path name format is invalid.
+ * - `EACCES`: Access denied or directory full.
+ * - `EEXIST`: Access denied.
+ * - `EROFS`: SD card is write protected.
+ * - `ENXIO`: Drive number is invalid or not a FAT32 drive.
+ * - `ENOBUFS`: Drive has no work area.
+ * - `ENFILE`: Too many open files.
  *
+ * \note Use a path of `"/"` to list the files in the main directory NOT `"/usd/"`.
+ * DO NOT PREPEND YOUR PATHS WITH `"/usd/"`.
  *
- *
- * \note use a path of "/" to list the files in the main directory NOT "/usd/"
- *  DO NOT PREPEND YOUR PATHS WITH "/usd/"
- *
- * \return 1 on success or PROS_ERR on failure setting errno
+ * \return `1` on success or `PROS_ERR` on failure setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
- * 	char* test = (char*) malloc(128);
- *	usd_list_files("/", test, 128);
- *	delay(200);
- *	printf("%s\n", test); //Prints the file names in the root directory separated by newlines
- *  delay(100);
- *  usd_list_files("/test", test, 128);
- *	delay(200);
- *	printf("%s\n", test); //Prints the names of files in the folder named test separated by newlines
- *  delay(100);
+ *   char* test = (char*) malloc(128);
+ *   usd_list_files("/", test, 128);
+ *   delay(200);
+ *   printf("%s\n", test); // Prints the file names in the root directory separated by newlines
+ *   delay(100);
+ *   usd_list_files("/test", test, 128);
+ *   delay(200);
+ *   printf("%s\n", test); // Prints the names of files in the folder named test separated by newlines
+ *   delay(100);
  * }
  * \endcode
  */

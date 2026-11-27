@@ -72,7 +72,6 @@ typedef struct __attribute__((__packed__)) quaternion_s {
 
 /**
  * \struct imu_raw_s
- *
  */
 struct imu_raw_s {
 	double x;
@@ -82,19 +81,16 @@ struct imu_raw_s {
 
 /**
  * \struct imu_gyro_s_t
- *
  */
 typedef struct imu_raw_s imu_gyro_s_t;
 
 /**
  * \struct imu_accel_s_t
- *
  */
 typedef struct imu_raw_s imu_accel_s_t;
 
 /**
  * \struct euler_s_t
- *
  */
 typedef struct __attribute__((__packed__)) euler_s {
 	double pitch;
@@ -121,22 +117,23 @@ namespace c {
 #define IMU_MINIMUM_DATA_RATE 5
 
 /**
- * Calibrate IMU
+ * Calibrate IMU.
  *
  * Calibration takes approximately 2 seconds, but this function only blocks
- * until the IMU status flag is set properly to E_IMU_STATUS_CALIBRATING,
+ * until the IMU status flag is set properly to `E_IMU_STATUS_CALIBRATING`,
  * with a minimum blocking time of 5ms.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is already calibrating, or time out setting the status flag.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is already calibrating, or time out setting the status flag.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed setting `errno`.
  *
  * \b Example
  * \code
@@ -159,24 +156,25 @@ namespace c {
 int32_t imu_reset(uint8_t port);
 
 /**
- * Calibrate IMU and Blocks while Calibrating
+ * Calibrate IMU and Blocks while Calibrating.
  *
  * Calibration takes approximately 2 seconds and blocks during this period,
  * with a timeout for this operation being set a 3 seconds as a safety margin.
  * Like the other reset function, this function also blocks until the IMU
- * status flag is set properly to E_IMU_STATUS_CALIBRATING, with a minimum
+ * status flag is set properly to `E_IMU_STATUS_CALIBRATING`, with a minimum
  * blocking time of 5ms and a timeout of 1 second if it's never set.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is already calibrating, or time out setting the status flag.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is already calibrating, or time out setting the status flag.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed (timing out or port claim failure), setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed (timing out or port claim failure), setting `errno`.
  */
 int32_t imu_reset_blocking(uint8_t port);
 /**
@@ -191,17 +189,19 @@ int32_t imu_reset_blocking(uint8_t port);
  * sensor's values any faster. However, it will guarantee that the data is as
  * recent as possible.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
- *		  The V5 Inertial Sensor port number from 1-21
- * \param rate The data refresh interval in milliseconds
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param rate
+ *        The data refresh interval in milliseconds
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -211,22 +211,23 @@ int32_t imu_reset_blocking(uint8_t port);
 int32_t imu_set_data_rate(uint8_t port, uint32_t rate);
 
 /**
- * Get the total number of degrees the Inertial Sensor has spun about the z-axis
+ * Get the total number of degrees the Inertial Sensor has spun about the z-axis.
  *
  * This value is theoretically unbounded. Clockwise rotations are represented
  * with positive degree values, while counterclockwise rotations are represented
  * with negative ones.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The degree value or PROS_ERR_F if the operation failed, setting
- * errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The degree value or `PROS_ERR_F` if the operation failed, setting
+ * `errno`.
  *
  * \b Example
  * \code
@@ -244,22 +245,23 @@ double imu_get_rotation(uint8_t port);
 
 /**
  * Get the Inertial Sensor's heading relative to the initial direction of its
- * x-axis
+ * x-axis.
  *
  * This value is bounded by [0,360). Clockwise rotations are represented with
  * positive degree values, while counterclockwise rotations are represented with
  * negative ones.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The degree value or PROS_ERR_F if the operation failed, setting
- * errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The degree value or `PROS_ERR_F` if the operation failed, setting
+ * `errno`.
  *
  * \b Example
  * \code
@@ -276,19 +278,20 @@ double imu_get_rotation(uint8_t port);
 double imu_get_heading(uint8_t port);
 
 /**
- * Get a quaternion representing the Inertial Sensor's orientation
+ * Get a quaternion representing the Inertial Sensor's orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
  * \return The quaternion representing the sensor's orientation. If the
- * operation failed, all the quaternion's members are filled with PROS_ERR_F and
- * errno is set.
+ * operation failed, all the quaternion's members are filled with `PROS_ERR_F` and
+ * `errno` is set.
  *
  * \b Example
  * \code
@@ -306,19 +309,20 @@ double imu_get_heading(uint8_t port);
 quaternion_s_t imu_get_quaternion(uint8_t port);
 
 /**
- * Get the Euler angles representing the Inertial Sensor's orientation
+ * Get the Euler angles representing the Inertial Sensor's orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
  * \return The Euler angles representing the sensor's orientation. If the
- * operation failed, all the structure's members are filled with PROS_ERR_F and
- * errno is set.
+ * operation failed, all the structure's members are filled with `PROS_ERR_F` and
+ * `errno` is set.
  *
  * \b Example
  * \code
@@ -336,18 +340,19 @@ quaternion_s_t imu_get_quaternion(uint8_t port);
 euler_s_t imu_get_euler(uint8_t port);
 
 /**
- * Get the Inertial Sensor's raw gyroscope values
+ * Get the Inertial Sensor's raw gyroscope values.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The pitch angle, or PROS_ERR_F if the operation failed, setting
- * errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The pitch angle, or `PROS_ERR_F` if the operation failed, setting
+ * `errno`.
  *
  * \b Example
  * \code
@@ -364,17 +369,18 @@ euler_s_t imu_get_euler(uint8_t port);
 imu_gyro_s_t imu_get_gyro_rate(uint8_t port);
 
 /**
- * Get the Inertial Sensor's raw accelerometer values
+ * Get the Inertial Sensor's raw accelerometer values.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The roll angle, or PROS_ERR_F if the operation failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The roll angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -391,17 +397,18 @@ imu_gyro_s_t imu_get_gyro_rate(uint8_t port);
 imu_accel_s_t imu_get_accel(uint8_t port);
 
 /**
- * Get the Inertial Sensor's status
+ * Get the Inertial Sensor's status.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The yaw angle, or PROS_ERR_F if the operation failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The yaw angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -422,16 +429,17 @@ imu_status_e_t imu_get_status(uint8_t port);
  * Sets the current reading of the Inertial Sensor's euler values to
  * target euler values. Will default to +/- 180 if target exceeds +/- 180.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
  * \return The raw gyroscope values. If the operation failed, all the
- * structure's members are filled with PROS_ERR_F and errno is set.
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
@@ -449,18 +457,19 @@ imu_status_e_t imu_get_status(uint8_t port);
 int32_t imu_set_euler(uint8_t port, euler_s_t target);
 
 /**
- * Get the Inertial Sensor's pitch angle bounded by (-180,180)
+ * Get the Inertial Sensor's pitch angle bounded by (-180,180).
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
  * \return The raw accelerometer values. If the operation failed, all the
- * structure's members are filled with PROS_ERR_F and errno is set.
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
@@ -478,18 +487,19 @@ int32_t imu_set_euler(uint8_t port, euler_s_t target);
 double imu_get_pitch(uint8_t port);
 
 /**
- * Get the Inertial Sensor's roll angle bounded by (-180,180)
+ * Get the Inertial Sensor's roll angle bounded by (-180,180).
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The Inertial Sensor's status code, or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The Inertial Sensor's status code, or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -512,17 +522,18 @@ double imu_get_pitch(uint8_t port);
 double imu_get_roll(uint8_t port);
 
 /**
- * Get the Inertial Sensor's yaw angle bounded by (-180,180)
+ * Get the Inertial Sensor's yaw angle bounded by (-180,180).
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return The yaw angle, or PROS_ERR_F if the operation failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return The yaw angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
  */
 double imu_get_yaw(uint8_t port);
 
@@ -536,18 +547,19 @@ double imu_get_yaw(uint8_t port);
  */
 
 /**
- * Resets the current reading of the Inertial Sensor's heading to zero
+ * Resets the current reading of the Inertial Sensor's heading to zero.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -558,7 +570,7 @@ double imu_get_yaw(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_heading(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -566,18 +578,19 @@ double imu_get_yaw(uint8_t port);
 int32_t imu_tare_heading(uint8_t port);
 
 /**
- * Resets the current reading of the Inertial Sensor's rotation to zero
+ * Resets the current reading of the Inertial Sensor's rotation to zero.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -588,7 +601,7 @@ int32_t imu_tare_heading(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_rotation(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -596,18 +609,19 @@ int32_t imu_tare_heading(uint8_t port);
 int32_t imu_tare_rotation(uint8_t port);
 
 /**
- * Resets the current reading of the Inertial Sensor's pitch to zero
+ * Resets the current reading of the Inertial Sensor's pitch to zero.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -618,7 +632,7 @@ int32_t imu_tare_rotation(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_pitch(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -626,18 +640,19 @@ int32_t imu_tare_rotation(uint8_t port);
 int32_t imu_tare_pitch(uint8_t port);
 
 /**
- * Resets the current reading of the Inertial Sensor's roll to zero
+ * Resets the current reading of the Inertial Sensor's roll to zero.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -648,7 +663,7 @@ int32_t imu_tare_pitch(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_roll(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -656,18 +671,19 @@ int32_t imu_tare_pitch(uint8_t port);
 int32_t imu_tare_roll(uint8_t port);
 
 /**
- * Resets the current reading of the Inertial Sensor's yaw to zero
+ * Resets the current reading of the Inertial Sensor's yaw to zero.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -678,7 +694,7 @@ int32_t imu_tare_roll(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_yaw(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -688,16 +704,17 @@ int32_t imu_tare_yaw(uint8_t port);
 /**
  * Reset all 3 euler values of the Inertial Sensor to 0.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -708,7 +725,7 @@ int32_t imu_tare_yaw(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare_euler(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -718,16 +735,17 @@ int32_t imu_tare_euler(uint8_t port);
 /**
  * Resets all 5 values of the Inertial Sensor to 0.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -738,7 +756,7 @@ int32_t imu_tare_euler(uint8_t port);
  *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
  *       imu_tare(IMU_PORT);
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -756,18 +774,19 @@ int32_t imu_tare(uint8_t port);
  * Sets the current reading of the Inertial Sensor's euler values to
  * target euler values. Will default to +/- 180 if target exceeds +/- 180.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target euler values for the euler values to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target euler values for the euler values to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -786,20 +805,21 @@ int32_t imu_tare(uint8_t port);
 int32_t imu_set_euler(uint8_t port, euler_s_t target);
 
 /**
- * Sets the current reading of the Inertial Sensor's rotation to target value
+ * Sets the current reading of the Inertial Sensor's rotation to target value.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target value for the rotation value to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target value for the rotation value to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -818,21 +838,22 @@ int32_t imu_set_euler(uint8_t port, euler_s_t target);
 int32_t imu_set_rotation(uint8_t port, double target);
 
 /**
- * Sets the current reading of the Inertial Sensor's heading to target value
+ * Sets the current reading of the Inertial Sensor's heading to target value.
  * Target will default to 360 if above 360 and default to 0 if below 0.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target value for the heading value to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target value for the heading value to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -851,21 +872,22 @@ int32_t imu_set_rotation(uint8_t port, double target);
 int32_t imu_set_heading(uint8_t port, double target);
 
 /**
- * Sets the current reading of the Inertial Sensor's pitch to target value
+ * Sets the current reading of the Inertial Sensor's pitch to target value.
  * Will default to +/- 180 if target exceeds +/- 180.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target value for the pitch value to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target value for the pitch value to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -884,21 +906,22 @@ int32_t imu_set_heading(uint8_t port, double target);
 int32_t imu_set_pitch(uint8_t port, double target);
 
 /**
- * Sets the current reading of the Inertial Sensor's roll to target value
+ * Sets the current reading of the Inertial Sensor's roll to target value.
  * Will default to +/- 180 if target exceeds +/- 180.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target value for the roll value to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target value for the roll value to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -917,33 +940,33 @@ int32_t imu_set_pitch(uint8_t port, double target);
 int32_t imu_set_roll(uint8_t port, double target);
 
 /**
- * Sets the current reading of the Inertial Sensor's yaw to target value
+ * Sets the current reading of the Inertial Sensor's yaw to target value.
  * Will default to +/- 180 if target exceeds +/- 180.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \param  target
- * 				 Target value for the yaw value to be set to
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \param target
+ *        Target value for the yaw value to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *
- * while (true) {
- *   if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *     imu_set_yaw(IMU_PORT, 45);
- *   }
- *   delay(20);
+ *   while (true) {
+ *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
+ *       imu_set_yaw(IMU_PORT, 45);
+ *     }
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -951,17 +974,17 @@ int32_t imu_set_roll(uint8_t port, double target);
 int32_t imu_set_yaw(uint8_t port, double target);
 
 /**
- * Returns the physical orientation of the IMU
+ * Returns the physical orientation of the IMU.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an Inertial Sensor
  *
- * \param  port
- * 				 The V5 Inertial Sensor port number from 1-21
- * \returns The orientation of the Inertial Sensor or PROS_ERR if an error occurred.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
  *
+ * \param port
+ *        The V5 Inertial Sensor port number from 1-21
+ * \returns The orientation of the Inertial Sensor or `PROS_ERR` if an error occurred.
  */
 imu_orientation_e_t imu_get_physical_orientation(uint8_t port);
 

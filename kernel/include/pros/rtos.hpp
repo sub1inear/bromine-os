@@ -14,7 +14,7 @@
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
- * 
+ *
  * \defgroup cpp-rtos RTOS
  * \note Additional example code for this module can be found in its [Tutorial.](@ref multitasking)
  */
@@ -47,9 +47,10 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Pointer to the task entry function
@@ -60,21 +61,21 @@ class Task {
 	 *        allocated memory.
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        `TASK_PRIORITY_DEFAULT` plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
-	 *        The number of words (i.e. 4 * stack_depth) available on the task's
-	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
+	 *        The number of words (i.e. 4 * `stack_depth`) available on the task's
+	 *        stack. `TASK_STACK_DEPTH_DEFAULT` is typically sufficient.
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   printf("Hello %s\n", (char*)param);
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, (void*)"PROS");
 	 * }
@@ -86,9 +87,10 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Pointer to the task entry function
@@ -98,16 +100,16 @@ class Task {
 	 *        but rather from dynamically (i.e., malloc'd) or statically
 	 *        allocated memory.
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   printf("Hello %s\n", (char*)param);
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, (void*)"PROS", "My Task");
 	 * }
@@ -118,22 +120,23 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Callable object to use as entry function
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        `TASK_PRIORITY_DEFAULT` plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
-	 *        The number of words (i.e. 4 * stack_depth) available on the task's
-	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
+	 *        The number of words (i.e. 4 * `stack_depth`) available on the task's
+	 *        stack. `TASK_STACK_DEPTH_DEFAULT` is typically sufficient.
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn() {
@@ -161,16 +164,17 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Callable object to use as entry function
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn() {
@@ -191,31 +195,31 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Callable object to use as entry function
 	 * \param prio
 	 *        The priority at which the task should run.
-	 *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
+	 *        `TASK_PRIORITY_DEFAULT` plus/minus 1 or 2 is typically used.
 	 * \param stack_depth
-	 *        The number of words (i.e. 4 * stack_depth) available on the task's
-	 *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
+	 *        The number of words (i.e. 4 * `stack_depth`) available on the task's
+	 *        stack. `TASK_STACK_DEPTH_DEFAULT` is typically sufficient.
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
-	 * 
+	 *
 	 * \b Example
 	 * \code
-	 * 
 	 * void initialize() {
 	 *   // Create a task function using lambdas
 	 *   auto task_fn = [](void* param) {
 	 *     printf("Hello %s\n", (char*)param);
 	 *   };
-	 * 
+	 *
 	 *   pros::Task my_task(task_fn, (void*)"PROS", "My Task");
 	 * }
 	 * \endcode
@@ -235,14 +239,15 @@ class Task {
 	/**
 	 * Creates a new task and add it to the list of tasks that are ready to run.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENOMEM - The stack cannot be used as the TCB was not created.
+	 *
+	 * - `ENOMEM`: The stack cannot be used as the TCB was not created.
 	 *
 	 * \param function
 	 *        Callable object to use as entry function
 	 * \param name
-	 *        A descriptive name for the task.  This is mainly used to facilitate
+	 *        A descriptive name for the task. This is mainly used to facilitate
 	 *        debugging. The name may be up to 32 characters long.
 	 *
 	 * \b Example
@@ -251,7 +256,7 @@ class Task {
 	 *   printf("Hello %s\n", (char*)param);
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::Task my_task(
 	 *     []() {
@@ -267,19 +272,19 @@ class Task {
 	    : Task(std::forward<F>(function), TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, name) {}
 
 	/**
-	 * Create a C++ task object from a task handle
+	 * Create a C++ task object from a task handle.
 	 *
 	 * \param task
-	 *        A task handle from task_create() for which to create a pros::Task
+	 *        A task handle from `task_create()` for which to create a `pros::Task`
 	 *        object.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   printf("Hello %s\n", (char*)param);
 	 *   // ...
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::task_t my_task = pros::c::task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
 	 *                                               TASK_STACK_DEPTH_DEFAULT, "My Task");
@@ -291,16 +296,16 @@ class Task {
 	explicit Task(task_t task);
 
 	/**
-	 * Get the currently running Task
-	 * 
-	 * @return The currently running Task.
-	 * 
+	 * Get the currently running Task.
+	 *
+	 * \return The currently running Task.
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name());
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
 	 * }
@@ -312,15 +317,15 @@ class Task {
 	 * Creates a task object from the passed task handle.
 	 *
 	 * \param in
-	 *        A task handle from task_create() for which to create a pros::Task
+	 *        A task handle from `task_create()` for which to create a `pros::Task`
 	 *        object.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   printf("The name of this task is \"%s\"\n", pros::Task::current().get_name());
 	 * }
-	 * 
+	 *
 	 * void initialize() {
 	 *   pros::task_t my_task = pros::c::task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
 	 *                                               TASK_STACK_DEPTH_DEFAULT, "My Task");
@@ -338,20 +343,20 @@ class Task {
 	 *
 	 * Memory dynamically allocated by the task is not automatically freed, and
 	 * should be freed before the task is deleted.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-	 *   
+	 *
 	 *   my_task.remove();
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void remove();
 
@@ -359,20 +364,20 @@ class Task {
 	 * Gets the priority of the specified task.
 	 *
 	 * \return The priority of the task
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-	 * 
-     *   printf("Task Priority: %d\n", my_task.get_priority());
-     * }
-     * \endcode
+	 *
+	 *   printf("Task Priority: %d\n", my_task.get_priority());
+	 * }
+	 * \endcode
 	 */
 	std::uint32_t get_priority();
 
@@ -385,20 +390,20 @@ class Task {
 	 *
 	 * \param prio
 	 *        The new priority of the task
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-	 * 
+	 *
 	 *   my_task.set_priority(TASK_PRIORITY_DEFAULT + 1);
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void set_priority(std::uint32_t prio);
 
@@ -406,53 +411,53 @@ class Task {
 	 * Gets the state of the specified task.
 	 *
 	 * \return The state of the task
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-	 * 
-     *   printf("Task State: %d\n", my_task.get_state());
-     * }
-     * \endcode
+	 *
+	 *   printf("Task State: %d\n", my_task.get_state());
+	 * }
+	 * \endcode
 	 */
 	std::uint32_t get_state();
 
 	/**
 	 * Suspends the specified task, making it ineligible to be scheduled.
-	 * 
+	 *
 	 * \b Example
-     * \code
+	 * \code
 	 * pros::Mutex counter_mutex;
-     * int counter = 0;
-     * 
-     * void my_task_fn(void* param) {
-     *   while(true) {
-	 * 	   counter_mutex.take(); // Mutexes are used for protecting shared resources
-     *     counter++;
+	 * int counter = 0;
+	 *
+	 * void my_task_fn(void* param) {
+	 *   while(true) {
+	 *     counter_mutex.take(); // Mutexes are used for protecting shared resources
+	 *     counter++;
 	 *     counter_mutex.give();
-     *     pros::delay(10);
-     *   }
-     * }
-     * 
-     * void opcontrol() {
+	 *     pros::delay(10);
+	 *   }
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task task(my_task_fn, nullptr, "My Task");
-     * 
-     *   while(true) {
-     *     counter_mutex.take();
-     *     if(counter > 100) {
-     *       task.suspend();
-     * 	   }
-     *     counter_mutex.give();
-     *     pros::delay(10);
-     *   }
-     * }
-     * \endcode
+	 *
+	 *   while(true) {
+	 *     counter_mutex.take();
+	 *     if(counter > 100) {
+	 *       task.suspend();
+	 *     }
+	 *     counter_mutex.give();
+	 *     pros::delay(10);
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	void suspend();
 
@@ -460,31 +465,30 @@ class Task {
 	 * Resumes the specified task, making it eligible to be scheduled.
 	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   while(true) {
-     *     // Do stuff
-     *     pros::delay(10);
-     *   }
-     * }
-     * 
-     * pros::Task task(my_task_fn);
-     * 
-     * void autonomous() {
-     *   task.resume();
-     * 
-     *   // Run autonomous , then suspend the task so it doesn't interfere run
-     *   // outside of autonomous or opcontrol
-     *   task.suspend();
-     * }
-     * 
-     * void opcontrol() {
-     *   task.resume();
-     *   // Opcontrol code here
-     *   task.suspend();
-     * }
-     * 
-     * \endcode
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   while(true) {
+	 *     // Do stuff
+	 *     pros::delay(10);
+	 *   }
+	 * }
+	 *
+	 * pros::Task task(my_task_fn);
+	 *
+	 * void autonomous() {
+	 *   task.resume();
+	 *
+	 *   // Run autonomous , then suspend the task so it doesn't interfere run
+	 *   // outside of autonomous or opcontrol
+	 *   task.suspend();
+	 * }
+	 *
+	 * void opcontrol() {
+	 *   task.resume();
+	 *   // Opcontrol code here
+	 *   task.suspend();
+	 * }
+	 * \endcode
 	 */
 	void resume();
 
@@ -492,38 +496,38 @@ class Task {
 	 * Gets the name of the specified task.
 	 *
 	 * \return A pointer to the name of the task
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-     *   printf("Task Name: %s\n", my_task.get_name());
-     * }
-     * \endcode
+	 *   printf("Task Name: %s\n", my_task.get_name());
+	 * }
+	 * \endcode
 	 */
 	const char* get_name();
 
 	/**
-	 * Convert this object to a C task_t handle
-	 * 
+	 * Convert this object to a C `task_t` handle.
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-     * 
-     * void initialize() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task my_task(my_task_fn, nullptr, "My Task");
-	 * 
+	 *
 	 *   pros::task_t my_task_c = (pros::task_t)my_task;
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	explicit operator task_t() {
 		return task;
@@ -536,54 +540,54 @@ class Task {
 	 * See https://pros.cs.purdue.edu/v5/tutorials/topical/notifications.html for
 	 * details.
 	 *
-	 * \return Always returns true.
-	 * 
+	 * \return Always returns `true`.
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* ign) {
-     *   while(pros::Task::notify_take(true, TIMEOUT_MAX) == 0) {
+	 * \code
+	 * void my_task_fn(void* ign) {
+	 *   while(pros::Task::notify_take(true, TIMEOUT_MAX) == 0) {
 	 *     // Code while waiting
-     *   }
-	*    puts("I was unblocked!");
-     * }
-     * 
-     * void opcontrol() {
-     *   pros::Task my_task(my_task_fn);
-	 *   
-     *   while(true) {
-     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       my_task.notify();
-     *     }
-     *   }
-     * }
-     * \endcode
+	 *   }
+	 *   puts("I was unblocked!");
+	 * }
+	 *
+	 * void opcontrol() {
+	 *   pros::Task my_task(my_task_fn);
+	 *
+	 *   while(true) {
+	 *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+	 *       my_task.notify();
+	 *     }
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	std::uint32_t notify();
 
 	/**
 	 * Utilizes task notifications to wait until specified task is complete and deleted,
-	 * then continues to execute the program. Analogous to std::thread::join in C++.
+	 * then continues to execute the program. Analogous to `std::thread::join` in C++.
 	 *
 	 * See https://pros.cs.purdue.edu/v5/tutorials/topical/notifications.html for
 	 * details.
 	 *
 	 * \return void
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* ign) {
-     *   pros::lcd::print(1, "%s running", pros::Task::current().get_name());
-     *   pros::delay(1000);
-     *   pros::lcd::print(2, "End of %s", pros::Task::current().get_name());
-     * }
-     * 
-     * void opcontrol() {
+	 * \code
+	 * void my_task_fn(void* ign) {
+	 *   pros::lcd::print(1, "%s running", pros::Task::current().get_name());
+	 *   pros::delay(1000);
+	 *   pros::lcd::print(2, "End of %s", pros::Task::current().get_name());
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task my_task(my_task_fn);
-     *   pros::lcd::set_text(0, "Running task.");
-     *   my_task.join();
-     *   pros::lcd::set_text(3, "Task completed.");
-     * }
-     * \endcode
+	 *   pros::lcd::set_text(0, "Running task.");
+	 *   my_task.join();
+	 *   pros::lcd::set_text(3, "Task completed.");
+	 * }
+	 * \endcode
 	 */
 	void join();
 
@@ -602,44 +606,44 @@ class Task {
 	 *        value
 	 * \param prev_value
 	 *        A pointer to store the previous value of the target task's
-	 *        notification, may be NULL
+	 *        notification, may be `NULL`
 	 *
 	 * \return Dependent on the notification action.
-	 * For NOTIFY_ACTION_NO_OWRITE: return 1 if the value could be written without
-	 * needing to overwrite, 0 otherwise.
-	 * For all other NOTIFY_ACTION values: always return 1
-	 * 
+	 * For `NOTIFY_ACTION_NO_OWRITE`: return `1` if the value could be written without
+	 * needing to overwrite, `0` otherwise.
+	 * For all other `NOTIFY_ACTION` values: always return `1`.
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
+	 * \code
+	 * void my_task_fn(void* param) {
 	 *   pros::Task task = pros::Task::current();
-	 * 
-     *   while(true) {
-     *     // Wait until we have been notified 20 times before running the code
-     *     if(task.notify_take(false, TIMEOUT_MAX) == 20) {
-     *       // ... Code to do stuff here ...
-     * 
-     *       // Reset the notification counter
-     *       task.notify_clear();
-     *     }
-     *     delay(10);
-     * 	 }
-     * }
-     * 
-     * void opcontrol() {
+	 *
+	 *   while(true) {
+	 *     // Wait until we have been notified 20 times before running the code
+	 *     if(task.notify_take(false, TIMEOUT_MAX) == 20) {
+	 *       // ... Code to do stuff here ...
+	 *
+	 *       // Reset the notification counter
+	 *       task.notify_clear();
+	 *     }
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
-     *   
-     *   uint32_t count = 0;
-     *   
-     *   while(true) {
-     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       task.notify_ext(1, NOTIFY_ACTION_INCR, &count);
-     *     }
-     *     
-     *     delay(20);
-     *   }
-     * }
-     * \endcode
+	 *
+	 *   uint32_t count = 0;
+	 *
+	 *   while(true) {
+	 *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+	 *       task.notify_ext(1, NOTIFY_ACTION_INCR, &count);
+	 *     }
+	 *
+	 *     delay(20);
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	std::uint32_t notify_ext(std::uint32_t value, notify_action_e_t action, std::uint32_t* prev_value);
 
@@ -650,33 +654,33 @@ class Task {
 	 * details.
 	 *
 	 * \param clear_on_exit
-	 *        If true (1), then the notification value is cleared.
-	 *        If false (0), then the notification value is decremented.
+	 *        If `true` (1), then the notification value is cleared.
+	 *        If `false` (0), then the notification value is decremented.
 	 * \param timeout
 	 *        Specifies the amount of time to be spent waiting for a notification
 	 *        to occur.
 	 *
 	 * \return The value of the task's notification value before it is decremented
 	 * or cleared
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* ign) {
-     *   pros::Task task = pros::Task::current();
-     *   while(task.notify_take(true, TIMEOUT_MAX)) {
-     *     puts("I was unblocked!");
-     *   }
-     * }
-     * 
-     * void opcontrol() {
+	 * \code
+	 * void my_task_fn(void* ign) {
+	 *   pros::Task task = pros::Task::current();
+	 *   while(task.notify_take(true, TIMEOUT_MAX)) {
+	 *     puts("I was unblocked!");
+	 *   }
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
-     *   while(true) {
-     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       task.notify();
-     *     }
-     *   }
-     * }
-     * \endcode
+	 *   while(true) {
+	 *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+	 *       task.notify();
+	 *     }
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	static std::uint32_t notify_take(bool clear_on_exit, std::uint32_t timeout);
 
@@ -686,30 +690,31 @@ class Task {
 	 * See https://pros.cs.purdue.edu/v5/tutorials/topical/notifications.html for
 	 * details.
 	 *
-	 * \return False if there was not a notification waiting, true if there was
+	 * \return `false` if there was not a notification waiting, `true` if there was.
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
+	 * \code
+	 * void my_task_fn(void* param) {
 	 *   pros::Task task = pros::Task::current();
-     *   while(true) {
-     *     printf("Waiting for notification...\n");
-     * 	   printf("Got a notification: %d\n", task.notify_take(false, TIMEOUT_MAX));
-     * 
-     * 	   task.notify_clear();
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void opcontrol() {
+	 *   while(true) {
+	 *     printf("Waiting for notification...\n");
+	 *     printf("Got a notification: %d\n", task.notify_take(false, TIMEOUT_MAX));
+	 *
+	 *     task.notify_clear();
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task task(my_task_fn);
-     *   while(true) {
-     *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
-     *       task.notify();
-     *     }
-     *     delay(10);
-     *   }
-     * }
-     * \endcode
+	 *   while(true) {
+	 *     if(pros::c::controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+	 *       task.notify();
+	 *     }
+	 *     delay(10);
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	bool notify_clear();
 
@@ -718,45 +723,45 @@ class Task {
 	 *
 	 * This is not the best method to have a task execute code at predefined
 	 * intervals, as the delay time is measured from when the delay is requested.
-	 * To delay cyclically, use task_delay_until().
+	 * To delay cyclically, use `task_delay_until()`.
 	 *
 	 * \param milliseconds
 	 *        The number of milliseconds to wait (1000 milliseconds per second)
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void opcontrol() {
-     *   while (true) {
-     *     // Do opcontrol things
-     *     pros::Task::delay(2);
-     *   }
-     * }
-     * \endcode
+	 * \code
+	 * void opcontrol() {
+	 *   while (true) {
+	 *     // Do opcontrol things
+	 *     pros::Task::delay(2);
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	static void delay(const std::uint32_t milliseconds);
 
 	/**
-	 * Delays the current Task until a specified time.  This function can be used by
+	 * Delays the current Task until a specified time. This function can be used by
 	 * periodic tasks to ensure a constant execution frequency.
 	 *
-	 * The task will be woken up at the time *prev_time + delta, and *prev_time
+	 * The task will be woken up at the time `*prev_time + delta`, and `*prev_time`
 	 * will be updated to reflect the time at which the task will unblock.
 	 *
 	 * \param prev_time
 	 *        A pointer to the location storing the setpoint time. This should
-	 *        typically be initialized to the return value from pros::millis().
+	 *        typically be initialized to the return value from `pros::millis()`.
 	 * \param delta
 	 *        The number of milliseconds to wait (1000 milliseconds per second)
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void opcontrol() {
-     *   while (true) {
-     *     // Do opcontrol things
-     *     pros::Task::delay(2);
-     *   }
+	 * \code
+	 * void opcontrol() {
+	 *   while (true) {
+	 *     // Do opcontrol things
+	 *     pros::Task::delay(2);
+	 *   }
 	 * }
-     * \endcode
+	 * \endcode
 	 */
 	static void delay_until(std::uint32_t* const prev_time, const std::uint32_t delta);
 
@@ -767,19 +772,19 @@ class Task {
 	 * Tasks recently created may take one context switch to be counted.
 	 *
 	 * \return The number of tasks that are currently being managed by the kernel.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * void my_task_fn(void* param) {
-     *   printf("Hello %s\n", (char*)param);
-     *   // ...
-     * }
-	 * 
-     * void opcontrol() {
+	 * \code
+	 * void my_task_fn(void* param) {
+	 *   printf("Hello %s\n", (char*)param);
+	 *   // ...
+	 * }
+	 *
+	 * void opcontrol() {
 	 *   pros::Task my_task(my_task_fn);
-     *   printf("There are %d tasks running\n", pros::Task::get_count());
-     * }
-     * \endcode
+	 *   printf("There are %d tasks running\n", pros::Task::get_count());
+	 * }
+	 * \endcode
 	 */
 	static std::uint32_t get_count();
 
@@ -798,10 +803,10 @@ struct Clock {
 	/**
 	 * Gets the current time.
 	 *
-	 * Effectively a wrapper around pros::millis()
+	 * Effectively a wrapper around `pros::millis()`.
 	 *
 	 * \return The current time
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
@@ -809,11 +814,11 @@ struct Clock {
 	 *   pros::Clock::time_point end = pros::Clock::now();
 	 *   pros::Clock::duration duration = end - start;
 	 *   printf("Duration: %d\n", duration.count());
-	 * 
+	 *
 	 *   if(duration.count() == 500) {
-	 *     // If you see this comment in the DOCS, ping @pros in VTOW. 
-	 *     // If you are the first person to do so, you will receive a free PROS 
-	 * 	   // holo!
+	 *     // If you see this comment in the DOCS, ping @pros in VTOW.
+	 *     // If you are the first person to do so, you will receive a free PROS
+	 *     // holo!
 	 *     printf("Duration is 500 milliseconds\n");
 	 *   }
 	 * }
@@ -847,76 +852,76 @@ class Mutex {
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
-	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the mutex
-	 * couldn't be taken
-	 * 
+	 * \return `true` if the mutex was successfully taken, `false` otherwise. If `false`
+	 * is returned, then `errno` is set with a hint about why the mutex
+	 * couldn't be taken.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::Mutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::Mutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool take();
 
@@ -930,79 +935,79 @@ class Mutex {
 	 *
 	 * \param timeout
 	 *        Time to wait before the mutex becomes available. A timeout of 0 can
-	 *        be used to poll the mutex. TIMEOUT_MAX can be used to block
+	 *        be used to poll the mutex. `TIMEOUT_MAX` can be used to block
 	 *        indefinitely.
 	 *
-	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the mutex
+	 * \return `true` if the mutex was successfully taken, `false` otherwise. If `false`
+	 * is returned, then `errno` is set with a hint about why the mutex
 	 * couldn't be taken.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::Mutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::Mutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool take(std::uint32_t timeout);
 
@@ -1013,240 +1018,240 @@ class Mutex {
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
-	 * \return True if the mutex was successfully returned, false otherwise. If
-	 * false is returned, then errno is set with a hint about why the mutex
+	 * \return `true` if the mutex was successfully returned, `false` otherwise. If
+	 * `false` is returned, then `errno` is set with a hint about why the mutex
 	 * couldn't be returned.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::Mutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::Mutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool give();
 
 	/**
-	 * Takes and locks a mutex, waiting for up to TIMEOUT_MAX milliseconds.
+	 * Takes and locks a mutex, waiting for up to `TIMEOUT_MAX` milliseconds.
 	 *
-	 * Effectively equivalent to calling pros::Mutex::take with TIMEOUT_MAX as
+	 * Effectively equivalent to calling `pros::Mutex::take` with `TIMEOUT_MAX` as
 	 * the parameter.
 	 *
 	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
-	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
+	 * \note Consider using a `std::unique_lock`, `std::lock_guard`, or
+	 * `std::scoped_lock` instead of interacting with the Mutex directly.
 	 *
-	 * \exception std::system_error Mutex could not be locked within TIMEOUT_MAX
-	 *			  milliseconds. see errno for details.
-	 * 
+	 * \exception std::system_error Mutex could not be locked within `TIMEOUT_MAX`
+	 * milliseconds. See `errno` for details.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::Mutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::Mutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.lock();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.unlock();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.lock();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.unlock();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.lock();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.unlock();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void lock();
 
 	/**
 	 * Unlocks a mutex.
 	 *
-	 * Equivalent to calling pros::Mutex::give.
+	 * Equivalent to calling `pros::Mutex::give`.
 	 *
 	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
-	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
-	 * 
+	 * \note Consider using a `std::unique_lock`, `std::lock_guard`, or
+	 * `std::scoped_lock` instead of interacting with the Mutex directly.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::Mutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::Mutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.lock();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.unlock();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.lock();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.unlock();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.lock();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.unlock();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void unlock();
 
@@ -1258,10 +1263,10 @@ class Mutex {
 	 * Conforms to named requirement Lockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/Lockable
 	 *
-	 * \return True when lock was acquired successfully, or false otherwise.
-	 * 
+	 * \return `true` when lock was acquired successfully, or `false` otherwise.
+	 *
 	 * pros::Mutex mutex;
-	 * 
+	 *
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock()) {
@@ -1279,15 +1284,16 @@ class Mutex {
 	/**
 	 * Takes and locks a mutex, waiting for a specified duration.
 	 *
-	 * Equivalent to calling pros::Mutex::take with a duration specified in
+	 * Equivalent to calling `pros::Mutex::take` with a duration specified in
 	 * milliseconds.
 	 *
 	 * Conforms to named requirement TimedLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
-	 * \param rel_time Time to wait before the mutex becomes available.
-	 * \return True if the lock was acquired successfully, otherwise false.
-	 * 
+	 * \param rel_time
+	 *        Time to wait before the mutex becomes available.
+	 * \return `true` if the lock was acquired successfully, otherwise `false`.
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
@@ -1314,19 +1320,20 @@ class Mutex {
 	 * Conforms to named requirement TimedLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
-	 * \param abs_time Time point until which to wait for the mutex.
-	 * \return True if the lock was acquired successfully, otherwise false.
-	 * 
+	 * \param abs_time
+	 *        Time point until which to wait for the mutex.
+	 * \return `true` if the lock was acquired successfully, otherwise `false`.
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     // Get the current time point
 	 *     auto now = std::chrono::system_clock::now();
-	 * 
+	 *
 	 *     // Calculate the time point 100 milliseconds from now
 	 *     auto abs_time = now + std::chrono::milliseconds(100);
-	 * 
+	 *
 	 *     if(mutex.try_lock_until(abs_time)) {
 	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
@@ -1371,76 +1378,76 @@ class RecursiveMutex {
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
-	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the mutex
-	 * couldn't be taken
-	 * 
+	 * \return `true` if the mutex was successfully taken, `false` otherwise. If `false`
+	 * is returned, then `errno` is set with a hint about why the mutex
+	 * couldn't be taken.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::RecursiveMutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::RecursiveMutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool take();
 
@@ -1454,79 +1461,79 @@ class RecursiveMutex {
 	 *
 	 * \param timeout
 	 *        Time to wait before the mutex becomes available. A timeout of 0 can
-	 *        be used to poll the mutex. TIMEOUT_MAX can be used to block
+	 *        be used to poll the mutex. `TIMEOUT_MAX` can be used to block
 	 *        indefinitely.
 	 *
-	 * \return True if the mutex was successfully taken, false otherwise. If false
-	 * is returned, then errno is set with a hint about why the mutex
+	 * \return `true` if the mutex was successfully taken, `false` otherwise. If `false`
+	 * is returned, then `errno` is set with a hint about why the mutex
 	 * couldn't be taken.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::RecursiveMutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::RecursiveMutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool take(std::uint32_t timeout);
 
@@ -1537,240 +1544,240 @@ class RecursiveMutex {
 	 * https://pros.cs.purdue.edu/v5/tutorials/topical/multitasking.html#mutexes
 	 * for details.
 	 *
-	 * \return True if the mutex was successfully returned, false otherwise. If
-	 * false is returned, then errno is set with a hint about why the mutex
+	 * \return `true` if the mutex was successfully returned, `false` otherwise. If
+	 * `false` is returned, then `errno` is set with a hint about why the mutex
 	 * couldn't be returned.
-	 * 
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::RecursiveMutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::RecursiveMutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.take();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.give();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.take();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.give();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.take();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.give();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	bool give();
 
 	/**
-	 * Takes and locks a mutex, waiting for up to TIMEOUT_MAX milliseconds.
+	 * Takes and locks a mutex, waiting for up to `TIMEOUT_MAX` milliseconds.
 	 *
-	 * Effectively equivalent to calling pros::RecursiveMutex::take with TIMEOUT_MAX as
+	 * Effectively equivalent to calling `pros::RecursiveMutex::take` with `TIMEOUT_MAX` as
 	 * the parameter.
 	 *
 	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
-	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
+	 * \note Consider using a `std::unique_lock`, `std::lock_guard`, or
+	 * `std::scoped_lock` instead of interacting with the Mutex directly.
 	 *
-	 * \exception std::system_error Mutex could not be locked within TIMEOUT_MAX
-	 *			  milliseconds. see errno for details.
-	 * 
+	 * \exception std::system_error Mutex could not be locked within `TIMEOUT_MAX`
+	 * milliseconds. See `errno` for details.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::RecursiveMutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::RecursiveMutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.lock();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.unlock();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.lock();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.unlock();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.lock();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.unlock();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void lock();
 
 	/**
 	 * Unlocks a mutex.
 	 *
-	 * Equivalent to calling pros::RecursiveMutex::give.
+	 * Equivalent to calling `pros::RecursiveMutex::give`.
 	 *
 	 * Conforms to named requirement BasicLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/BasicLockable
 	 *
-	 * \note Consider using a std::unique_lock, std::lock_guard, or
-	 * 		 std::scoped_lock instead of interacting with the Mutex directly.
-	 * 
+	 * \note Consider using a `std::unique_lock`, `std::lock_guard`, or
+	 * `std::scoped_lock` instead of interacting with the Mutex directly.
+	 *
 	 * \b Example
-     * \code
-     * // Global variables for the robot's odometry, which the rest of the robot's
-     * // subsystems will utilize
-     * double odom_x = 0.0;
-     * double odom_y = 0.0;
-     * double odom_heading = 0.0;
-     * 
-     * // This mutex protects the odometry data. Whenever we read or write to the
-     * // odometry data, we should make copies into the local variables, and read
-     * // all 3 values at once to avoid errors.
-     * pros::RecursiveMutex odom_mutex;
-     * 
-     * void odom_task(void* param) {
-     *   while(true) {
-     *     // First we fetch the odom coordinates from the previous iteration of the
-     *     // odometry task. These are put into local variables so that we can
-     *     // keep the size of the critical section as small as possible. This lets
-     *     // other tasks that need to use the odometry data run until we need to
-     *     // update it again.
+	 * \code
+	 * // Global variables for the robot's odometry, which the rest of the robot's
+	 * // subsystems will utilize
+	 * double odom_x = 0.0;
+	 * double odom_y = 0.0;
+	 * double odom_heading = 0.0;
+	 *
+	 * // This mutex protects the odometry data. Whenever we read or write to the
+	 * // odometry data, we should make copies into the local variables, and read
+	 * // all 3 values at once to avoid errors.
+	 * pros::RecursiveMutex odom_mutex;
+	 *
+	 * void odom_task(void* param) {
+	 *   while(true) {
+	 *     // First we fetch the odom coordinates from the previous iteration of the
+	 *     // odometry task. These are put into local variables so that we can
+	 *     // keep the size of the critical section as small as possible. This lets
+	 *     // other tasks that need to use the odometry data run until we need to
+	 *     // update it again.
 	 *     odom_mutex.lock();
-     *     double x_old = odom_x;
-     *     double y_old = odom_y;
-     *     double heading_old = odom_heading;
+	 *     double x_old = odom_x;
+	 *     double y_old = odom_y;
+	 *     double heading_old = odom_heading;
 	 *     odom_mutex.unlock();
-     * 
-     *     double x_new = 0.0;
-     *     double y_new = 0.0;
-     *     double heading_new = 0.0;
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
+	 *
+	 *     double x_new = 0.0;
+	 *     double y_new = 0.0;
+	 *     double heading_new = 0.0;
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
 	 *     odom_mutex.lock();
-     *     odom_x = x_new;
-     *     odom_y = y_new;
-     *     odom_heading = heading_new;
+	 *     odom_x = x_new;
+	 *     odom_y = y_new;
+	 *     odom_heading = heading_new;
 	 *     odom_mutex.unlock();
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-     *     // Here we copy the current odom values into local variables so that
-     *     // we can use them without worrying about the odometry task changing say,
-     *     // the y value right after we've read the x. This ensures our values are
-     *     // sound.
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *     // Here we copy the current odom values into local variables so that
+	 *     // we can use them without worrying about the odometry task changing say,
+	 *     // the y value right after we've read the x. This ensures our values are
+	 *     // sound.
 	 *     odom_mutex.lock();
-     *     double current_x = odom_x;
-     *     double current_y = odom_y;
-     *     double current_heading = odom_heading;
+	 *     double current_x = odom_x;
+	 *     double current_y = odom_y;
+	 *     double current_heading = odom_heading;
 	 *     odom_mutex.unlock();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-     * \endcode
+	 * }
+	 * \endcode
 	 */
 	void unlock();
 
@@ -1782,10 +1789,10 @@ class RecursiveMutex {
 	 * Conforms to named requirement Lockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/Lockable
 	 *
-	 * \return True when lock was acquired successfully, or false otherwise.
-	 * 
+	 * \return `true` when lock was acquired successfully, or `false` otherwise.
+	 *
 	 * pros::RecursiveMutex mutex;
-	 * 
+	 *
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     if(mutex.try_lock()) {
@@ -1803,15 +1810,16 @@ class RecursiveMutex {
 	/**
 	 * Takes and locks a mutex, waiting for a specified duration.
 	 *
-	 * Equivalent to calling pros::RecursiveMutex::take with a duration specified in
+	 * Equivalent to calling `pros::RecursiveMutex::take` with a duration specified in
 	 * milliseconds.
 	 *
 	 * Conforms to named requirement TimedLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
-	 * \param rel_time Time to wait before the mutex becomes available.
-	 * \return True if the lock was acquired successfully, otherwise false.
-	 * 
+	 * \param rel_time
+	 *        Time to wait before the mutex becomes available.
+	 * \return `true` if the lock was acquired successfully, otherwise `false`.
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
@@ -1838,19 +1846,20 @@ class RecursiveMutex {
 	 * Conforms to named requirement TimedLockable
 	 * \see https://en.cppreference.com/w/cpp/named_req/TimedLockable
 	 *
-	 * \param abs_time Time point until which to wait for the mutex.
-	 * \return True if the lock was acquired successfully, otherwise false.
-	 * 
+	 * \param abs_time
+	 *        Time point until which to wait for the mutex.
+	 * \return `true` if the lock was acquired successfully, otherwise `false`.
+	 *
 	 * \b Example
 	 * \code
 	 * void my_task_fn(void* param) {
 	 *   while (true) {
 	 *     // Get the current time point
 	 *     auto now = std::chrono::system_clock::now();
-	 * 
+	 *
 	 *     // Calculate the time point 100 milliseconds from now
 	 *     auto abs_time = now + std::chrono::milliseconds(100);
-	 * 
+	 *
 	 *     if(mutex.try_lock_until(abs_time)) {
 	 *       printf("Mutex acquired successfully!\n");
 	 *       // Do stuff that requires the protected resource here
@@ -1915,53 +1924,52 @@ class MutexVar {
 	 *
 	 * \param args
 	 *        The arguments to provide to the Var constructor.
-     *
-     * \b Example
+	 *
+	 * \b Example
 	 * \code
 	 * // We create a pose class to contain all our odometry data in a single
 	 * // variable that can be protected by a MutexVar. Otherwise, we would have
-	 * // three separate variables which could not be protected in a single 
+	 * // three separate variables which could not be protected in a single
 	 * // MutexVar
 	 * struct Pose {
 	 *   double x;
 	 *   double y;
 	 *   double heading;
 	 * };
-	 * 
+	 *
 	 * pros::MutexVar<Pose> odom_pose(0.0, 0.0, 0.0);
-	 * 
+	 *
 	 * void odom_task(void* param) {
-     *   while(true) {
+	 *   while(true) {
 	 *     Pose old_pose = *odom_pose.lock();
-     * 
+	 *
 	 *     Pose new_pose{0.0, 0.0, 0.0};
-     *     
-     *     // --- Calculate new pose for the robot here ---
-     * 
-     *     // Now that we have the new pose, we can update the global variables
-	 * 
+	 *
+	 *     // --- Calculate new pose for the robot here ---
+	 *
+	 *     // Now that we have the new pose, we can update the global variables
+	 *
 	 *     *odom_pose.lock() = new_pose;
-	 *     
+	 *
 	 *     delay(10);
 	 *   }
 	 * }
-     * 
-     * void chassis_task(void* param) {
-     *   while(true) {
-	 * 
+	 *
+	 * void chassis_task(void* param) {
+	 *   while(true) {
+	 *
 	 *     Pose cur_pose = *odom_pose.lock();
-     *     
-     *     // ---- Move the robot using the current locations goes here ----
-     *     
-     *     delay(10);
-     *   }
-     * }
-     * 
-     * void initialize() {
+	 *
+	 *     // ---- Move the robot using the current locations goes here ----
+	 *
+	 *     delay(10);
+	 *   }
+	 * }
+	 *
+	 * void initialize() {
 	 *   pros::Task odom(odom_task, nullptr, "Odometry Task");
 	 *   pros::Task chassis(chassis_task, nullptr, "Chassis Control Task");
-     * }
-	 * 
+	 * }
 	 * \endcode
 	 */
 	template <typename... Args>
@@ -1974,24 +1982,24 @@ class MutexVar {
 	 *        Time to wait before the mutex becomes available, in milliseconds. A
 	 *        timeout of 0 can be used to poll the mutex.
 	 *
-	 * \return A std::optional which contains a MutexVarLock providing access to
+	 * \return A `std::optional` which contains a `MutexVarLock` providing access to
 	 * the protected variable if locking is successful.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * pros::MutexVar<Pose> odom_pose;
-	 * 
+	 *
 	 * void my_task(void* param) {
 	 *   while(true) {
 	 *     std::optional<pros::MutexVarLock<Pose>> cur_pose_opt = odom_pose.try_lock(100);
-	 *     
+	 *
 	 *     if(cur_pose_opt.has_value()) {
 	 *       Pose& cur_pose = **cur_pose_opt;
 	 *     }
 	 *     else {
 	 *       printf("Could not lock the mutex var!");
 	 *     }
-	 * 
+	 *
 	 *     pros::delay(10);
 	 *   }
 	 * }
@@ -2012,25 +2020,25 @@ class MutexVar {
 	 *        Time to wait before the mutex becomes available. A timeout of 0 can
 	 *        be used to poll the mutex.
 	 *
-	 * \return A std::optional which contains a MutexVarLock providing access to
+	 * \return A `std::optional` which contains a `MutexVarLock` providing access to
 	 * the protected variable if locking is successful.
-	 * 
+	 *
 	 * \b Example
 	 * \code
 	 * pros::MutexVar<Pose> odom_pose;
-	 * 
+	 *
 	 * void my_task(void* param) {
 	 *   while(true) {
 	 *     std::chrono::duration<int, std::milli> timeout(100);
 	 *     std::optional<pros::MutexVarLock<Pose>> cur_pose_opt = odom_pose.try_lock(timeout);
-	 *     
+	 *
 	 *     if(cur_pose_opt.has_value()) {
 	 *       Pose& cur_pose = **cur_pose_opt;
 	 *     }
 	 *     else {
 	 *       printf("Could not lock the mutex var!");
 	 *     }
-	 * 
+	 *
 	 *     pros::delay(10);
 	 *   }
 	 * }
@@ -2044,19 +2052,19 @@ class MutexVar {
 	/**
 	 * Lock the mutex-protected variable, waiting indefinitely.
 	 *
-	 * \return A MutexVarLock providing access to the protected variable.
-	 * 
+	 * \return A `MutexVarLock` providing access to the protected variable.
+	 *
 	 * \b Example
 	 * \code
 	 * pros::MutexVar<Pose> odom_pose;
-	 * 
+	 *
 	 * void my_task(void* param) {
 	 *   while(true) {
 	 *     pros::delay(10);
-	 * 
+	 *
 	 *     pros::MutexVarLock<Pose> cur_pose_lock = odom_pose.lock();
 	 *     Pose cur_pose = *cur_pose_lock;
-	 *      
+	 *
 	 *     // do stuff with cur_pose
 	 *   }
 	 * }
@@ -2088,10 +2096,10 @@ using pros::c::micros;
  *
  * This is not the best method to have a task execute code at predefined
  * intervals, as the delay time is measured from when the delay is requested.
- * To delay cyclically, use task_delay_until().
+ * To delay cyclically, use `task_delay_until()`.
  *
  * \param milliseconds
- * 		  The number of milliseconds to wait (1000 milliseconds per second)
+ *        The number of milliseconds to wait (1000 milliseconds per second)
  */
 using pros::c::delay;
 }  // namespace rtos

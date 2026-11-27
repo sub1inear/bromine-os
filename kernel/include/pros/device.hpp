@@ -25,7 +25,7 @@ namespace pros {
 inline namespace v5 {
 /**
  * \ingroup cpp-device
- * \note These functions can be used for dynamic device instantiation. 
+ * \note These functions can be used for dynamic device instantiation.
  */
 
 /**
@@ -58,7 +58,7 @@ enum class DeviceType {
 
 class Device {
 	public:
-  	/**
+	/**
 	 * Creates a Device object.
 	 *
 	 * \param port The V5 port number from 1-21
@@ -72,114 +72,116 @@ class Device {
 	 * }
 	 * \endcode
 	 */
-  	explicit Device(const std::uint8_t port);
-  
+	explicit Device(const std::uint8_t port);
+
 	/**
 	 * Gets the port number of the Smart Device.
 	 *
 	 * \return The smart device's port number.
 	 *
-	* \b Example
- 	 * \code
- 	 * void opcontrol() {
+	 * \b Example
+	 * \code
 	 * #define DEVICE_PORT 1
- 	 *   while (true) {
-	 *	Device device(DEVICE_PORT);
- 	 *     printf("device plugged type: {port: %d}\n", device.get_port());
- 	 *     delay(20);
- 	 *   }
- 	 * }
- 	 * \endcode
+	 *
+	 * void opcontrol() {
+	 *   Device device(DEVICE_PORT);
+	 *   while (true) {
+	 *     printf("device plugged type: {port: %d}\n", device.get_port());
+	 *     delay(20);
+	 *   }
+	 * }
+	 * \endcode
 	 */
 	std::uint8_t get_port(void) const;
 
 	/**
 	 * Checks if the device is installed.
-	 * 
-	 * \return true if the corresponding device is installed, false otherwise.
-	 * \b Example
 	 *
- 	 * \code
+	 * \return `true` if the corresponding device is installed, `false` otherwise.
+	 *
+	 * \b Example
+	 * \code
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *	Device device(DEVICE_PORT);
+	 *   Device device(DEVICE_PORT);
 	 *   while (true) {
 	 *     printf("device plugged type: {is_installed: %d}\n", device.is_installed());
 	 *     delay(20);
 	 *   }
 	 * }
 	 * \endcode
-	*/
+	 */
 	virtual bool is_installed();
 
-  	/**
+	/**
 	 * Gets the type of device.
-	 * 
-	 * This function uses the following values of errno when an error state is
+	 *
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Mutex of port cannot be taken (access denied).
-	 * 
+	 *
+	 * - `EACCES`: Mutex of port cannot be taken (access denied).
+	 *
 	 * \return The device type as an enum.
 	 *
 	 * \b Example
- 	 * \code
+	 * \code
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-		Device device(DEVICE_PORT);
-	 *   while (true) { 
+	 *   Device device(DEVICE_PORT);
+	 *   while (true) {
 	 *     DeviceType dt = device.get_plugged_type();
 	 *     printf("device plugged type: {plugged type: %d}\n", dt);
 	 *     delay(20);
 	 *   }
 	 * }
- 	 * \endcode
+	 * \endcode
 	 */
 	pros::DeviceType get_plugged_type() const;
 
 
 	/**
 	 * Gets the type of device on a given port.
-	 * 
-	 * This function uses the following values of errno when an error state is
+	 *
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EACCES - Mutex of port cannot be taken (access denied).
-	 * 
+	 *
+	 * - `EACCES`: Mutex of port cannot be taken (access denied).
+	 *
 	 * \param port The V5 port number from 1-21
-	 * 
+	 *
 	 * \return The device type as an enum.
 	 *
 	 * \b Example
- 	 * \code
+	 * \code
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   while (true) { 
+	 *   while (true) {
 	 *     DeviceType dt = pros::Device::get_plugged_type(DEVICE_PORT);
 	 *     printf("device plugged type: {plugged type: %d}\n", dt);
 	 *     delay(20);
 	 *   }
 	 * }
- 	 * \endcode
+	 * \endcode
 	 */
 	static pros::DeviceType get_plugged_type(std::uint8_t port);
 
 	/**
 	 * Gets all devices of a given device type.
-	 * 
-	 * \param device_type The pros::DeviceType enum that matches the type of device desired.
-	 * 
+	 *
+	 * \param device_type The `pros::DeviceType` enum that matches the type of device desired.
+	 *
 	 * \return A vector of Device objects for the given device type.
 	 *
 	 * \b Example
- 	 * \code
+	 * \code
 	 * void opcontrol() {
 	 *   std::vector<Device> motor_devices = pros::Device::get_all_devices(pros::DeviceType::motor);  // All Device objects are motors
 	 * }
- 	 * \endcode
+	 * \endcode
 	 */
-
 	static std::vector<Device> get_all_devices(pros::DeviceType device_type = pros::DeviceType::undefined);
 
 	protected:
@@ -187,17 +189,17 @@ class Device {
 	 * Creates a Device object.
 	 *
 	 * \param port The V5 port number from 1-21
-	 * 
+	 *
 	 * \param device_type The type of the constructed device
 	 */
-	Device(const std::uint8_t port, const enum DeviceType device_type) : 
-								_port(port), 
+	Device(const std::uint8_t port, const enum DeviceType device_type) :
+								_port(port),
 								_deviceType(device_type) {}
 
 	protected:
 	const std::uint8_t _port;
 	const enum DeviceType _deviceType = pros::DeviceType::none;
-	
+
 	///@}
 };
 }  // namespace v5

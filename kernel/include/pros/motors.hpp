@@ -41,35 +41,34 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Constructs a new Motor object.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param port
 	 *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors.
-	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
+	 *        A reversed motor will reverse the input or output movement functions and movement related
+	 *        telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::green
-	 * 		  Optional parameter for the gearset for the motor.
-	 * 		  Does not explicitly set the gearset if not specified or if the gearset is invalid
+	 *        Optional parameter for the gearset for the motor.
+	 *        Does not explicitly set the gearset if not specified or if the gearset is invalid
 	 *
 	 * \param encoder_units = pros::v5::MotorUnits::degrees
-	 * 		  Optional parameter for the encoder units of the motor
-	 * 		  Does not explicitly set the gearset if not specified or if the gearset is invalid
+	 *        Optional parameter for the encoder units of the motor
+	 *        Does not explicitly set the gearset if not specified or if the gearset is invalid
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	Motor first_motor(1); //Creates a motor on port 1 without altering gearset or encoder units
-	 *  Motor reversed_motor(-2); //Creates a reversed motor on port 1 port 1 without altering gearset or encoder units
-	 *  Motor blue_motor(3, pros::v5::MotorGears::blue); //Creates a motor on port 3 with blue gear set
-	 *  Motor rotations_motor(4, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations); //port 4 w/ rotations
-	 *
+	 *   Motor first_motor(1); // Creates a motor on port 1 without altering gearset or encoder units
+	 *   Motor reversed_motor(-2); // Creates a reversed motor on port 1 port 1 without altering gearset or encoder units
+	 *   Motor blue_motor(3, pros::v5::MotorGears::blue); // Creates a motor on port 3 with blue gear set
+	 *   Motor rotations_motor(4, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations); // port 4 w/ rotations
 	 * }
 	 * \endcode
-	 *
 	 */
 	Motor(const std::int8_t port, const pros::v5::MotorGears gearset = pros::v5::MotorGears::invalid,
 	      const pros::v5::MotorUnits encoder_units = pros::v5::MotorUnits::invalid);
@@ -85,17 +84,18 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * This is designed to map easily to the input from the controller's analog
 	 * stick for simple opcontrol use. The actual behavior of the motor is
-	 * analogous to use of motor_move().
+	 * analogous to use of `motor_move()`.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param voltage
 	 *        The new motor voltage from -127 to 127
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -116,23 +116,23 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * This movement is relative to the position of the motor when initialized or
 	 * the position when it was most recently reset with
-	 * pros::Motor::set_zero_position().
+	 * `pros::Motor::set_zero_position()`.
 	 *
 	 * \note This function simply sets the target for the motor, it does not block
 	 * program execution until the movement finishes.
 	 *
-	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param position
 	 *        The absolute position to move to in the motor's encoder units
 	 * \param velocity
 	 *        The maximum allowable velocity for the movement in RPM
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -168,17 +168,18 @@ class Motor : public AbstractMotor, public Device {
 	 * \note This function simply sets the target for the motor, it does not block
 	 * program execution until the movement finishes.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param position
 	 *        The relative position to move to in the motor's encoder units
 	 * \param velocity
 	 *        The maximum allowable velocity for the movement in RPM
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -207,16 +208,17 @@ class Motor : public AbstractMotor, public Device {
 	 * E_MOTOR_GEARSET_6. The velocity is held with PID to ensure consistent
 	 * speed, as opposed to setting the motor's voltage.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param velocity
 	 *        The new motor velocity from -+-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -233,15 +235,16 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets the output voltage for the motor from -12000 to 12000 in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -258,16 +261,17 @@ class Motor : public AbstractMotor, public Device {
 	 * Stops the motor using the currently configured brake mode.
 	 *
 	 * This function sets motor velocity to zero, which will cause it to act
-	 * according to the set brake mode. If brake mode is set to MOTOR_BRAKE_HOLD,
-	 * this function may behave differently than calling move_absolute(0)
-	 * or motor_move_relative(0).
+	 * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+	 * this function may behave differently than calling `move_absolute(0)`
+	 * or `motor_move_relative(0)`.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -286,21 +290,22 @@ class Motor : public AbstractMotor, public Device {
 	 * motor_move_relative). This will have no effect if the motor is not following
 	 * a profiled movement.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param velocity
 	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 * 	 pros::Motor motor (1);
+	 *   pros::Motor motor (1);
 	 *   motor.move_absolute(100, 100);
 	 *   pros::delay(100);
 	 *   motor.modify_profiled_velocity(0); // Stop the motor early
@@ -319,20 +324,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the target position set for the motor by the user
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EOVERFLOW - The index is non 0
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * \return The target position in its encoder units or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
+	 *
+	 * \return The target position in its encoder units or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -350,20 +356,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the velocity commanded to the motor by the user at the index specified.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EOVERFLOW - The index is non 0
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
+	 *
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The commanded motor velocity from +-100, +-200, or +-600, or
-	 * PROS_ERR if the operation failed, setting errno.
+	 * `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -385,20 +392,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the actual velocity of the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EOVERFLOW - The index is non 0
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * \return The motor's actual velocity in RPM or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
+	 *
+	 * \return The motor's actual velocity in RPM or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -418,22 +426,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the current drawn by the motor in mA.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's current in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \return The motor's current in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -454,22 +461,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the direction of movement for the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return 1 for moving in the positive direction, -1 for moving in the
-	 * negative direction, and PROS_ERR if the operation failed, setting errno.
+	 * \return `1` for moving in the positive direction, `-1` for moving in the
+	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -493,24 +499,22 @@ class Motor : public AbstractMotor, public Device {
 	 * drawing no electrical power, and an efficiency of 0% means that the motor
 	 * is drawing power but not moving.
 	 *
-	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's efficiency in percent or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return The motor's efficiency in percent or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -533,20 +537,18 @@ class Motor : public AbstractMotor, public Device {
 	 * Compare this bitfield to the bitmasks in pros::motor_fault_e_t.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return A bitfield containing the motor's faults.
 	 *
@@ -570,19 +572,18 @@ class Motor : public AbstractMotor, public Device {
 	 * Compare this bitfield to the bitmasks in pros::motor_flag_e_t.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return A bitfield containing the motor's flags.
 	 *
@@ -605,22 +606,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the absolute position of the motor in its encoder units.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's absolute position in its encoder units or PROS_ERR_F
-	 * if the operation failed, setting errno.
+	 * \return The motor's absolute position in its encoder units or `PROS_ERR_F`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -641,22 +641,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the power drawn by the motor in Watts.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's power draw in Watts or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return The motor's power draw in Watts or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -677,29 +676,25 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the raw encoder count of the motor at a given timestamp.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param timestamp
 	 *            A pointer to a time in milliseconds for which the encoder count
 	 *            will be returned. If NULL, the timestamp at which the encoder
 	 *            count was read will not be supplied
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 *
-	 *
-	 * \return The raw encoder count at the given timestamp or PROS_ERR if the
+	 * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
@@ -722,22 +717,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the temperature of the motor in degrees Celsius.
 
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's temperature in degrees Celsius or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * \return The motor's temperature in degrees Celsius or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -758,22 +752,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the torque generated by the motor in Newton Meters (Nm).
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's torque in Nm or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * \return The motor's torque in Nm or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -794,22 +787,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the voltage delivered to the motor in millivolts.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's voltage in mV or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -830,23 +822,22 @@ class Motor : public AbstractMotor, public Device {
 	 * Checks if the motor is drawing over its current limit.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return 1 if the motor's current limit is being exceeded and 0 if the
-	 * current limit is not exceeded, or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * \return `1` if the motor's current limit is being exceeded and `0` if the
+	 * current limit is not exceeded, or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -867,22 +858,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the temperature limit flag for the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return 1 if the temperature limit is exceeded and 0 if the temperature is
-	 * below the limit, or PROS_ERR if the operation failed, setting errno.
+	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
+	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -909,22 +899,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the brake mode that was set for the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorBrake, according to what was set for the
-	 * motor, or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
+	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -941,22 +930,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the current limit for the motor in mA.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return The motor's current limit in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \return The motor's current limit in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -975,19 +963,18 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the encoder units that were set for the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorUnits according to what is set for the
 	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
@@ -1006,19 +993,18 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the gearset that was set for the motor.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorGears according to what is set for the motor,
 	 * or pros::MotorGears::invalid if the operation failed.
@@ -1040,19 +1026,18 @@ class Motor : public AbstractMotor, public Device {
 	 * imposed on the voltage.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \b Example
 	 * \code
@@ -1068,20 +1053,20 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets whether the motor is reversed or not
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the motor has been reversed and 0 if the motor was not
-	 * reversed, or PROS_ERR if the operation failed, setting errno.
+	 * \return `1` if the motor has been reversed and `0` if the motor was not
+	 * reversed, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1098,19 +1083,18 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets the type of the motor
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the type of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the type of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorType according to the type of the motor,
 	 * or pros::MotorType::invalid if the operation failed.
@@ -1128,26 +1112,24 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets one of Motor_Brake to the motor.
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1162,26 +1144,24 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets one of MotorBrake to the motor.
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1197,25 +1177,24 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets the current limit for the motor in mA.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1238,18 +1217,19 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets one of MotorUnits for the motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param units
 	 *        The new motor encoder units
 	 *
-	 * \param index Optional parameter.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1266,25 +1246,24 @@ class Motor : public AbstractMotor, public Device {
 	 * enum and the C++ enum class.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * * \param units
 	 *        The new motor encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1301,24 +1280,23 @@ class Motor : public AbstractMotor, public Device {
 	 * the C++ enum class and the C enum.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
-	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 * \param gearset
 	 *        The new motor gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1336,26 +1314,24 @@ class Motor : public AbstractMotor, public Device {
 	 * the C++ enum class and the C enum.
 
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1374,23 +1350,23 @@ class Motor : public AbstractMotor, public Device {
 	 * This will invert its movements and the values returned for its position.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param reverse
 	 *        True reverses the motor, false is default direction
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1406,18 +1382,19 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets the voltage limit for the motor in Volts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
-	 * \param index Optional parameter.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1443,26 +1420,24 @@ class Motor : public AbstractMotor, public Device {
 	 * position.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1483,22 +1458,21 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets the "absolute" zero position of the motor to its current position.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * EOVERFLOW - The index is non 0
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \param index Optional parameter.
-	 * 		  The zero-indexed index of the motor to get the target position of.
-	 * 		  By default index is 0, and will return an error for a non-zero index
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1552,13 +1526,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the target position set for the motor by the user
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
-	 * \return A vector containing the target position in its encoder units or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * \return A vector containing the target position in its encoder units or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1575,12 +1549,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the velocity commanded to the motor by the user
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing the commanded motor velocity from +-100,
-	 * +-200, or +-600, or PROS_ERR if the operation failed, setting errno.
+	 * +-200, or +-600, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1601,12 +1576,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the actual velocity commanded of the motor
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return A vector containing the motor's actual velocity in RPM or PROS_ERR_F
-	 * if the operation failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return A vector containing the motor's actual velocity in RPM or `PROS_ERR_F`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1627,14 +1603,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the current drawn by the motor in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
-	 *
-	 * \return A vector containing the motor's current in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \return A vector containing the motor's current in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1654,15 +1629,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the direction of movement for the motor.
 	 *
-	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing 1 for moving in the positive direction, -1 for moving in the
-	 * negative direction, and PROS_ERR if the operation failed, setting errno.
+	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1686,14 +1659,13 @@ class Motor : public AbstractMotor, public Device {
 	 * drawing no electrical power, and an efficiency of 0% means that the motor
 	 * is drawing power but not moving.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
-	 *
-	 * \return A vector containing The motor's efficiency in percent or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return A vector containing The motor's efficiency in percent or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1715,10 +1687,10 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_fault_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A bitfield containing the motor's faults.
 	 *
@@ -1742,11 +1714,10 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_flag_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A bitfield containing the motor's flags.
 	 *
@@ -1768,14 +1739,14 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the absolute position of the motor in its encoder units.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 
 	 *
-	 * \return A vector containing the motor's absolute position in its encoder units or PROS_ERR_F
-	 * if the operation failed, setting errno.
+	 * \return A vector containing the motor's absolute position in its encoder units or `PROS_ERR_F`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1795,13 +1766,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the power drawn by the motor in Watts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
-	 * \return A vector containing the motor's power draw in Watts or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return A vector containing the motor's power draw in Watts or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1821,18 +1792,17 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector of the raw encoder count of the motor at a given timestamp.
 	 *
-	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param timestamp
 	 *            A pointer to a time in milliseconds for which the encoder count
 	 *            will be returned. If NULL, the timestamp at which the encoder
 	 *            count was read will not be supplied
 	 *
-	 * \return A vector containing the raw encoder count at the given timestamp or PROS_ERR if the
+	 * \return A vector containing the raw encoder count at the given timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
@@ -1854,12 +1824,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector of the temperature of the motor in degrees Celsius.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing the motor's temperature in degrees Celsius
-	 * or PROS_ERR_F if the operation failed, setting errno.
+	 * or `PROS_ERR_F` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1879,12 +1850,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector of the torque generated by the motor in Newton Meters (Nm).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return A vector containing the motor's torque in Nm or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return A vector containing the motor's torque in Nm or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1904,13 +1876,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector of the voltage delivered to the motor in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
-	 * \return A vector of the motor's voltage in mV or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * \return A vector of the motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1930,13 +1902,14 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Checks if the motor is drawing over its current limit.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing 1 if the motor's current limit is being exceeded and 0 if the
-	 * current limit is not exceeded, or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * current limit is not exceeded, or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1956,12 +1929,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets the temperature limit flag for the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing 1 if the temperature limit is exceeded and 0 if the temperature is
-	 * below the limit, or PROS_ERR if the operation failed, setting errno.
+	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1981,12 +1955,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the brake mode that was set for the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return One of Motor_Brake, according to what was set for the
-	 * motor, or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
+	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2004,12 +1979,13 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * The default value is 2500 mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return A vector containing the motor's current limit in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return A vector containing the motor's current limit in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2027,9 +2003,10 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the encoder units that were set for the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing One of Motor_Units according to what is set for the
 	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
@@ -2047,9 +2024,10 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the gearset that was set for the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing one of Motor_Gears according to what is set for the motor,
 	 * or pros::Motor_Gears::invalid if the operation failed.
@@ -2077,12 +2055,13 @@ class Motor : public AbstractMotor, public Device {
 	 * Default value is 0V, which means that there is no software limitation
 	 * imposed on the voltage.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return A vector containing the motor's voltage limit in V or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return A vector containing the motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2098,7 +2077,7 @@ class Motor : public AbstractMotor, public Device {
 	 * Gets a vector containing whether the motor is reversed or not
 	 *
 	 * \return A vector containing 1 if the motor has been reversed and 0 if the motor was not
-	 * reversed, or PROS_ERR if the operation failed, setting errno.
+	 * reversed, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2114,9 +2093,10 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Gets a vector containing the type of the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \return A vector containing one of MotorType according to the type of the motor,
 	 * or pros::MotorType::invalid if the operation failed.
@@ -2134,15 +2114,16 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets one of Motor_Brake to the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param mode
 	 *        The Motor_Brake to set for the motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2158,15 +2139,16 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets one of Motor_Brake to the motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param mode
 	 *        The Motor_Brake to set for the motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2182,15 +2164,16 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets the current limit for the motor in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2214,22 +2197,20 @@ class Motor : public AbstractMotor, public Device {
 	 * enum and the C++ enum class.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * * \param units
 	 *        The new motor encoder units
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2246,15 +2227,16 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets one of Motor_Units for the motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param units
 	 *        The new motor encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2271,15 +2253,16 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2296,15 +2279,16 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2321,7 +2305,6 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets the reverse flag for the motor.
 	 *
 	 * This will invert its movements and the values returned for its position.
-	 *
 	 *
 	 * \param reverse
 	 *        True reverses the motor, false is default direction
@@ -2343,22 +2326,20 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets the voltage limit for the motor in Volts.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * 		 This parameter can be ignored by most users but exists to give a shared base class
-	 * 		 for motors and motor groups
+	 * This parameter can be ignored by most users but exists to give a shared base class
+	 * for motors and motor groups.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EOVERFLOW - The index is non 0
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2383,15 +2364,16 @@ class Motor : public AbstractMotor, public Device {
 	 * This will be the future reference point for the motor's "absolute"
 	 * position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2411,12 +2393,13 @@ class Motor : public AbstractMotor, public Device {
 	/**
 	 * Sets the "absolute" zero position of the motor to its current position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2450,7 +2433,7 @@ namespace literals {
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::Motor motor = 2_mtr; //Makes an Motor object on port 2
+ *   pros::Motor motor = 2_mtr; // Makes a Motor object on port 2
  * }
  * \endcode
  */
@@ -2464,7 +2447,7 @@ const pros::Motor operator""_mtr(const unsigned long long int m);
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::Motor motor = 2_rmtr; //Makes a reversed Motor object on port 2
+ *   pros::Motor motor = 2_rmtr; // Makes a reversed Motor object on port 2
  * }
  * \endcode
  */

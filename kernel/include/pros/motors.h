@@ -12,7 +12,7 @@
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
- * 
+ *
  * \defgroup c-motors Motors
  * \note Additional example code for this module can be found in its [Tutorial](@ref motors).
  */
@@ -47,25 +47,26 @@ namespace c {
  *
  * This is designed to map easily to the input from the controller's analog
  * stick for simple opcontrol use. The actual behavior of the motor is analogous
- * to use of motor_move_voltage().
+ * to use of `motor_move_voltage()`.
  *
  * \note This function will not respect brake modes, and simply sets the voltage to the desired value.
- * 
- * \note A negative port will negate the input voltage
- * 
- * This function uses the following values of errno when an error state is
+ *
+ * \note A negative port will negate the input voltage.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param voltage
  *        The new motor voltage from -127 to 127
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -80,29 +81,30 @@ int32_t motor_move(int8_t port, int32_t voltage);
 
 /**
  * Stops the motor using the currently configured brake mode.
- * 
- * This function sets motor velocity to zero, which will cause it to act
- * according to the set brake mode. If brake mode is set to MOTOR_BRAKE_HOLD,
- * this function may behave differently than calling motor_move_absolute(port, 0)
- * or motor_move_relative(port, 0).
  *
- * This function uses the following values of errno when an error state is
+ * This function sets motor velocity to zero, which will cause it to act
+ * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+ * this function may behave differently than calling `motor_move_absolute(port, 0)`
+ * or `motor_move_relative(port, 0)`.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
- * 
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
+ *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
- * 
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ *
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
- * \code 
- * 	void autonomous() {
- * 		motor_move(1, 127);
- * 		delay(1000);
- * 		motor_brake(1);
+ * \code
+ * void autonomous() {
+ *   motor_move(1, 127);
+ *   delay(1000);
+ *   motor_brake(1);
  * }
  * \endcode
  */
@@ -112,17 +114,18 @@ int32_t motor_brake(int8_t port);
  * Sets the target absolute position for the motor to move to.
  *
  * This movement is relative to the position of the motor when initialized or
- * the position when it was most recently reset with motor_set_zero_position().
+ * the position when it was most recently reset with `motor_set_zero_position()`.
  *
  * \note This function simply sets the target for the motor, it does not block program
  * execution until the movement finishes. The example code shows how to block until a movement is finished.
  *
- * \note A negative port number will negate the target position 
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port number will negate the target position.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -131,9 +134,9 @@ int32_t motor_brake(int8_t port);
  * \param velocity
  *        The maximum allowable velocity for the movement in RPM
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -146,7 +149,7 @@ int32_t motor_brake(int8_t port);
  *   while(!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
  *     delay(2);
  *   }
- * 
+ *
  *   motor_tare_position(1);
  *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
  *   while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
@@ -161,7 +164,7 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  * Sets the relative target position for the motor to move to.
  *
  * This movement is relative to the current position of the motor as given in
- * motor_get_position(). Providing 10.0 as the position parameter would result
+ * `motor_get_position()`. Providing 10.0 as the position parameter would result
  * in the motor moving clockwise 10 units, no matter what the current position
  * is.
  *
@@ -169,12 +172,13 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  * program execution until the movement finishes. The example code shows how to
  * block until a movement is finished.
  *
- * \note A negative port will negate the target position
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port will negate the target position.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -183,9 +187,9 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  * \param velocity
  *        The maximum allowable velocity for the movement in RPM
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -194,7 +198,7 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  *     // Continue running this loop as long as the motor is not within +-5 units of its goal
  *     delay(2);
  *   }
- * 
+ *
  *   motor_move_relative(1, 100, 100); // Also moves 100 units forward
  *   while (!((motor_get_position(1) < 205) && (motor_get_position(1) > 195))) {
  *     delay(2);
@@ -208,17 +212,18 @@ int32_t motor_move_relative(int8_t port, double position, const int32_t velocity
  * Sets the velocity for the motor.
  *
  * This velocity corresponds to different actual speeds depending on the gearset
- * used for the motor. This results in a range of +-100 for E_MOTOR_GEARSET_36,
- * +-200 for E_MOTOR_GEARSET_18, and +-600 for E_MOTOR_GEARSET_6. The velocity
+ * used for the motor. This results in a range of +-100 for `E_MOTOR_GEARSET_36`,
+ * +-200 for `E_MOTOR_GEARSET_18`, and +-600 for `E_MOTOR_GEARSET_6`. The velocity
  * is held with PID to ensure consistent speed, as opposed to setting the
  * motor's voltage.
  *
- * \note A negative port will negate the velocity
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port will negate the velocity.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -226,9 +231,9 @@ int32_t motor_move_relative(int8_t port, double position, const int32_t velocity
  *        The new motor velocity from +-100, +-200, or +-600 depending on the
  *        motor's gearset
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -243,24 +248,25 @@ int32_t motor_move_velocity(int8_t port, const int32_t velocity);
 /**
  * Sets the output voltage for the motor from -12000 to 12000 in millivolts.
  *
- * \note A negative port negates the voltage
- * 
- * This function uses the following values of errno when an error state is
- * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
- * 
+ * \note A negative port negates the voltage.
+ *
  * \note This function will not respect brake modes, and simply sets the
  * voltage to the desired value.
+ *
+ * This function uses the following values of `errno` when an error state is
+ * reached:
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param voltage
  *        The new voltage value from -12000 to 12000
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -273,16 +279,17 @@ int32_t motor_move_velocity(int8_t port, const int32_t velocity);
 int32_t motor_move_voltage(int8_t port, const int32_t voltage);
 
 /**
- * Changes the output velocity for a profiled movement (motor_move_absolute or
- * motor_move_relative). This will have no effect if the motor is not following
+ * Changes the output velocity for a profiled movement (`motor_move_absolute` or
+ * `motor_move_relative`). This will have no effect if the motor is not following
  * a profiled movement.
  *
- * \note A negative port negates the velocity
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port negates the velocity.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -290,9 +297,9 @@ int32_t motor_move_voltage(int8_t port, const int32_t voltage);
  *        The new motor velocity from +-100, +-200, or +-600 depending on the
  *        motor's gearset
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -307,19 +314,20 @@ int32_t motor_modify_profiled_velocity(int8_t port, const int32_t velocity);
 /**
  * Gets the target position set for the motor by the user.
  *
- * \note A negative port negates the return value
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The target position in its encoder units or PROS_ERR_F if the
- * operation failed, setting errno.
- * 
+ * \return The target position in its encoder units or `PROS_ERR_F` if the
+ * operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -334,19 +342,20 @@ double motor_get_target_position(int8_t port);
 /**
  * Gets the velocity commanded to the motor by the user.
  *
- * \note A negative port negates the return value
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The commanded motor velocity from +-100, +-200, or +-600, or PROS_ERR
- * if the operation failed, setting errno.
- * 
+ * \return The commanded motor velocity from +-100, +-200, or +-600, or `PROS_ERR`
+ * if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -369,19 +378,20 @@ int32_t motor_get_target_velocity(int8_t port);
 /**
  * Gets the actual velocity of the motor.
  *
- * \note A negative port negates the return value 
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's actual velocity in RPM or PROS_ERR_F if the operation
- * failed, setting errno.
- * 
+ * \return The motor's actual velocity in RPM or `PROS_ERR_F` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -398,17 +408,18 @@ double motor_get_actual_velocity(int8_t port);
 /**
  * Gets the current drawn by the motor in mA.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's current in mA or PROS_ERR if the operation failed,
- * setting errno.
- * 
+ * \return The motor's current in mA or `PROS_ERR` if the operation failed,
+ * setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -425,19 +436,20 @@ int32_t motor_get_current_draw(int8_t port);
 /**
  * Gets the direction of movement for the motor.
  *
- * \note A negative port number negates the return value. 
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port number negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return 1 for moving in the positive direction, -1 for moving in the
- * negative direction, or PROS_ERR if the operation failed, setting errno.
- * 
+ * \return `1` for moving in the positive direction, `-1` for moving in the
+ * negative direction, or `PROS_ERR` if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -458,17 +470,18 @@ int32_t motor_get_direction(int8_t port);
  * drawing no electrical power, and an efficiency of 0% means that the motor
  * is drawing power but not moving.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's efficiency in percent or PROS_ERR_F if the operation
- * failed, setting errno.
- * 
+ * \return The motor's efficiency in percent or `PROS_ERR_F` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -485,17 +498,18 @@ double motor_get_efficiency(int8_t port);
 /**
  * Checks if the motor is drawing over its current limit.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return 1 if the motor's current limit is being exceeded and 0 if the current
- * limit is not exceeded, or PROS_ERR if the operation failed, setting errno.
- * 
+ * \return `1` if the motor's current limit is being exceeded and `0` if the current
+ * limit is not exceeded, or `PROS_ERR` if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -512,17 +526,18 @@ int32_t motor_is_over_current(int8_t port);
 /**
  * Checks if the motor's temperature is above its limit.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return 1 if the temperature limit is exceeded and 0 if the temperature
- * is below the limit, or PROS_ERR if the operation failed, setting errno.
- * 
+ * \return `1` if the temperature limit is exceeded and `0` if the temperature
+ * is below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -581,18 +596,19 @@ namespace c {
 /**
  * Gets the faults experienced by the motor.
  *
- * Compare this bitfield to the bitmasks in motor_fault_e_t.
+ * Compare this bitfield to the bitmasks in `motor_fault_e_t`.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1-21
  *
  * \return A bitfield containing the motor's faults.
- * 
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -612,7 +628,6 @@ uint32_t motor_get_faults(int8_t port);
 
 /**
  * \enum motor_flag_e_t
- * 
  */
 typedef enum motor_flag_e {
 	///There are no flags raised
@@ -646,18 +661,19 @@ namespace c {
 /**
  * Gets the flags set by the motor's operation.
  *
- * Compare this bitfield to the bitmasks in motor_flag_e_t.
+ * Compare this bitfield to the bitmasks in `motor_flag_e_t`.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
  * \return A bitfield containing the motor's flags.
- * 
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -674,23 +690,24 @@ uint32_t motor_get_flags(int8_t port);
 /**
  * Gets the raw encoder count of the motor at a given timestamp.
  *
- * \note A negative port value negates the return value
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port value negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param[in] timestamp
  *            A pointer to a time in milliseconds for which the encoder count
- *            will be returned. If NULL, the timestamp at which the encoder
+ *            will be returned. If `NULL`, the timestamp at which the encoder
  *            count was read will not be supplied
  *
- * \return The raw encoder count at the given timestamp or PROS_ERR if the
+ * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
  * operation failed.
- * 
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -708,19 +725,20 @@ int32_t motor_get_raw_position(int8_t port, uint32_t* const timestamp);
 /**
  * Gets the absolute position of the motor in its encoder units.
  *
- * \note A negative port value negates the return value
- * 
- * This function uses the following values of errno when an error state is
+ * \note A negative port value negates the return value.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's absolute position in its encoder units or PROS_ERR_F
- * if the operation failed, setting errno.
- * 
+ * \return The motor's absolute position in its encoder units or `PROS_ERR_F`
+ * if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -737,17 +755,18 @@ double motor_get_position(int8_t port);
 /**
  * Gets the power drawn by the motor in Watts.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's power draw in Watts or PROS_ERR_F if the operation
- * failed, setting errno.
- * 
+ * \return The motor's power draw in Watts or `PROS_ERR_F` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -765,17 +784,18 @@ double motor_get_power(int8_t port);
 /**
  * Gets the temperature of the motor in degrees Celsius.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's temperature in degrees Celsius or PROS_ERR_F if the
- * operation failed, setting errno.
- * 
+ * \return The motor's temperature in degrees Celsius or `PROS_ERR_F` if the
+ * operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -792,17 +812,18 @@ double motor_get_temperature(int8_t port);
 /**
  * Gets the torque generated by the motor in Newton Meters (Nm).
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's torque in Nm or PROS_ERR_F if the operation failed,
- * setting errno.
- * 
+ * \return The motor's torque in Nm or `PROS_ERR_F` if the operation failed,
+ * setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -819,17 +840,18 @@ double motor_get_torque(int8_t port);
 /**
  * Gets the voltage delivered to the motor in millivolts.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's voltage in mV or PROS_ERR_F if the operation failed,
- * setting errno.
- * 
+ * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+ * setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -878,7 +900,7 @@ typedef enum motor_encoder_units_e {
 	/// Position is recorded as angle in rotations as a floating point number
 	E_MOTOR_ENCODER_ROTATIONS = 1,
 	/// Position is recorded as raw encoder ticks as a whole number
-	E_MOTOR_ENCODER_COUNTS = 2,     
+	E_MOTOR_ENCODER_COUNTS = 2,
 	///Invalid motor encoder units
 	E_MOTOR_ENCODER_INVALID = INT32_MAX
 } motor_encoder_units_e_t;
@@ -962,11 +984,11 @@ typedef enum motor_type_e {
 
 /**
  * \struct motor_pid_full_s_t
- * 
+ *
  * Holds the information about a Motor's position or velocity PID controls.
  *
- * These values are in 4.4 format, meaning that a value of 0x20 represents 2.0,
- * 0x21 represents 2.0625, 0x22 represents 2.125, etc.
+ * These values are in 4.4 format, meaning that a value of `0x20` represents 2.0,
+ * `0x21` represents 2.0625, `0x22` represents 2.125, etc.
  */
 typedef struct motor_pid_full_s {
 	/// The feedforward constant
@@ -977,7 +999,7 @@ typedef struct motor_pid_full_s {
 	uint8_t ki;
 	/// The derivative constant
 	uint8_t kd;
-	/// A constant used for filtering the profile acceleration         
+	/// A constant used for filtering the profile acceleration
 	uint8_t filter;
 	/// The integral limit
 	uint16_t limit;
@@ -989,11 +1011,11 @@ typedef struct motor_pid_full_s {
 
 /**
  * \struct motor_pid_s_t
- * 
+ *
  * Holds just the constants for a Motor's position or velocity PID controls.
  *
- * These values are in 4.4 format, meaning that a value of 0x20 represents 2.0,
- * 0x21 represents 2.0625, 0x22 represents 2.125, etc.
+ * These values are in 4.4 format, meaning that a value of `0x20` represents 2.0,
+ * `0x21` represents 2.0625, `0x22` represents 2.125, etc.
  */
 typedef struct motor_pid_s {
 	/// The feedforward constant
@@ -1015,21 +1037,21 @@ namespace c {
  *
  * This will be the future reference point for the motor's "absolute" position.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param position
  *        The new reference position in its encoder units
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
- * 
  * \code
  * void autonomous() {
  *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
@@ -1041,7 +1063,7 @@ namespace c {
  *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
  *     delay(2);
  *   }
- * 
+ *
  *   motor_set_zero_position(1, 80);
  *   motor_move_absolute(1, 100, 100); // Moves 20 units forward
  *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
@@ -1055,17 +1077,18 @@ int32_t motor_set_zero_position(int8_t port, const double position);
 /**
  * Sets the "absolute" zero position of the motor to its current position.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -1078,7 +1101,7 @@ int32_t motor_set_zero_position(int8_t port, const double position);
  *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
  *     delay(2);
  *   }
- * 
+ *
  *   motor_tare_position(1);
  *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
  *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
@@ -1090,21 +1113,22 @@ int32_t motor_set_zero_position(int8_t port, const double position);
 int32_t motor_tare_position(int8_t port);
 
 /**
- * Sets one of motor_brake_mode_e_t to the motor.
+ * Sets one of `motor_brake_mode_e_t` to the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param mode
- *        The motor_brake_mode_e_t to set for the motor
+ *        The `motor_brake_mode_e_t` to set for the motor
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1118,19 +1142,20 @@ int32_t motor_set_brake_mode(int8_t port, const motor_brake_mode_e_t mode);
 /**
  * Sets the current limit for the motor in mA.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param limit
  *        The new current limit in mA
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol() {
@@ -1146,20 +1171,21 @@ int32_t motor_set_brake_mode(int8_t port, const motor_brake_mode_e_t mode);
 int32_t motor_set_current_limit(int8_t port, const int32_t limit);
 
 /**
- * Sets one of motor_encoder_units_e_t for the motor encoder.
+ * Sets one of `motor_encoder_units_e_t` for the motor encoder.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param units
  *        The new motor encoder units
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -1172,21 +1198,22 @@ int32_t motor_set_current_limit(int8_t port, const int32_t limit);
 int32_t motor_set_encoder_units(int8_t port, const motor_encoder_units_e_t units);
 
 /**
- * Sets one of motor_gearset_e_t for the motor.
+ * Sets one of `motor_gearset_e_t` for the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param gearset
  *        The new motor gearset
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1200,19 +1227,20 @@ int32_t motor_set_gearing(int8_t port, const motor_gearset_e_t gearset);
 /**
  * Sets the voltage limit for the motor in Volts.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param limit
  *        The new voltage limit in Volts
  *
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void autonomous() {
@@ -1230,17 +1258,18 @@ int32_t motor_set_voltage_limit(int8_t port, const int32_t limit);
 /**
  * Gets the brake mode that was set for the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return One of motor_brake_mode_e_t, according to what was set for the motor,
- * or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
- * 
+ * \return One of `motor_brake_mode_e_t`, according to what was set for the motor,
+ * or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1256,17 +1285,18 @@ motor_brake_mode_e_t motor_get_brake_mode(int8_t port);
  *
  * The default value is 2500 mA.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's current limit in mA or PROS_ERR if the operation failed,
- * setting errno.
- * 
+ * \return The motor's current limit in mA or `PROS_ERR` if the operation failed,
+ * setting `errno`.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1280,33 +1310,35 @@ int32_t motor_get_current_limit(int8_t port);
 /**
  * Gets the encoder units that were set for the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return One of motor_encoder_units_e_t according to what is set for the motor
- * or E_MOTOR_ENCODER_INVALID if the operation failed.
+ * \return One of `motor_encoder_units_e_t` according to what is set for the motor
+ * or `E_MOTOR_ENCODER_INVALID` if the operation failed.
  */
 motor_encoder_units_e_t motor_get_encoder_units(int8_t port);
 
 /**
  * Gets the gearset that was set for the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return One of motor_gearset_e_t according to what is set for the motor,
- * or E_GEARSET_INVALID if the operation failed.
- * 
+ * \return One of `motor_gearset_e_t` according to what is set for the motor,
+ * or `E_GEARSET_INVALID` if the operation failed.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1323,17 +1355,18 @@ motor_gearset_e_t motor_get_gearing(int8_t port);
  * Default value is 0V, which means that there is no software limitation imposed
  * on the voltage.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|.
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's voltage limit in V or PROS_ERR if the operation failed,
- * setting errno.
- * 
+ * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+ * setting `errno`.
+ *
  * \b Example
  * \code
  * void initialize() {
@@ -1345,18 +1378,19 @@ motor_gearset_e_t motor_get_gearing(int8_t port);
 int32_t motor_get_voltage_limit(int8_t port);
 
 /**
- * Get the type of the motor
+ * Get the type of the motor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports |1-21|
- * ENODEV - The port cannot be configured as a motor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a motor.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return One of motor_type_e_t according to the type of the motor, or
- * E_MOTOR_TYPE_INVALID if the operation failed.
+ * \return One of `motor_type_e_t` according to the type of the motor, or
+ * `E_MOTOR_TYPE_INVALID` if the operation failed.
  *
  * \b Example
  * \code

@@ -12,7 +12,7 @@
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
- * 
+ *
  * \defgroup c-gps GPS Sensor
  * \note For a pros-specific usage guide on the GPS, please check out our article [here.](@ref gps)
  */
@@ -26,7 +26,7 @@
 #ifdef __cplusplus
 extern "C" {
 namespace pros {
-#endif 
+#endif
 
 /**
  * \ingroup c-gps
@@ -90,13 +90,11 @@ struct gps_raw_s {
 
 /**
  * \struct gps_accel_s_t
- * 
  */
 typedef struct gps_raw_s gps_accel_s_t;
 
 /**
  * \struct gps_gyro_s_t
- * 
  */
 typedef struct gps_raw_s gps_gyro_s_t;
 
@@ -109,27 +107,28 @@ namespace c {
  * Set the GPS's offset relative to the center of turning in meters,
  * as well as its initial position.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \param  x_offset
- * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
- * \param  y_offset
- * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
- * \param  x_initial
- * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
- * \param  y_initial
- * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
- * \param  heading_initial
- *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \param x_offset
+ *        Cartesian 4-Quadrant X offset from center of turning (meters)
+ * \param y_offset
+ *        Cartesian 4-Quadrant Y offset from center of turning (meters)
+ * \param x_initial
+ *        Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
+ * \param y_initial
+ *        Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
+ * \param heading_initial
+ *        Heading with 0 being north on the field, in degrees [0,360) going clockwise
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -138,7 +137,7 @@ namespace c {
  * #define X_INITIAL 1.54
  * #define Y_INITIAL 1.14
  * #define HEADING_INITIAL 90
- * 
+ *
  * void initialize() {
  *   gps_initialize_full(GPS_PORT, X_OFFSET, Y_OFFSET, X_INITIAL, Y_INITIAL, HEADING_INITIAL);
  * }
@@ -150,27 +149,28 @@ int32_t gps_initialize_full(uint8_t port, double x_initial, double y_initial, do
 /**
  * Set the GPS's offset relative to the center of turning in meters.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \param  x_offset
- * 				 Cartesian 4-Quadrant X offset from center of turning (meters)
- * \param  y_offset
- * 				 Cartesian 4-Quadrant Y offset from center of turning (meters)
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \param x_offset
+ *        Cartesian 4-Quadrant X offset from center of turning (meters)
+ * \param y_offset
+ *        Cartesian 4-Quadrant Y offset from center of turning (meters)
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
  * #define X_OFFSET -.225
  * #define Y_OFFSET .225
- * 
+ *
  * void initialize() {
  *   gps_set_offset(GPS_PORT, X_OFFSET, Y_OFFSET);
  * }
@@ -181,25 +181,26 @@ int32_t gps_set_offset(uint8_t port, double x_offset, double y_offset);
 /**
  * Get the GPS's cartesian location relative to the center of turning/origin in meters.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \return A struct (gps_position_s_t) containing the X and Y values. If the
- * operation failed, all the structure's members are filled with PROS_ERR_F and
- * errno is set.
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \return A struct (`gps_position_s_t`) containing the X and Y values. If the
+ * operation failed, all the structure's members are filled with `PROS_ERR_F` and
+ * `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
- * 
+ *
  * void opcontrol() {
  *   gps_position_s_t pos;
- * 
+ *
  *   while (true) {
  *     pos = gps_get_offset(GPS_PORT);
  *     screen_print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
@@ -213,30 +214,31 @@ gps_position_s_t gps_get_offset(uint8_t port);
 /**
  * Sets the robot's location relative to the center of the field in meters.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \param  x_initial
- * 				 Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
- * \param  y_initial
- * 				 Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
- * \param  heading_initial
- *  			 Heading with 0 being north on the field, in degrees [0,360) going clockwise
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \param x_initial
+ *        Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
+ * \param y_initial
+ *        Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
+ * \param heading_initial
+ *        Heading with 0 being north on the field, in degrees [0,360) going clockwise
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
  * #define X_INITIAL -1.15
  * #define Y_INITIAL 1.45
  * #define HEADING_INITIAL 90
- * 
+ *
  * void initialize() {
  *   gps_set_position(GPS_PORT, X_INITIAL, Y_INITIAL, HEADING_INITIAL);
  * }
@@ -247,24 +249,25 @@ int32_t gps_set_position(uint8_t port, double x_initial, double y_initial, doubl
 /**
  * Set the GPS sensor's data rate in milliseconds, only applies to IMU on GPS.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \param  rate
- * 				 Data rate in milliseconds (Minimum: 5 ms)
- * \return 1 if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \param rate
+ *        Data rate in milliseconds (Minimum: 5 ms)
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
  * #define GPS_DATA_RATE 5
- * 
+ *
  * void initialize() {
  *   gps_set_data_rate(GPS_PORT, GPS_DATA_RATE);
  *   while (true) {
@@ -278,22 +281,23 @@ int32_t gps_set_data_rate(uint8_t port, uint32_t rate);
 /**
  * Get the possible RMS (Root Mean Squared) error in meters for GPS position.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
  *
  * \return Possible RMS (Root Mean Squared) error in meters for GPS position.
- * If the operation failed, returns PROS_ERR_F and errno is set.
- * 
+ * If the operation failed, returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
- * 
+ *
  * void opcontrol() {
  *   double error;
  *   error = gps_get_error(GPS_PORT);
@@ -306,18 +310,19 @@ double gps_get_error(uint8_t port);
 /**
  * Gets the position and roll, yaw, and pitch of the GPS.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
  *
- * \return A struct (gps_status_s_t) containing values mentioned above.
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
+ * \return A struct (`gps_status_s_t`) containing values mentioned above.
  * If the operation failed, all the structure's members are filled with
- * PROS_ERR_F and errno is set.
+ * `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
@@ -339,19 +344,20 @@ gps_status_s_t gps_get_position_and_orientation(uint8_t port);
 /**
  * Gets the x and y position on the field of the GPS in meters.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
  *
- * \return A struct (gps_position_s_t) containing values mentioned above.
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
+ * \return A struct (`gps_position_s_t`) containing values mentioned above.
  * If the operation failed, all the structure's members are filled with
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -372,18 +378,19 @@ gps_position_s_t gps_get_position(uint8_t port);
 /**
  * Gets the X position in meters of the robot relative to the starting position.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
  * \return The X position in meters. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -403,19 +410,20 @@ double gps_get_position_x(uint8_t port);
 
 /**
  * Gets the Y position in meters of the robot relative to the starting position.
- * 
- * This function uses the following values of errno when an error state is
- * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * 
+ * This function uses the following values of `errno` when an error state is
+ * reached:
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
  * \return The Y position in meters. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -436,19 +444,20 @@ double gps_get_position_y(uint8_t port);
 /**
  * Gets the pitch, roll, and yaw of the GPS relative to the starting orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
  *
- * \return A struct (gps_orientation_s_t) containing values mentioned above.
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
+ * \return A struct (`gps_orientation_s_t`) containing values mentioned above.
  * If the operation failed, all the structure's members are filled with
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -463,24 +472,25 @@ double gps_get_position_y(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 gps_orientation_s_t gps_get_orientation(uint8_t port);
 
 /**
  * Gets the pitch of the robot in degrees relative to the starting orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
  * \return The pitch in [0,360) degree values. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -501,18 +511,19 @@ double gps_get_pitch(uint8_t port);
 /**
  * Gets the roll of the robot in degrees relative to the starting orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
  * \return The roll in [0,360) degree values. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -533,18 +544,19 @@ double gps_get_roll(uint8_t port);
 /**
  * Gets the yaw of the robot in degrees relative to the starting orientation.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * 
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
  * \return The yaw in [0,360) degree values. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -565,18 +577,19 @@ double gps_get_yaw(uint8_t port);
 /**
  * Get the heading in [0,360) degree values.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
  *
  * \return The heading in [0,360) degree values. If the operation failed,
- * returns PROS_ERR_F and errno is set.
- * 
+ * returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -597,18 +610,19 @@ double gps_get_heading(uint8_t port);
 /**
  * Get the heading in the max double value and min double value scale.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
  *
- * \return The heading in [DOUBLE_MIN, DOUBLE_MAX] values. If the operation
- * fails, returns PROS_ERR_F and errno is set.
- * 
+ * \param port
+ *        The V5 GPS port number from 1-21
+ *
+ * \return The heading in [`DOUBLE_MIN`, `DOUBLE_MAX`] values. If the operation
+ * fails, returns `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -627,19 +641,20 @@ double gps_get_heading(uint8_t port);
 double gps_get_heading_raw(uint8_t port);
 
 /**
- * Get the GPS's raw gyroscope values
+ * Get the GPS's raw gyroscope values.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS port number from 1-21
- * \return A struct (gps_gyro_s_t) containing values mentioned above.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
+ * \return A struct (`gps_gyro_s_t`) containing values mentioned above.
  * If the operation failed, all the
- * structure's members are filled with PROS_ERR_F and errno is set.
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
@@ -659,19 +674,20 @@ double gps_get_heading_raw(uint8_t port);
 gps_gyro_s_t gps_get_gyro_rate(uint8_t port);
 
 /**
- * Get the GPS's raw gyroscope value in x-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw gyroscope value in x-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
  * \return The raw gyroscope value in x-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -686,23 +702,24 @@ gps_gyro_s_t gps_get_gyro_rate(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_gyro_rate_x(uint8_t port);
 
 /**
- * Get the GPS's raw gyroscope value in y-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw gyroscope value in y-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
  * \return The raw gyroscope value in y-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -717,23 +734,24 @@ double gps_get_gyro_rate_x(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_gyro_rate_y(uint8_t port);
 
 /**
- * Get the GPS's raw gyroscope value in z-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw gyroscope value in z-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS port number from 1-21
  * \return The raw gyroscope value in z-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -748,24 +766,25 @@ double gps_get_gyro_rate_y(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_gyro_rate_z(uint8_t port);
 
 /**
- * Get the GPS's raw accelerometer values
+ * Get the GPS's raw accelerometer values.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an GPS
- * EAGAIN - The sensor is still calibrating
  *
- * \param  port
- * 				 The V5 GPS's port number from 1-21
- * \return A struct (gps_accel_s_t) containing values mentioned above.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS's port number from 1-21
+ * \return A struct (`gps_accel_s_t`) containing values mentioned above.
  * If the operation failed, all the
- * structure's members are filled with PROS_ERR_F and errno is set.
- * 
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -784,19 +803,20 @@ double gps_get_gyro_rate_z(uint8_t port);
 gps_accel_s_t gps_get_accel(uint8_t port);
 
 /**
- * Get the GPS's raw accelerometer value in x-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw accelerometer value in x-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS's port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS's port number from 1-21
  * \return The raw accelerometer value in x-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -811,23 +831,24 @@ gps_accel_s_t gps_get_accel(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_accel_x(uint8_t port);
 
 /**
- * Get the GPS's raw accelerometer value in y-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw accelerometer value in y-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS's port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS's port number from 1-21
  * \return The raw accelerometer value in y-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -842,23 +863,24 @@ double gps_get_accel_x(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_accel_y(uint8_t port);
 
 /**
- * Get the GPS's raw accelerometer value in z-axis
- * 
- * This function uses the following values of errno when an error state is
+ * Get the GPS's raw accelerometer value in z-axis.
+ *
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as an GPS
- * EAGAIN - The sensor is still calibrating
- * 
- * \param  port
- * 				 The V5 GPS's port number from 1-21
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a GPS.
+ * - `EAGAIN`: The sensor is still calibrating.
+ *
+ * \param port
+ *        The V5 GPS's port number from 1-21
  * \return The raw accelerometer value in z-axis. If the operation fails, returns
- * PROS_ERR_F and errno is set.
- * 
+ * `PROS_ERR_F` and `errno` is set.
+ *
  * \b Example
  * \code
  * #define GPS_PORT 1
@@ -873,7 +895,7 @@ double gps_get_accel_y(uint8_t port);
  *   }
  * }
  * \endcode
-*/
+ */
 double gps_get_accel_z(uint8_t port);
 
 #ifdef __cplusplus

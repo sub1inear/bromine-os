@@ -44,30 +44,31 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Constructs a new MotorGroup object.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param ports
 	 *        A initializer list of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
-	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
+	 *        A reversed motor will reverse the input or output movement functions and movement related
+	 *        telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::invalid
-	 * 		  Optional parameter for the gearset for the motor.
-	 * 		  Does not explicitly set the motor gearset if it is invalid or not specified
+	 *        Optional parameter for the gearset for the motor.
+	 *        Does not explicitly set the motor gearset if it is invalid or not specified
 	 *
 	 * \param encoder_units = pros::v5::MotorUnits::invalid
-	 * 		  Optional parameter for the encoder units of the motor
-	 * 		  Does not explicitly set the motor units if it is invalid or not specified
+	 *        Optional parameter for the encoder units of the motor
+	 *        Does not explicitly set the motor units if it is invalid or not specified
 	 *
-	 *  \b Example
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
-	 *  MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
+	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
+	 *   MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
+	 *   // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
@@ -77,35 +78,33 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Constructs a new MotorGroup object.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
-	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EDOM - The motor group is empty
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param ports
 	 *        A vector of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
-	 * 		  A reversed motor will reverse the input or output movement functions and movement related
-	 * 		  telemetry in order to produce consistent behavior with non-reversed motors
+	 *        A reversed motor will reverse the input or output movement functions and movement related
+	 *        telemetry in order to produce consistent behavior with non-reversed motors
 	 *
 	 * \param gearset = pros::v5::MotorGears::invalid
-	 * 		  Optional parameter for the gearset for the motor.
-	 * 		  Does not explicitly set the motor gearset if it is invalid or not specified
+	 *        Optional parameter for the gearset for the motor.
+	 *        Does not explicitly set the motor gearset if it is invalid or not specified
 	 *
 	 * \param encoder_units = pros::v5::MotorUnits::invalid
-	 * 		  Optional parameter for the encoder units of the motor
-	 * 		  Does not explicitly set the motor units if it is invalid or not specified
+	 *        Optional parameter for the encoder units of the motor
+	 *        Does not explicitly set the motor units if it is invalid or not specified
 	 *
-	 *  \b Example
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
-	 *  //with both motors using the green gearset and degrees as the encoder units
-	 *  MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *  //Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
+	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
+	 *   // with both motors using the green gearset and degrees as the encoder units
+	 *   MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
+	 *   // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
@@ -115,31 +114,27 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Constructs a new MotorGroup object from an abstract motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
-	 *
-	 * ENODEV - The port cannot be configured as a motor
-	 *
-	 * EDOM - The motor group is empty
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param motor_group
-	 * 		  The abstract motor to turn into a motor group
-	 * 		  Uses motor_group.get_port_all() to get the vector of ports
+	 *        The abstract motor to turn into a motor group.
+	 *        Uses `motor_group.get_port_all()` to get the vector of ports
 	 *
-	 *
-	 *  \b Example
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	MotorGroup first_mg({1, -2}); //Creates a motor on port 1 and a reversed motor on port 2
-	 *  //with both motors using the green gearset and degrees as the encoder units
-	 * 	AbstractMotor& abs_mtr_group = first_mg;
-	 * 	MotorGroup new_mg(abs_mtr_group);
+	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
+	 *   // with both motors using the green gearset and degrees as the encoder units
+	 *   AbstractMotor& abs_mtr_group = first_mg;
+	 *   MotorGroup new_mg(abs_mtr_group);
 	 * }
 	 * \endcode
 	 */
-
 	MotorGroup(AbstractMotor& motor_group);
 
 	/// \name Motor movement functions
@@ -153,16 +148,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * stick for simple opcontrol use. The actual behavior of the motor is
 	 * analogous to use of motor_move()
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param voltage
 	 *        The new voltage from -127 to 127
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -183,23 +179,24 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * This movement is relative to the position of the motor when initialized or
 	 * the position when it was most recently reset with
-	 * pros::Motor::set_zero_position().
+	 * `pros::Motor::set_zero_position()`.
 	 *
 	 * \note This function simply sets the target for the motor, it does not block
 	 * program execution until the movement finishes.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - the motor group has size 0
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group has size 0.
 	 *
 	 * \param position
 	 *        The absolute position to move to in the motor's encoder units
 	 * \param velocity
 	 *        The maximum allowable velocity for the movement in RPM
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -235,18 +232,19 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \note This function simply sets the target for the motor, it does not block
 	 * program execution until the movement finishes.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param position
 	 *        The relative position to move to in the motor's encoder units
 	 * \param velocity
 	 *        The maximum allowable velocity for the movement in RPM
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -275,17 +273,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 * E_MOTOR_GEARSET_6. The velocity is held with PID to ensure consistent
 	 * speed, as opposed to setting the motor's voltage.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param velocity
 	 *        The new velocity from +-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -302,15 +301,16 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the output voltage for the motor group from -12000 to 12000 in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -327,23 +327,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Stops the motor group using the currently configured brake mode.
 	 *
 	 * This function sets motor velocity to zero, which will cause it to act
-	 * according to the set brake mode. If brake mode is set to MOTOR_BRAKE_HOLD,
-	 * this function may behave differently than calling move_absolute(0)
-	 * or motor_move_relative(0).
+	 * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+	 * this function may behave differently than calling `move_absolute(0)`
+	 * or `motor_move_relative(0)`.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *  void autonomous() {
-	 *	Motor motor(1);
+	 * void autonomous() {
+	 *   Motor motor(1);
 	 *   mg.move_voltage(12000);
 	 *   pros::delay(1000); // Move at max voltage for 1 second
 	 *   motor.brake();
@@ -357,22 +357,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * move_relative). This will have no effect if the motor group is not following
 	 * a profiled movement.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param velocity
 	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 * 	 pros::MotorGroup mg ({1,3});
+	 *   pros::MotorGroup mg ({1,3});
 	 *   mg.move_absolute(100, 100);
 	 *   pros::delay(100);
 	 *   mg.modify_profiled_velocity(0); // Stop the motor group early
@@ -385,25 +386,25 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Gets the target position set for a motor in the motor group, with a parameter
 	 * for the motor index.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return The target position in its encoder units or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * \return The target position in its encoder units or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void autonomous() {
 	 *   pros::MotorGroup mg({1,3});
 	 *   mg.move_absolute(100, 100);
-	 * 	// get the target position from motor at index 1. (port 3)
+	 *   // get the target position from motor at index 1. (port 3)
 	 *   std::cout << "Motor Target: " << mg.get_target_position(1);
 	 *   // Prints 100
 	 * }
@@ -414,13 +415,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the target positions set for the motor group
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The Motor group is empty
 	 *
-	 * \return The a vector of the target positions in its encoder units or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return The a vector of the target positions in its encoder units or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -437,17 +439,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the velocity commanded to the motor by the user at the index specified.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
-	 * EDOM - The motor group was empty
 	 *
-	 * \param index Optional parameter.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return The commanded motor velocity from +-100, +-200, or +-600, or
-	 * PROS_ERR if the operation failed, setting errno.
+	 * `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -456,7 +459,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     mg.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 * 		// get the target velocity from motor at index 1. (port 3)
+	 *     // get the target velocity from motor at index 1. (port 3)
 	 *     std::cout << "Motor Velocity: " << mg.get_target_velocity(1);
 	 *     pros::delay(2);
 	 *   }
@@ -468,13 +471,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the velocity commanded to the motor by the user
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - THe motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of the commanded motor velocity from +-100, +-200, or +-600, or
-	 * PROS_ERR if the operation failed, setting errno.
+	 * `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -500,19 +504,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the actual velocity of a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - THe motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor in the motor group
 	 *
-	 * \param index Optional parameter.
-	 * 				The zero indexed index of the motor in the motor group
-	 *
-	 * \return The motor's actual velocity in RPM or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return The motor's actual velocity in RPM or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -520,7 +523,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   while (true) {
 	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
-	 *	   // get the actual velocity from motor at index 1. (port 3)
+	 *     // get the actual velocity from motor at index 1. (port 3)
 	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
 	 *     pros::delay(2);
 	 *   }
@@ -532,14 +535,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the actual velocity of each motor the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - THe motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A vector of the each motor's actual velocity in RPM or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return A vector of the each motor's actual velocity in RPM or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -547,7 +550,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::MotorGroup mg({1,3});
 	 *   while (true) {
 	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
-	 *	   // get the target velocity from motor at index 1. (port 3)
+	 *     // get the target velocity from motor at index 1. (port 3)
 	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
 	 *     pros::delay(2);
 	 *   }
@@ -559,19 +562,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the current drawn by a motor in the motor group in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor in the motor group
 	 *
-	 * \param index Optional parameter.
-	 * 				The zero indexed index of the motor in the motor group
-	 *
-	 * \return The motor's current in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \return The motor's current in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -580,7 +582,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 * 	   //Print the current draw for the motor at index 1. (port 3)
+	 *     // Print the current draw for the motor at index 1. (port 3)
 	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw(1);
 	 *     pros::delay(2);
 	 *   }
@@ -591,15 +593,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the current drawn each motor in the motor group in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 *
-	 * \return A vector with each motor's current in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \return A vector with each motor's current in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -619,19 +620,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the direction of movement for a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
-	 *
-	 * \return 1 for moving in the positive direction, -1 for moving in the
-	 * negative direction, and PROS_ERR if the operation failed, setting errno.
+	 * \return `1` for moving in the positive direction, `-1` for moving in the
+	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -640,7 +640,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *   pros::Controller master (E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 * 	   //Print the motor direction for the motor at index 1. (port 3)
+	 *     // Print the motor direction for the motor at index 1. (port 3)
 	 *     std::cout << "Motor Direction: " << mg.get_direction();
 	 *     pros::delay(2);
 	 *   }
@@ -651,14 +651,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the directions of movement for each motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return 1 for moving in the positive direction, -1 for moving in the
-	 * negative direction, and PROS_ERR if the operation failed, setting errno.
+	 * \return `1` for moving in the positive direction, `-1` for moving in the
+	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -682,20 +682,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 * drawing no electrical power, and an efficiency of 0% means that the motor
 	 * is drawing power but not moving.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
-	 *
-	 * \return The motor's efficiency in percent or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return The motor's efficiency in percent or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -719,14 +717,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * drawing no electrical power, and an efficiency of 0% means that the motor
 	 * is drawing power but not moving.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - THe motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A vector containing each motor's efficiency in percent or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \return A vector containing each motor's efficiency in percent or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -748,16 +746,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_fault_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
-	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return A bitfield containing the motor's faults.
 	 *
@@ -780,12 +777,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * Compare these bitfields to the bitmasks in pros::motor_fault_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * EDOM - The motor group is empty
-	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing the bitfields containing each motor's faults.
 	 *
@@ -808,14 +804,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_flag_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return A bitfield containing the motor's flags.
 	 *
@@ -839,10 +836,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_flag_e_t.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A bitfield containing the motor's flags.
 	 *
@@ -864,17 +862,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the absolute position of a motor in the motor group in its encoder units.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's absolute position in its encoder units or PROS_ERR_F
-	 * if the operation failed, setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's absolute position in its encoder units or `PROS_ERR_F`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -893,13 +892,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the absolute position of each motor in its encoder units.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector of the motor's absolute position in its encoder units or PROS_ERR_F
-	 * if the operation failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector of the motor's absolute position in its encoder units or `PROS_ERR_F`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -919,17 +919,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the power drawn by a motor in the motor group in Watts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's power draw in Watts or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's power draw in Watts or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -948,13 +949,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the power drawn by each motor in the motor group in Watts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector of each motor's power draw in Watts or PROS_ERR_F if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector of each motor's power draw in Watts or `PROS_ERR_F` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -973,22 +975,22 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the raw encoder count of a motor in the motor group at a given timestamp.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param timestamp
 	 *            A pointer to a time in milliseconds for which the encoder count
 	 *            will be returned. If NULL, the timestamp at which the encoder
 	 *            count was read will not be supplied
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return The raw encoder count at the given timestamp or PROS_ERR if the
+	 * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
@@ -1009,16 +1011,17 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the raw encoder count of each motor at a given timestamp.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
 	 *
 	 * \param timestamp
 	 *            A pointer to a time in milliseconds for which the encoder count
 	 *            will be returned. If NULL, the timestamp at which the encoder
 	 *            count was read will not be supplied
 	 *
-	 * \return A vector of each raw encoder count at the given timestamp or PROS_ERR if the
+	 * \return A vector of each raw encoder count at the given timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
@@ -1040,17 +1043,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the temperature of a motor in the motor group in degrees Celsius.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's temperature in degrees Celsius or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's temperature in degrees Celsius or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1069,13 +1073,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the temperature of each motor in the motor group in degrees Celsius.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector of each motor's temperature in degrees Celsius or PROS_ERR_F if the
-	 * operation failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector of each motor's temperature in degrees Celsius or `PROS_ERR_F` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1094,17 +1099,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the torque generated by a motor in the motor group in Newton Meters (Nm).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's torque in Nm or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's torque in Nm or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1123,13 +1129,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the torque generated by each motor in Newton Meters (Nm).
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector containing each motor's torque in Nm or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector containing each motor's torque in Nm or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1148,17 +1155,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the voltage delivered to a motor in the motor group in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's voltage in mV or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1177,13 +1185,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the voltage delivered to each motor in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector of each motor's voltage in mV or PROS_ERR_F if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector of each motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1203,18 +1212,19 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Checks if a motor in the motor group is drawing over its current limit.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return 1 if the motor's current limit is being exceeded and 0 if the
-	 * current limit is not exceeded, or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return `1` if the motor's current limit is being exceeded and `0` if the
+	 * current limit is not exceeded, or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1233,13 +1243,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Checks if each motor in the motor group is drawing over its current limit.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing the following for each motor: 1 if the motor's current limit is being exceeded and 0 if
-	 * the current limit is not exceeded, or PROS_ERR if the operation failed, setting errno.
+	 * the current limit is not exceeded, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1259,17 +1270,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the temperature limit flag for a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return 1 if the temperature limit is exceeded and 0 if the temperature is
-	 * below the limit, or PROS_ERR if the operation failed, setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
+	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1288,13 +1300,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector with the temperature limit flag for each motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return 1 if the temperature limit is exceeded and 0 if the temperature is
-	 * below the limit, or PROS_ERR if the operation failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
+	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1320,17 +1333,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the brake mode that was set for a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorBrake, according to what was set for the
-	 * motor, or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
+	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1345,13 +1359,14 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector with the brake mode that was set for each motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorBrake for each motor in the motor group, according to what was set for the
-	 * motor, or E_MOTOR_BRAKE_INVALID if the operation failed, setting errno.
+	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1369,17 +1384,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * The default value is 2500 mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's current limit in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's current limit in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1399,13 +1415,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * The default value is 2500 mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
-	 * \return A vector of each motor's current limit in mA or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return A vector of each motor's current limit in mA or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1423,14 +1440,15 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the encoder units that were set for a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorUnits according to what is set for the
 	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
@@ -1448,10 +1466,11 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the encoder units that were set for each motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with the following for each motor, One of MotorUnits according to what is set for the
 	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
@@ -1469,14 +1488,15 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the gearset that was set for a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 *\param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorGears according to what is set for the motor,
 	 * or pros::MotorGears::invalid if the operation failed.
@@ -1493,11 +1513,11 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the gearset that was set for each motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
 	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorGears according to what is set for the motor,
 	 * or pros::MotorGears::invalid if the operation failed for each motor.
@@ -1526,17 +1546,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Default value is 0V, which means that there is no software limitation
 	 * imposed on the voltage.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 *\param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return The motor's voltage limit in V or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1554,13 +1575,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Default value is 0V, which means that there is no software limitation
 	 * imposed on the voltage.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The Motor group is empty
 	 *
-	 * \return The motor's voltage limit in V or PROS_ERR if the operation failed,
-	 * setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 *
+	 * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1575,17 +1597,17 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the operation direction of a motor in the motor group as set by the user.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 *\param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the motor has been reversed and 0 if the motor was not
-	 * reversed, or PROS_ERR if the operation failed, setting errno.
+	 * \return `1` if the motor has been reversed and `0` if the motor was not
+	 * reversed, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1600,12 +1622,13 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the operation direction of each motor in the motor group as set by the user.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EDOM - The motor group is empty
+	 *
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing the following for each motor: 1 if the motor has been reversed and 0 if the motor was
-	 * not reversed, or PROS_ERR if the operation failed, setting errno.
+	 * not reversed, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1621,14 +1644,15 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the type of a motor in the motor group.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 *\param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorType according to the type of the motor,
 	 * or pros::MotorType::invalid if the operation failed.
@@ -1645,10 +1669,11 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets a vector of the type of each motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorType according to the type of the motor,
 	 * or pros::MotorType::invalid if the operation failed for each motor.
@@ -1667,21 +1692,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorBrake to a motor in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1697,21 +1722,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorBrake to a motor in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1727,17 +1752,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorBrake all the motors in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1753,17 +1778,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorBrake to a motor in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1778,21 +1803,21 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the current limit for one motor in the motor group in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1813,16 +1838,17 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the current limit for every motor in the motor group in mA.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group was empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1844,19 +1870,20 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorUnits for one motor in the motor group's motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param units
 	 *        The new motor encoder units
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1872,19 +1899,20 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorUnits for one motor in the motor group's motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param units
 	 *        The new motor encoder units
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1900,16 +1928,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorUnits for every motor in the motor group's motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param units
 	 *        The new motor encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1925,16 +1954,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of MotorUnits for every motor in the motor group's motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param units
 	 *        The new motor encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1951,23 +1981,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * E2BIG - The size of the vector mismatches the number of motors in the motor group
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `E2BIG`: The size of the vector mismatches the number of motors in the motor group.
 	 *
 	 * \note If there are more motors than gearsets passed in,
-	 * 	only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
-	 *  If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
-	 *  where m is the number of motors. In either case, errno will be set to E2BIG, but the operation still occurs
-	 *
+	 * only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
+	 * If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
+	 * where m is the number of motors. In either case, `errno` will be set to `E2BIG`, but the operation still occurs
 	 *
 	 * \param gearsets
 	 *        A vector containing the new gearsets of the motors
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1983,20 +2013,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param gearset
 	 *        The new gearset of the motor
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2013,22 +2044,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets the gear cartridge (red, green, blue) for each motor in the motor group by taking in a vector of the
 	 * cartridges. Usable with the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * E2BIG - The size of the vector mismatches the number of motors in the motor group
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `E2BIG`: The size of the vector mismatches the number of motors in the motor group.
 	 *
 	 * \note If there are more motors than gearsets passed in,
-	 * 	only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
-	 *  If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
-	 *  where m is the number of motors. In either case, errno will be set to E2BIG, but the operation still occurs
+	 * only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
+	 * If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
+	 * where m is the number of motors. In either case, `errno` will be set to `E2BIG`, but the operation still occurs
 	 *
 	 * \param gearsets
 	 *        A vector containing the new gearsets of the motors
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2045,20 +2077,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param gearset
 	 *        The new gearset of the motor
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2074,16 +2107,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param gearset
 	 *        The new gearset of the motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2099,16 +2133,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * Sets one of the gear cartridge (red, green, blue) for every motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param gearset
 	 *        The new gearset of the motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2126,29 +2161,30 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * This will invert its movements and the values returned for its position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param reverse
 	 *        True reverses the motor, false is default
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
 	 *   pros::MotorGroup mg({1,3});
-	 * 		//reverse the motor at index 1 (port 3)
+	 *   // reverse the motor at index 1 (port 3)
 	 *   mg.set_reversed(true, 1);
 	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
-	 * pros::delay(100);
-	 * 	// unreverse the motor at index 1 (port 3)
+	 *   pros::delay(100);
+	 *   // unreverse the motor at index 1 (port 3)
 	 *   mg.set_reversed(false, 1);
 	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
 	 * }
@@ -2160,15 +2196,16 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * This will invert its movements and the values returned for its position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EDOM - The motor group is empty
+	 *
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param reverse
 	 *        True reverses the motor, false is default
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2184,20 +2221,21 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the voltage limit for a motor in the motor group in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
-	 * 	\param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2219,16 +2257,17 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the voltage limit for every motor in the motor group in millivolts.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param limit
 	 *        The new voltage limit in Volts
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2253,19 +2292,20 @@ class MotorGroup : public virtual AbstractMotor {
 	 * This will be the future reference point for the motor's "absolute"
 	 * position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
-	 * \param index Optional parameter, 0 by default.
-	 * 		  The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2287,16 +2327,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * This will be the future reference point for the motor's "absolute"
 	 * position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2316,17 +2357,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the "absolute" zero position of a motor in the motor group to its current position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
-	 * EDOM - The motor group is empty
-	 * EOVERFLOW - The index is greater than or equal to MotorGroup::size()
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 		The zero indexed index of the motor in the motor group
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2347,12 +2389,13 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Sets the "absolute" zero position of every motor in the motor group to its current position.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port cannot be configured as a motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -2377,8 +2420,8 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the port of a motor in the motor group via index
 	 *
-	 * \param index Optional parameter, 0 by default.
-	 * 				The zero indexed index of the motor in the motor group
+	 * \param index
+	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return The port of the motor at the specified index.
 	 * The return value is negative if the corresponding motor is reversed

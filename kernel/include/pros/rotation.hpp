@@ -37,19 +37,22 @@ class Rotation : public Device {
 
 	public:
 	/**
-	 * Constructs a new Rotation Sensor object
+	 * Constructs a new Rotation Sensor object.
 	 *
-	 * ENXIO - The given value is not within the range of V5 ports |1-21|.
-	 * ENODEV - The port cannot be configured as a Rotation Sensor
+	 * This function uses the following values of `errno` when an error state is
+	 * reached:
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports |1-21|.
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
 	 * \param port
 	 *        The V5 port number from 1 to 21, or from -21 to -1 for reversed Rotation Sensors.
 	 *
-	 * 	\b Example
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Rotation rotation_sensor(1); //Creates a Rotation Sensor on port 1
-	 *   pros::Rotation reversed_rotation_sensor(-2); //Creates a reversed Rotation Sensor on port 2
+	 *   pros::Rotation rotation_sensor(1); // Creates a Rotation Sensor on port 1
+	 *   pros::Rotation reversed_rotation_sensor(-2); // Creates a reversed Rotation Sensor on port 2
 	 * }
 	 * \endcode
 	 */
@@ -59,27 +62,28 @@ class Rotation : public Device {
 
 
 	/**
-	 * Reset the Rotation Sensor
+	 * Reset the Rotation Sensor.
 	 *
 	 * Reset the current absolute position to be the same as the
 	 * Rotation Sensor angle.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Rotation rotation_sensor(1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *   pros::Controller master(E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
-	 * 	     rotation_sensor.reset();
+	 *       rotation_sensor.reset();
 	 *     }
 	 *     pros::delay(20);
 	 *   }
@@ -100,16 +104,18 @@ class Rotation : public Device {
 	 * sensor's values any faster. However, it will guarantee that the data is as
 	 * recent as possible.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \param rate The data refresh interval in milliseconds
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \param rate
+	 *        The data refresh interval in milliseconds
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void initialize() {
 	 *   pros::Rotation rotation_sensor(1);
@@ -120,26 +126,27 @@ class Rotation : public Device {
 	virtual std::int32_t set_data_rate(std::uint32_t rate) const;
 
 	/**
-	 * Set the Rotation Sensor position reading to a desired rotation value
+	 * Set the Rotation Sensor position reading to a desired rotation value.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
+	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
 	 * \param position
-	 * 		  The position in terms of ticks
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 *        The position in terms of ticks
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
-	 *  \b Example
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Rotation rotation_sensor(1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *   pros::Controller master(E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
-	 * 	     rotation_sensor.set_position(600);
+	 *       rotation_sensor.set_position(600);
 	 *     }
 	 *     pros::delay(20);
 	 *   }
@@ -149,24 +156,25 @@ class Rotation : public Device {
 	virtual std::int32_t set_position(std::int32_t position) const;
 
 	/**
-	 * Reset the Rotation Sensor position to 0
+	 * Reset the Rotation Sensor position to 0.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Rotation rotation_sensor(1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *   pros::Controller master(E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
-	 * 	     rotation_sensor.reset_position();
+	 *       rotation_sensor.reset_position();
 	 *     }
 	 *     pros::delay(20);
 	 *   }
@@ -177,33 +185,34 @@ class Rotation : public Device {
 
 	/**
 	 * Gets all rotation sensors.
-	 * 
+	 *
 	 * \return A vector of Rotation sensor objects.
 	 *
 	 * \b Example
- 	 * \code
+	 * \code
 	 * void opcontrol() {
 	 *   std::vector<Rotation> rotation_all = pros::Rotation::get_all_devices();  // All rotation sensors that are connected
 	 * }
- 	 * \endcode
+	 * \endcode
 	 */
 	static std::vector<Rotation> get_all_devices();
 
 	/**
-	 * Get the Rotation Sensor's current position in centidegrees
+	 * Get the Rotation Sensor's current position in centidegrees.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return The position value or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return The position value or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Rotation rotation_sensor(1);
+	 *   pros::Rotation rotation_sensor(1);
 	 *   while (true) {
 	 *     printf("Position: %d Ticks \n", rotation_sensor.get_position());
 	 *     delay(20);
@@ -214,20 +223,21 @@ class Rotation : public Device {
 	virtual std::int32_t get_position() const;
 
 	/**
-	 * Get the Rotation Sensor's current velocity in centidegrees per second
+	 * Get the Rotation Sensor's current velocity in centidegrees per second.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return The velocity value or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return The velocity value or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Rotation rotation_sensor(1);
+	 *   pros::Rotation rotation_sensor(1);
 	 *   while (true) {
 	 *     printf("Velocity: %d centidegrees per second \n", rotation_sensor.get_velocity());
 	 *     delay(20);
@@ -238,20 +248,21 @@ class Rotation : public Device {
 	virtual std::int32_t get_velocity() const;
 
 	/**
-	 * Get the Rotation Sensor's current position in centidegrees
+	 * Get the Rotation Sensor's current position in centidegrees.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return The angle value or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return The angle value or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Rotation rotation_sensor(1);
+	 *   pros::Rotation rotation_sensor(1);
 	 *   while (true) {
 	 *     printf("Angle: %d centidegrees \n", rotation_sensor.get_angle());
 	 *     delay(20);
@@ -262,28 +273,29 @@ class Rotation : public Device {
 	virtual std::int32_t get_angle() const;
 
 	/**
-	 * Set the Rotation Sensor's direction reversed flag
+	 * Set the Rotation Sensor's direction reversed flag.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \param  value
-	 * 				 Determines if the direction of the rotational sensor is
-	 * 				 reversed or not.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \param value
+	 *        Determines if the direction of the rotational sensor is
+	 *        reversed or not.
 	 *
-	 *  \b Example
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Rotation rotation_sensor(1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *   pros::Controller master(E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
-	 * 	     rotation_sensor.set_reversed(true); // Reverses the Rotation Sensor
+	 *       rotation_sensor.set_reversed(true); // Reverses the Rotation Sensor
 	 *     }
 	 *     pros::delay(20);
 	 *   }
@@ -295,22 +307,23 @@ class Rotation : public Device {
 	/**
 	 * Reverse the Rotation Sensor's direction.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
 	 *   pros::Rotation rotation_sensor(1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *   pros::Controller master(E_CONTROLLER_MASTER);
 	 *   while (true) {
 	 *     if(master.get_digital(E_CONTROLLER_DIGITAL_X)) {
-	 * 	     rotation_sensor.reverse();
+	 *       rotation_sensor.reverse();
 	 *     }
 	 *     pros::delay(20);
 	 *   }
@@ -320,20 +333,21 @@ class Rotation : public Device {
 	virtual std::int32_t reverse() const;
 
 	/**
-	 * Get the Rotation Sensor's reversed flag
+	 * Get the Rotation Sensor's reversed flag.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of V5 ports (1-21).
-	 * ENODEV - The port cannot be configured as an Rotation Sensor
 	 *
-	 * \return Reversed value or PROS_ERR if the operation failed, setting
-	 * errno.
+	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+	 * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
 	 *
-	 *  \b Example
+	 * \return Reversed value or `PROS_ERR` if the operation failed, setting
+	 * `errno`.
+	 *
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::Rotation rotation_sensor(1);
+	 *   pros::Rotation rotation_sensor(1);
 	 *   while (true) {
 	 *     printf("Reversed: %d \n", rotation_sensor.get_reversed());
 	 *     delay(20);
@@ -344,22 +358,22 @@ class Rotation : public Device {
 	virtual std::int32_t get_reversed() const;
 
 	/**
-	 * This is the overload for the << operator for printing to streams
+	 * This is the overload for the `<<` operator for printing to streams.
 	 *
-	 * Prints in format(this below is all in one line with no new line):
-	 * Rotation [port: rotation._port, position: (rotation position), velocity: (rotation velocity),
-	 * angle: (rotation angle), reversed: (reversed boolean)]
+	 * Prints in the following format (all on one line, with no new line):
+	 *
+	 * `Rotation [port: rotation._port, position: (rotation position), velocity: (rotation velocity), angle: (rotation angle), reversed: (reversed boolean)]`
 	 *
 	 * \b Example
 	 * \code
 	 * #define ROTATION_PORT 1
 	 *
 	 * void opcontrol() {
-	 * 	pros::Rotation rotation_sensor(1);
-	 *  while(true) {
-	 *		std::cout << rotation_sensor << std::endl;
-	 *  	pros::delay(20);
-	 *  }
+	 *   pros::Rotation rotation_sensor(1);
+	 *   while(true) {
+	 *     std::cout << rotation_sensor << std::endl;
+	 *     pros::delay(20);
+	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -370,15 +384,15 @@ class Rotation : public Device {
 
 namespace literals {
 /**
- * Constructs a Rotation sensor from a literal ending in _rot
+ * Constructs a Rotation sensor from a literal ending in `_rot`.
  *
- * \return a pros::Rotation for the corresponding port
+ * \return A `pros::Rotation` for the corresponding port.
  *
  * \b Example
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *	pros::Rotation rotation = 2_rot; //Makes an Motor object on port 2
+ *   pros::Rotation rotation = 2_rot; // Makes a Rotation object on port 2
  * }
  * \endcode
  */

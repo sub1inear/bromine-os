@@ -71,26 +71,27 @@ namespace c {
 
 /**
  * Initializes a link on a radio port, with an indicated type. There might be a
- * 1 to 2 second delay from when this function is called to when the link is initializes.
+ * 1 to 2 second delay from when this function is called to when the link is initialized.
  * PROS currently only supports the use of one radio per brain.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param link_id
- *      Unique link ID in the form of a string, needs to be different from other links in
- *      the area.
+ *        Unique link ID in the form of a string, needs to be different from other links in
+ *        the area.
  * \param type
- *      Indicates whether the radio link on the brain is a transmitter or receiver,
- *      with the transmitter having double the transmitting bandwidth as the receiving
- *      end (1040 bytes/s vs 520 bytes/s).
+ *        Indicates whether the radio link on the brain is a transmitter or receiver,
+ *        with the transmitter having double the transmitting bandwidth as the receiving
+ *        end (1040 bytes/s vs 520 bytes/s).
  *
- * \return PROS_ERR if initialization fails, 1 if the initialization succeeds.
+ * \return `PROS_ERR` if initialization fails, `1` if the initialization succeeds.
  *
  * \b Example
  * \code
@@ -107,26 +108,27 @@ uint32_t link_init(uint8_t port, const char* link_id, link_type_e_t type);
 /**
  * Initializes a link on a radio port, with an indicated type and the ability for
  * vexlink to override the controller radio. There might be a 1 to 2 second delay
- * from when this function is called to when the link is initializes.
+ * from when this function is called to when the link is initialized.
  * PROS currently only supports the use of one radio per brain.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param link_id
- *      Unique link ID in the form of a string, needs to be different from other links in
- *      the area.
+ *        Unique link ID in the form of a string, needs to be different from other links in
+ *        the area.
  * \param type
- *      Indicates whether the radio link on the brain is a transmitter or receiver,
- *      with the transmitter having double the transmitting bandwidth as the receiving
- *      end (1040 bytes/s vs 520 bytes/s).
+ *        Indicates whether the radio link on the brain is a transmitter or receiver,
+ *        with the transmitter having double the transmitting bandwidth as the receiving
+ *        end (1040 bytes/s vs 520 bytes/s).
  *
- * \return PROS_ERR if initialization fails, 1 if the initialization succeeds.
+ * \return `PROS_ERR` if initialization fails, `1` if the initialization succeeds.
  *
  * \b Example
  * \code
@@ -144,14 +146,15 @@ uint32_t link_init_override(uint8_t port, const char* link_id, link_type_e_t typ
 /**
  * Checks if a radio link on a port is active or not.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  *
  * \return If a radio is connected to a port and it's connected to a link.
  *
@@ -164,7 +167,7 @@ uint32_t link_init_override(uint8_t port, const char* link_id, link_type_e_t typ
  *     if (link_connected(LINK_TRANSMITTER_PORT)) {
  *       screen_print(TEXT_MEDIUM, 1, "Link connected!");
  *     }
- *   delay(20);
+ *     delay(20);
  *   }
  * }
  * \endcode
@@ -172,18 +175,19 @@ uint32_t link_init_override(uint8_t port, const char* link_id, link_type_e_t typ
 bool link_connected(uint8_t port);
 
 /**
- * Returns the bytes of data available to be read
+ * Returns the bytes of data available to be read.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  *
- * \return PROS_ERR if port is not a link/radio, else the bytes available to be
+ * \return `PROS_ERR` if port is not a link/radio, else the bytes available to be
  * read by the user.
  *
  * \b Example
@@ -204,16 +208,17 @@ uint32_t link_raw_receivable_size(uint8_t port);
 /**
  * Returns the bytes of data available in transmission buffer.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  *
- * \return PROS_ERR if port is not a link/radio,
+ * \return `PROS_ERR` if port is not a link/radio,
  *
  * \b Example
  * \code
@@ -233,23 +238,24 @@ uint32_t link_raw_transmittable_size(uint8_t port);
 /**
  * Send raw serial data through vexlink.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
- * EBUSY - The transmitter buffer is still busy with a previous transmission, and there is no
- * room in the FIFO buffer (queue) to transmit the data.
- * EINVAL - The data given is NULL
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
+ *   there is no room in the FIFO buffer (queue) to transmit the data.
+ * - `EINVAL`: The data given is `NULL`.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param data
- *      Buffer with data to send
+ *        Buffer with data to send
  * \param data_size
- *      Bytes of data to be read to the destination buffer
+ *        Bytes of data to be read to the destination buffer
  *
- * \return PROS_ERR if port is not a link, and the successfully transmitted
+ * \return `PROS_ERR` if port is not a link, and the successfully transmitted
  * data size if it succeeded.
  *
  * \b Example
@@ -270,22 +276,23 @@ uint32_t link_transmit_raw(uint8_t port, void* data, uint16_t data_size);
 /**
  * Receive raw serial data through vexlink.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
- * EINVAL - The destination given is NULL, or the size given is larger than the FIFO buffer
- * or destination buffer.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
+ *   FIFO buffer or destination buffer.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param dest
- *      Destination buffer to read data to
+ *        Destination buffer to read data to
  * \param data_size
- *      Bytes of data to be read to the destination buffer
+ *        Bytes of data to be read to the destination buffer
  *
- * \return PROS_ERR if port is not a link, and the successfully received
+ * \return `PROS_ERR` if port is not a link, and the successfully received
  * data size if it succeeded.
  *
  * \b Example
@@ -307,23 +314,24 @@ uint32_t link_receive_raw(uint8_t port, void* dest, uint16_t data_size);
 /**
  * Send packeted message through vexlink, with a checksum and start byte.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
- * EBUSY - The transmitter buffer is still busy with a previous transmission, and there is no
- * room in the FIFO buffer (queue) to transmit the data.
- * EINVAL - The data given is NULL
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
+ *   there is no room in the FIFO buffer (queue) to transmit the data.
+ * - `EINVAL`: The data given is `NULL`.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param data
- *      Buffer with data to send
+ *        Buffer with data to send
  * \param data_size
- *      Bytes of data to be read to the destination buffer
+ *        Bytes of data to be read to the destination buffer
  *
- * \return PROS_ERR if port is not a link, and the successfully transmitted
+ * \return `PROS_ERR` if port is not a link, and the successfully transmitted
  * data size if it succeeded.
  *
  * \b Example
@@ -344,23 +352,24 @@ uint32_t link_transmit(uint8_t port, void* data, uint16_t data_size);
 /**
  * Receive packeted message through vexlink, with a checksum and start byte.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
- * EINVAL - The destination given is NULL, or the size given is larger than the FIFO buffer
- * or destination buffer.
- * EBADMSG - Protocol error related to start byte, data size, or checksum.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
+ *   FIFO buffer or destination buffer.
+ * - `EBADMSG`: Protocol error related to start byte, data size, or checksum.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  * \param dest
- *      Destination buffer to read data to
+ *        Destination buffer to read data to
  * \param data_size
- *      Bytes of data to be read to the destination buffer
+ *        Bytes of data to be read to the destination buffer
  *
- * \return PROS_ERR if port is not a link or protocol error, and the successfully
+ * \return `PROS_ERR` if port is not a link or protocol error, and the successfully
  * transmitted data size if it succeeded.
  *
  * \b Example
@@ -382,16 +391,17 @@ uint32_t link_receive(uint8_t port, void* dest, uint16_t data_size);
 /**
  * Clear the receive buffer of the link, and discarding the data.
  *
- * \note This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a radio.
- * ENXIO - The sensor is still calibrating, or no link is connected via the radio.
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a radio.
+ * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
- *      The port of the radio for the intended link.
+ *        The port of the radio for the intended link.
  *
- * \return PROS_ERR if port is not a link, and the successfully received
+ * \return `PROS_ERR` if port is not a link, and the successfully received
  * data size if it succeeded.
  *
  * \b Example

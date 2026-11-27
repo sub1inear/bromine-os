@@ -77,8 +77,8 @@ typedef enum aivision_mode_type {
 
 /**
  * \struct aivision_color_s_t
- * This structure contains the parameters used by the AI Vision Sensor to define a color. hue_range and saturation_range
- * are ranges for hue and saturation that are acceptable.
+ * This structure contains the parameters used by the AI Vision Sensor to define a color. `hue_range` and
+ * `saturation_range` are ranges for hue and saturation that are acceptable.
  * For example, if a large hue range is specified for a blue color, colors that are more magenta or teal may be detected
  * as "blue".
  */
@@ -157,12 +157,12 @@ typedef struct __attribute__((packed)) aivision_object_element_s {
 } aivision_object_element_s_t;
 /**
  * \struct aivision_object_s_t
- * This structure contains one of aivision_detected_type_e_t, stored in type
+ * This structure contains one of `aivision_detected_type_e_t`, stored in `type`.
  *
- * If the object is a color, id stores the color's id
- * If the object is an April Tag, id stores the tag's id
- * If the object is an AI model element, id stores the element id as per
- * https://api.vex.com/v5/home/cpp/AiVision/AiObjdesc.html
+ * - If the object is a color, `id` stores the color's id.
+ * - If the object is an April Tag, `id` stores the tag's id.
+ * - If the object is an AI model element, `id` stores the element id as per
+ *   https://api.vex.com/v5/home/cpp/AiVision/AiObjdesc.html
  */
 typedef struct __attribute__((packed)) aivision_object_s {
 	uint8_t id;    // object id
@@ -188,15 +188,16 @@ namespace c {
 /**
  * Resets the AI Vision sensor to the initial state.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
  *
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -210,16 +211,17 @@ int32_t aivision_reset(uint8_t port);
 
 /**
  * Returns a bitfield of the types of objects the AI vision sensor is currently searching for,
- * as per aivision_mode_type_e_t.
+ * as per `aivision_mode_type_e_t`.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \return the bitfield if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return The bitfield if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
@@ -232,73 +234,76 @@ int32_t aivision_reset(uint8_t port);
 int32_t aivision_get_enabled_detection_types(uint8_t port);
 
 /**
- * Modifies the types of objects the AI vision sensor is currently searching for, as per aivision_mode_type_e_t.
+ * Modifies the types of objects the AI vision sensor is currently searching for, as per `aivision_mode_type_e_t`.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \b Example
- * aivision_set_enabled_detection_types(1, 0b010, 0b101) would disable the detection of tags and objects,
+ * `aivision_set_enabled_detection_types(1, 0b010, 0b101)` would disable the detection of tags and objects,
  * and leave the setting of colors alone.
  *
  * \param port The V5 port number from 1-21
- * \param bits the bits to set
- * \param bitmask the bitmask to apply
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \param bits The bits to set
+ * \param bitmask The bitmask to apply
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_enabled_detection_types(uint8_t port, uint8_t bits, uint8_t bitmask);
 
 /**
- * Enable detecting these types of objects, a bitmask as per aivision_mode_type_e_t.
+ * Enable detecting these types of objects, a bitmask as per `aivision_mode_type_e_t`.
  * Enabling any given type of object will not disable the detection of other objects.
  * This must be done explicitly.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \b Example
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
  *   // start or continue looking for AI model objects
- * 	 aivision_enable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
+ *   aivision_enable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
  * }
  * \endcode
  *
  * \param port The V5 port number from 1-21
  * \param types_mask The types to enable
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_enable_detection_types(uint8_t port, uint8_t types_mask);
 
 /**
- * Disable detecting these types of objects, a bitmask as per aivision_mode_type_e_t.
+ * Disable detecting these types of objects, a bitmask as per `aivision_mode_type_e_t`.
  * Disabling any given type of object will not affect the detection of other objects.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \b Example
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
  *   // stop looking for AI model objects (competition elements, for example)
- * 	 aivision_disable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
+ *   aivision_disable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
  * }
  * \endcode
  *
  * \param port The V5 port number from 1-21
  * \param types_mask The types to disable
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_disable_detection_types(uint8_t port, uint8_t types_mask);
 
@@ -306,15 +311,16 @@ int32_t aivision_disable_detection_types(uint8_t port, uint8_t types_mask);
  * Sets the april tag family to detect. Use this function will override the enabled apriltag
  * detection family.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param family the tag family to configure the AI Vision sensor to detect
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \param family The tag family to configure the AI Vision sensor to detect
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_tag_family_override(uint8_t port, aivision_tag_family_e_t family);
 
@@ -322,15 +328,16 @@ int32_t aivision_set_tag_family_override(uint8_t port, aivision_tag_family_e_t f
  * Sets the april tag family to detect. Use this function will allow multiple apriltags
  * to be detected.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param family the tag family to configure the AI Vision sensor to detect
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno.
+ * \param family The tag family to configure the AI Vision sensor to detect
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_tag_family(uint8_t port, aivision_tag_family_e_t family);
 
@@ -339,15 +346,16 @@ int32_t aivision_set_tag_family(uint8_t port, aivision_tag_family_e_t family);
  * The color detection type must be separately enabled.
  * If a color with the same ID already is stored in the sensor, it will be overwritten.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param color the color to configure the AI Vision sensor to detect
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \param color The color to configure the AI Vision sensor to detect
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_color(uint8_t port, const aivision_color_s_t* color);
 
@@ -356,15 +364,16 @@ int32_t aivision_set_color(uint8_t port, const aivision_color_s_t* color);
  * If you attempt to get a color configuration that has not been previously used, the
  * behavior is not defined.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param id the id of color from 1-7
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \param id The id of color from 1-7
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 aivision_color_s_t aivision_get_color(uint8_t port, uint32_t id);
 
@@ -372,122 +381,131 @@ aivision_color_s_t aivision_get_color(uint8_t port, uint32_t id);
  * Get a class name that the AI vision sensor has stored.
  * The AI Vision sensor may not correctly report classnames for the first several hundred milliseconds
  * of being plugged in.
- * By passing in -1 for the id, the function will return the number of class names the AI vision sensor reports.
- * For other values of id, the function return value is undefined
+ * By passing in `-1` for the id, the function will return the number of class names the AI vision sensor reports.
+ * For other values of id, the function return value is undefined.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param id the id of the class name from 0-(AIVISION_MAX_CLASSNAME_COUNT - 1)
- * \param class_name a string of length >=20 to store the classname.
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \param id The id of the class name from 0-(`AIVISION_MAX_CLASSNAME_COUNT` - 1)
+ * \param class_name A string of length >=20 to store the classname.
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_get_class_name(uint8_t port, int32_t id, uint8_t* class_name);
 
 /**
  * Enable or disable the bounding box overlay the AI Vision sensor outputs on the USB port.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \param enabled if the overlay is enabled or disabled
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \param enabled If the overlay is enabled or disabled
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_usb_bounding_box_overlay(uint8_t port, bool enabled);
 
 /**
  * Runs auto white balance to adjust to different lighting conditions.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_start_awb(uint8_t port);
 
 /**
  * Get a code that the AI vision sensor has stored.
  *
- *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
  * \param id The id from 1-5
- * \return the code, or a struct with an invalid ID if the operation failed, setting errno
+ * \return The code, or a struct with an invalid ID if the operation failed, setting `errno`.
  */
 aivision_code_s_t aivision_get_code(uint8_t port, uint32_t id);
 
 /**
  * Set a code that the AI vision sensor will detect for.
- * The id of the code is stored in the aivision_code_s_t struct. If there is already a code
+ * The id of the code is stored in the `aivision_code_s_t` struct. If there is already a code
  * stored in the AI vision sensor with the id, this function will overwrite.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
  * \param wcode The code to set
- * \return PROS_SUCCESS if the operation was successful or PROS_ERR if the operation
- * failed, setting errno
+ * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  */
 int32_t aivision_set_code(uint8_t port, const aivision_code_s_t* wcode);
 
 /**
  * Get the current number of objects detected by the AI vision sensor.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \return the number of objects if the operation was successful or PROS_ERR if the operation failed, setting errno
+ * \return The number of objects if the operation was successful or `PROS_ERR` if the
+ * operation failed, setting `errno`.
  */
 int32_t aivision_get_object_count(uint8_t port);
 
 /**
- * Get the detected object at a given object index; there are aivision_get_object_count objects and the index starts
+ * Get the detected object at a given object index; there are `aivision_get_object_count` objects and the index starts
  * from 0.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
  *
- * @param port The V5 port number from 1-21
- * @param object_index the object index
- * @return the detected object if the operation was successful or an invalid object type if the operation failed,
- * setting errno
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
+ *
+ * \param port The V5 port number from 1-21
+ * \param object_index The object index
+ * \return The detected object if the operation was successful or an invalid object type if the operation failed,
+ * setting `errno`.
  */
 aivision_object_s_t aivision_get_object(uint8_t port, uint32_t object_index);
 
 /**
  * Get the current reported temperature of the AI Vision sensor in degrees Celsius.
  *
- * This function uses the following values of errno when an error state is
+ * This function uses the following values of `errno` when an error state is
  * reached:
- * ENXIO - The given value is not within the range of V5 ports (1-21).
- * ENODEV - The port cannot be configured as a vision sensor
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
  *
  * \param port The V5 port number from 1-21
- * \return the temperature if the operation was successful or PROS_ERR_F if the operation failed, setting errno
+ * \return The temperature if the operation was successful or `PROS_ERR_F` if the
+ * operation failed, setting `errno`.
  */
 double aivision_get_temperature(uint8_t port);
 

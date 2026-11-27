@@ -53,10 +53,11 @@ class Port {
 	/**
 	 * Configures an ADI port to act as a given sensor type.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -83,16 +84,17 @@ class Port {
 	/**
 	 * Configures an ADI port on an adi expander to act as a given sensor type.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the ADI port number
-	 * 		  (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param type
-	 * 		  The configuration type for the port
+	 *        The configuration type for the port
 	 *
 	 * \b Example
 	 * \code
@@ -148,8 +150,8 @@ class Port {
 	 * \param type
 	 *        The configuration type for the port
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -174,8 +176,8 @@ class Port {
 	 * \param value
 	 *        The value to set the ADI port to
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -204,11 +206,11 @@ class Port {
 	 * void initialize() {
 	 *   pros::adi::AnalogIn sensor (DIGITAL_SENSOR_PORT);
 	 *
-	 * 	 // Getting values from the tuple using std::get<index>
-	 * 	 int sensorSmartPort = std::get<0>(sensor.get_port()); // First value
+	 *   // Getting values from the tuple using std::get<index>
+	 *   int sensorSmartPort = std::get<0>(sensor.get_port()); // First value
 	 *   int sensorAdiPort = std::get<1>(sensor.get_port()); // Second value
 	 *
-	 * 	 // Prints the first and second value from the port tuple (The Adi Port. The first value is the Smart Port)
+	 *   // Prints the first and second value from the port tuple (The Adi Port. The first value is the Smart Port)
 	 *   printf("Sensor Smart Port: %d\n", sensorSmartPort);
 	 *   printf("Sensor Adi Port: %d\n", sensorAdiPort);
 	 * }
@@ -231,10 +233,11 @@ class AnalogIn : protected Port {
 	/**
 	 * Configures an ADI port to act as an Analog Input.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -256,14 +259,15 @@ class AnalogIn : protected Port {
 	/**
 	 * Configures an ADI port to act as an Analog Input.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 * 		  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
 	 * \b Example
 	 * \code
@@ -299,9 +303,10 @@ class AnalogIn : protected Port {
 	 * \note The ADI currently returns data at 10ms intervals, in contrast to the
 	 * calibrate function’s 1ms sample rate.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as an analog input
+	 *
+	 * - `ENODEV`: The port is not configured as an analog input.
 	 *
 	 * \return The average sensor value computed by this function
 	 *
@@ -327,9 +332,10 @@ class AnalogIn : protected Port {
 	 * round-off error can accumulate causing drift over time. Use
 	 * pros::adi::AnalogIn::get_value_calibrated_HR() instead.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as an analog input
+	 *
+	 * - `ENODEV`: The port is not configured as an analog input.
 	 *
 	 * \return The difference of the sensor value from its calibrated default from
 	 * -4095 to 4095
@@ -361,9 +367,10 @@ class AnalogIn : protected Port {
 	 * between two values when integrated over time is trivial. Think of the value
 	 * as the true value times 16.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as an analog input
+	 *
+	 * - `ENODEV`: The port is not configured as an analog input.
 	 *
 	 * \return The difference of the sensor value from its calibrated default from
 	 * -16384 to 16384
@@ -390,8 +397,8 @@ class AnalogIn : protected Port {
 	 *
 	 * Inherited from ADIPort::get_value.
 	 *
-	 * This function uses the following values of errno when an error state is reached:
-	 * EADDRINUSE - The port is not configured as an analog input (e.g. the port has been reconfigured)
+	 * This function uses the following values of `errno` when an error state is reached:
+	 * - `EADDRINUSE`: The port is not configured as an analog input (e.g. the port has been reconfigured).
 	 *
 	 * \return The analog sensor value, where a value of 0 reflects an input
 	 * voltage of nearly 0 V and a value of 4095 reflects an input voltage of
@@ -438,10 +445,11 @@ class AnalogOut : private Port {
 	/**
 	 * Configures an ADI port to act as an Analog Output.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -454,21 +462,22 @@ class AnalogOut : private Port {
 	 *   pros::adi::AnalogOut sensor (ANALOG_SENSOR_PORT);
 	 *   // Use the sensor
 	 * }
-	 * @endcode
+	 * \endcode
 	 */
 	explicit AnalogOut(std::uint8_t adi_port);
 
 	/**
 	 * Configures an ADI port on an adi_expander to act as an Analog Output.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 * 		  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
 	 * \b Example
 	 * \code
@@ -488,14 +497,14 @@ class AnalogOut : private Port {
 	 *
 	 * Inherited from ADIPort::set_value.
 	 *
-	 * This function uses the following values of errno when an error state is reached:
-	 * EACCES - Another resource is currently trying to access the ADI.
+	 * This function uses the following values of `errno` when an error state is reached:
+	 * - `EACCES`: Another resource is currently trying to access the ADI.
 	 *
 	 * \param value
 	 *        The value to set the ADI port to
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -531,10 +540,11 @@ class DigitalOut : private Port {
 	/**
 	 * Configures an ADI port to act as a Digital Output.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -543,7 +553,7 @@ class DigitalOut : private Port {
 	 *
 	 * \b Example
 	 * \code
-	 * 	#define DIGITAL_SENSOR_PORT 1
+	 * #define DIGITAL_SENSOR_PORT 1
 	 *
 	 * void opcontrol() {
 	 *   bool state = LOW;
@@ -561,14 +571,15 @@ class DigitalOut : private Port {
 	/**
 	 * Configures an ADI port on an adi_expander to act as a Digital Output.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 * 		  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param init_state
 	 *        The initial state for the port
 	 *
@@ -595,14 +606,15 @@ class DigitalOut : private Port {
 	 *
 	 * Inherited from ADIPort::set_value.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EADDRINUSE - The port is not configured as a digital output (e.g. the port has been reconfigured)
+	 *
+	 * - `EADDRINUSE`: The port is not configured as a digital output (e.g. the port has been reconfigured).
 	 *
 	 * \param value
 	 *        The value to set the ADI port to
 	 *
-	 * \return if the operation was successful or PROS_ERR if the operation failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -643,10 +655,11 @@ class DigitalIn : private Port {
 	/**
 	 * Configures an ADI port to act as a Digital Input.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -666,14 +679,15 @@ class DigitalIn : private Port {
 	/**
 	 * Configures an ADI port on an adi_expander to act as a Digital Input.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
 	 * \b Example
 	 * \code
@@ -699,11 +713,12 @@ class DigitalIn : private Port {
 	 * typical use-case for this function is to call inside opcontrol to detect
 	 * new button presses, and not in any other tasks.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a digital input
 	 *
-	 * \return 1 if the button is pressed and had not been pressed the last time
+	 * - `ENODEV`: The port is not configured as a digital input.
+	 *
+	 * \return `1` if the button is pressed and had not been pressed the last time
 	 * this function was called, 0 otherwise.
 	 *
 	 * \b Example
@@ -728,9 +743,9 @@ class DigitalIn : private Port {
 	 *
 	 * Inherited from ADIPort::get_value.
 	 *
-	 * This function uses the following values of errno when an error state is reached:
+	 * This function uses the following values of `errno` when an error state is reached:
 	 *
-	 * EADDRINUSE - The port is not configured as a digital input (e.g. the port has been reconfigured)
+	 * - `EADDRINUSE`: The port is not configured as a digital input (e.g. the port has been reconfigured).
 	 *
 	 * Analogous to adi_digital_read.
 	 *
@@ -777,10 +792,11 @@ class Motor : private Port {
 	/**
 	 * Configures an ADI port to act as a Motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -803,14 +819,15 @@ class Motor : private Port {
 	/**
 	 * Configures an ADI port on an adi_expander to act as a Motor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 *
 	 * \b Example
 	 * \code
@@ -831,12 +848,13 @@ class Motor : private Port {
 	/**
 	 * Stops the motor on the given port.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port is not configured as a motor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -856,16 +874,17 @@ class Motor : private Port {
 	/**
 	 * Sets the speed of the motor on the given port.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a motor
+	 *
+	 * - `ENODEV`: The port is not configured as a motor.
 	 *
 	 * \param value
 	 *        The new signed speed; -127 is full reverse and 127 is full forward,
 	 *        with 0 being off
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -885,9 +904,10 @@ class Motor : private Port {
 	/**
 	 * Gets the last set speed of the motor on the given port.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a motor
+	 *
+	 * - `ENODEV`: The port is not configured as a motor.
 	 *
 	 * \return The last set speed of the motor on the given
 	 *
@@ -920,10 +940,11 @@ class Encoder : private Port {
 	/**
 	 * Configures a set of ADI ports to act as an Encoder.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port_top
 	 *        The  "top" wire from the encoder sensor with the removable cover side up
@@ -948,15 +969,16 @@ class Encoder : private Port {
 	/**
 	 * Configures a set of ADI ports on an adi_expander to act as an Encoder.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_tuple
 	 *        The tuple of the smart port number, the "top" wire from the encoder
-	 * 		  sensor with the removable cover side up, and the "bottom" wire from
-	 * 		  the encoder sensor
+	 *        sensor with the removable cover side up, and the "bottom" wire from
+	 *        the encoder sensor
 	 * \param reversed
 	 *        If "true", the sensor will count in the opposite direction
 	 *
@@ -980,12 +1002,13 @@ class Encoder : private Port {
 	 * It is safe to use this method while an encoder is enabled. It is not
 	 * necessary to call this method before stopping or starting an encoder.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a motor
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port is not configured as a motor.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1006,9 +1029,10 @@ class Encoder : private Port {
 	 *
 	 * There are 360 ticks in one revolution.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a motor
+	 *
+	 * - `ENODEV`: The port is not configured as a motor.
 	 *
 	 * \return The signed and cumulative number of counts since the last start or
 	 *
@@ -1053,10 +1077,11 @@ class Ultrasonic : private Port {
 	/**
 	 * Configures a set of ADI ports to act as an Ultrasonic sensor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port_ping
 	 *        The port connected to the orange OUTPUT cable. This should be in port
@@ -1085,16 +1110,17 @@ class Ultrasonic : private Port {
 	/**
 	 * Configures a set of ADI ports on an adi_expander to act as an Ultrasonic sensor.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_tuple
 	 *        The tuple of the smart port number, the port connected to the orange
-	 * 		  OUTPUT cable (1, 3, 5, 7 or 'A', 'C', 'E', 'G'), and the port
-	 * 		  connected to the yellow INPUT cable (the next) highest port
-	 * 		  following port_ping).
+	 *        OUTPUT cable (1, 3, 5, 7 or 'A', 'C', 'E', 'G'), and the port
+	 *        connected to the yellow INPUT cable (the next) highest port
+	 *        following port_ping).
 	 *
 	 * \b Example
 	 * \code
@@ -1121,9 +1147,10 @@ class Ultrasonic : private Port {
 	 * never started, the return value is undefined. Round and fluffy objects can
 	 * cause inaccurate values to be returned.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as an ultrasonic
+	 *
+	 * - `ENODEV`: The port is not configured as an ultrasonic.
 	 *
 	 * \return The distance to the nearest object in m^-4 (10000 indicates 1
 	 * meter), measured from the sensor's mounting points.
@@ -1167,10 +1194,11 @@ class Gyro : private Port {
 	 * beginning of initialize will be necessary to ensure that the gyro's
 	 * returned values are correct at the beginning of autonomous/opcontrol.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port to initialize as a gyro (from 1-8, 'a'-'h', 'A'-'H')
@@ -1205,14 +1233,15 @@ class Gyro : private Port {
 	 * beginning of initialize will be necessary to ensure that the gyro's
 	 * returned values are correct at the beginning of autonomous/opcontrol.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param multiplier
 	 *        A scalar value that will be multiplied by the gyro heading value
 	 *        supplied by the
@@ -1242,9 +1271,10 @@ class Gyro : private Port {
 	 * There are 360 degrees in a circle, thus the gyro will return 3600 for one
 	 * whole rotation.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a gyro
+	 *
+	 * - `ENODEV`: The port is not configured as a gyro.
 	 *
 	 * \return The gyro angle in degrees.
 	 *
@@ -1267,12 +1297,13 @@ class Gyro : private Port {
 	/**
 	 * Resets the gyroscope value to zero.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a gyro
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * - `ENODEV`: The port is not configured as a gyro.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
@@ -1312,10 +1343,11 @@ class Potentiometer : public AnalogIn {
 	/**
 	 * Configures an ADI port to act as a Potentiometer.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -1342,14 +1374,15 @@ class Potentiometer : public AnalogIn {
 	/**
 	 * Configures an ADI port on an adi_expander to act as a Potentiometer.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param potentiometer_type
 	 *        An adi_potentiometer_type_e_t enum value specifying the potentiometer version type
 	 *
@@ -1376,10 +1409,11 @@ class Potentiometer : public AnalogIn {
 	 * The original potentiometer rotates 250 degrees thus returning an angle between 0-250 degrees.
 	 * Potentiometer V2 rotates 330 degrees thus returning an angle between 0-330 degrees.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of ADI Ports
-	 * EADDRINUSE - The port is not configured as a potentiometer
+	 *
+	 * - `ENXIO`: The given value is not within the range of ADI Ports.
+	 * - `EADDRINUSE`: The port is not configured as a potentiometer.
 	 *
 	 * \return The potentiometer angle in degrees.
 	 *
@@ -1406,9 +1440,10 @@ class Potentiometer : public AnalogIn {
 	 * The value returned is undefined if the analog pin has been switched to a
 	 * different mode.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a potentiometer
+	 *
+	 * - `ENODEV`: The port is not configured as a potentiometer.
 	 *
 	 * \return The analog sensor value, where a value of 0 reflects an input
 	 * voltage of nearly 0 V and a value of 4095 reflects an input voltage of
@@ -1430,9 +1465,10 @@ class Potentiometer : public AnalogIn {
 	 *
 	 * Do not use this function when the potentiometer value might be unstable (rotating the potentiometer)
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a potentiometer
+	 *
+	 * - `ENODEV`: The port is not configured as a potentiometer.
 	 *
 	 * \return The average potentiometer value computed by this function
 	 */
@@ -1443,9 +1479,10 @@ class Potentiometer : public AnalogIn {
 	 *
 	 * The pros::adi::Potentiometer::calibrate() function must be run first.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENODEV - The port is not configured as a potentiometer
+	 *
+	 * - `ENODEV`: The port is not configured as a potentiometer.
 	 *
 	 * \return The difference of the potentiometer value from its calibrated default from
 	 * -4095 to 4095
@@ -1472,12 +1509,13 @@ class Led : protected Port {
 	 */
 	public:
 	/**
-	 * @brief Configures an ADI port to act as a LED.
+	 * \brief Configures an ADI port to act as a LED.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
@@ -1492,10 +1530,10 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set entire LED strip to red
+	 *     // Setentire LED strip to red
 	 *     led.set_all(0xFF0000);
-	 * 	   pros::delay(20);
-	 * 	 }
+	 *     pros::delay(20);
+	 *   }
 	 * }
 	 * \endcode
 	 *
@@ -1503,18 +1541,19 @@ class Led : protected Port {
 	explicit Led(std::uint8_t adi_port, std::uint32_t length);
 
 	/**
-	 * @brief Configures an ADI port on a adi_expander to act as a LED.
+	 * \brief Configures an ADI port on a adi_expander to act as a LED.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - Either the ADI port value or the smart port value is not within its
-	 *	   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+	 *
+	 * - `ENXIO`: Either the ADI port value or the smart port value is not within its
+	 *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param length
-	 * 	  The number of LEDs in the chain
+	 * The number of LEDs in the chain
 	 *
 	 * \b Example:
 	 * \code
@@ -1527,7 +1566,7 @@ class Led : protected Port {
 	 *   while (true) {
 	 *     // Set entire LED strip to red
 	 *     led.set_all(0xFF0000);
-	 * 	   pros::delay(20);
+	 *     pros::delay(20);
 	 *   }
 	 * }
 	 * \endcode
@@ -1535,11 +1574,11 @@ class Led : protected Port {
 	explicit Led(ext_adi_port_pair_t port_pair, std::uint32_t length);
 
 	/**
-	 * @brief Operator overload to access the buffer in the ADILed class, it is
+	 * \brief Operator overload to access the buffer in the ADILed class, it is
 	 * recommended that you call .update(); after doing any operations with this.
 	 *
-	 * @param i 0 indexed pixel of the LED
-	 * @return uint32_t& the address of the buffer at i to modify
+	 * \param i 0 indexed pixel of the LED
+	 * \return `uint32_t&` the address of the buffer at i to modify
 	 *
 	 * \b Example:
 	 * \code
@@ -1549,16 +1588,16 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the first 3 pixels to red, green, and blue
-	 * 	   led.set_pixel(0xFF0000, 0);
-	 * 	   led.set_pixel(0x00FF00, 1);
-	 * 	   led.set_pixel(0x0000FF, 2);
-	 * 	   pros::delay(20);
+	 *     // Setthe first 3 pixels to red, green, and blue
+	 *     led.set_pixel(0xFF0000, 0);
+	 *     led.set_pixel(0x00FF00, 1);
+	 *     led.set_pixel(0x0000FF, 2);
+	 *     pros::delay(20);
 	 *
-	 * 	   // Use the [] operator to set the first pixel to black
-	 * 	   led.operator[](0) = 0x000000;
-	 * 	   led.update();
-	 * 	   pros::delay(20);
+	 *     // Usethe [] operator to set the first pixel to black
+	 *     led.operator[](0) = 0x000000;
+	 *     led.update();
+	 *     pros::delay(20);
 	 *   }
 	 * }
 	 * \endcode
@@ -1566,15 +1605,16 @@ class Led : protected Port {
 	std::uint32_t& operator[](size_t i);
 
 	/**
-	 * @brief Clear the entire led strip of color
+	 * \brief Clear the entire led strip of color
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of ADI Ports
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @return PROS_SUCCESS if successful, PROS_ERR if not
+	 * - `ENXIO`: The given value is not within the range of ADI Ports.
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
 	 *
 	 * \b Example:
 	 * \code
@@ -1584,15 +1624,15 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the first 3 pixels to red, green, and blue
-	 * 	   led.set_pixel(0xFF0000, 0);
-	 * 	   led.set_pixel(0x00FF00, 1);
-	 * 	   led.set_pixel(0x0000FF, 2);
-	 * 	   pros::delay(20);
+	 *     // Setthe first 3 pixels to red, green, and blue
+	 *     led.set_pixel(0xFF0000, 0);
+	 *     led.set_pixel(0x00FF00, 1);
+	 *     led.set_pixel(0x0000FF, 2);
+	 *     pros::delay(20);
 	 *
-	 * 	   // Clear the led strip of color
-	 * 	   led.clear();
-	 * 	   pros::delay(20);
+	 *     // Clearthe led strip of color
+	 *     led.clear();
+	 *     pros::delay(20);
 	 *  }
 	 * }
 	 * \endcode
@@ -1601,15 +1641,16 @@ class Led : protected Port {
 	std::int32_t clear();
 
 	/**
-	 * @brief Force the LED strip to update with the current buffered values, this
+	 * \brief Force the LED strip to update with the current buffered values, this
 	 * should be called after any changes to the buffer using the [] operator.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @return PROS_SUCCESS if successful, PROS_ERR if not
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
 	 *
 	 * \b Example:
 	 * \code
@@ -1619,17 +1660,17 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the first 3 pixels to red, green, and blue
-	 * 	   led.set_pixel(0xFF0000, 0);
-	 * 	   led.set_pixel(0x00FF00, 1);
-	 * 	   led.set_pixel(0x0000FF, 2);
-	 * 	   pros::delay(20);
+	 *     // Setthe first 3 pixels to red, green, and blue
+	 *     led.set_pixel(0xFF0000, 0);
+	 *     led.set_pixel(0x00FF00, 1);
+	 *     led.set_pixel(0x0000FF, 2);
+	 *     pros::delay(20);
 	 *
-	 * 	   // Use the [] operator to set the first pixel to black
-	 * 	   led.operator[](0) = 0x000000;
+	 *     // Usethe [] operator to set the first pixel to black
+	 *     led.operator[](0) = 0x000000;
 	 *      // Update the led strip with the new values
-	 * 	   led.update();
-	 * 	   pros::delay(20);
+	 *     led.update();
+	 *     pros::delay(20);
 	 *   }
 	 * }
 	 * \endcode
@@ -1637,15 +1678,16 @@ class Led : protected Port {
 	std::int32_t update() const;
 
 	/**
-	 * @brief Set the entire led strip to one color
+	 * \brief Set the entire led strip to one color
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @param color color to set all the led strip value to
-	 * @return PROS_SUCCESS if successful, PROS_ERR if not
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \param color color to set all the led strip value to
+	 * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
 	 *
 	 * \b Example:
 	 * \code
@@ -1655,26 +1697,27 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the entire led strip to blue
-	 * 	   led.set_all(0x0000FF);
-	 * 	   pros::delay(20);
-	 * 	 }
+	 *     // Setthe entire led strip to blue
+	 *     led.set_all(0x0000FF);
+	 *     pros::delay(20);
+	 *   }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_all(uint32_t color);
 
 	/**
-	 * @brief Set one pixel on the led strip
+	 * \brief Set one pixel on the led strip
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @param color color to clear all the led strip to
-	 * @param pixel_position position of the pixel to clear
-	 * @return PROS_SUCCESS if successful, PROS_ERR if not
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \param color color to clear all the led strip to
+	 * \param pixel_position position of the pixel to clear
+	 * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
 	 *
 	 * \b Example:
 	 * \code
@@ -1684,25 +1727,26 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the first pixel to blue
-	 * 	   led.set_pixel(0x0000FF, 0);
-	 * 	   pros::delay(20);
-	 * 	 }
+	 *     // Setthe first pixel to blue
+	 *     led.set_pixel(0x0000FF, 0);
+	 *     pros::delay(20);
+	 *   }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_pixel(uint32_t color, uint32_t pixel_position);
 
 	/**
-	 * @brief Clear one pixel on the led strip
+	 * \brief Clear one pixel on the led strip
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @param pixel_position position of the pixel to clear
-	 * @return PROS_SUCCESS if successful, PROS_ERR if not
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \param pixel_position position of the pixel to clear
+	 * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
 	 *
 	 * \b Example:
 	 * \code
@@ -1712,28 +1756,29 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Set the first pixel to blue
-	 * 	   led.set_pixel(0x0000FF, 0);
-	 * 	   pros::delay(20);
+	 *     // Setthe first pixel to blue
+	 *     led.set_pixel(0x0000FF, 0);
+	 *     pros::delay(20);
 	 *
-	 * 	   // Clear the first pixel
-	 * 	   led.clear_pixel(0);
-	 * 	   pros::delay(20);
-	 * 	}
+	 *     // Clearthe first pixel
+	 *     led.clear_pixel(0);
+	 *     pros::delay(20);
+	 * }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t clear_pixel(uint32_t pixel_position);
 
 	/**
-	 * @brief Get the length of the led strip
+	 * \brief Get the length of the led strip
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * EINVAL - A parameter is out of bounds/incorrect
-	 * EADDRINUSE - The port is not configured for ADI output
 	 *
-	 * @return The length (in pixels) of the LED strip
+	 * - `EINVAL`: A parameter is out of bounds/incorrect.
+	 * - `EADDRINUSE`: The port is not configured for ADI output.
+	 *
+	 * \return The length (in pixels) of the LED strip
 	 *
 	 * \b Example:
 	 * \code
@@ -1743,11 +1788,11 @@ class Led : protected Port {
 	 * void opcontrol() {
 	 *   pros::adi::Led led (LED_PORT, LED_LENGTH);
 	 *   while (true) {
-	 * 	   // Get the length of the led strip
-	 * 	   int length = led.length();
-	 * 	   pros::lcd::print(1, "Length: %d", length);
-	 * 	   pros::delay(20);
-	 * 	 }
+	 *     // Getthe length of the led strip
+	 *     int length = led.length();
+	 *     pros::lcd::print(1, "Length: %d", length);
+	 *     pros::delay(20);
+	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -1760,7 +1805,7 @@ class Led : protected Port {
 };
 ///@}
 
-/// @brief Alias for ADILed
+/// \brief Alias for ADILed
 using LED = Led;
 
 class Pneumatics : public DigitalOut {
@@ -1772,26 +1817,27 @@ class Pneumatics : public DigitalOut {
 	/**
 	 * Creates a Pneumatics object for the given port.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of ADI Ports
+	 *
+	 * - `ENXIO`: The given value is not within the range of ADI Ports.
 	 *
 	 * \param adi_port
 	 *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param start_extended
-	 * 		  If true, the pneumatic will start extended when the program starts.
-	 *		  By default, the piston starts retracted when the program starts.
+	 *        If true, the pneumatic will start extended when the program starts.
+	 *        By default, the piston starts retracted when the program starts.
 	 * \param extended_is_low
-	 * 		  A flag to set whether the pneumatic is extended when the ADI
-	 * 		  it receives a high or a low value. When true, the extended state
-	 * 		  corresponds to a output low on the ADI port. This allows the user
-	 * 		  to reverse the behavior of the pneumatics if needed.
+	 *        A flag to set whether the pneumatic is extended when the ADI
+	 *        it receives a high or a low value. When true, the extended state
+	 *        corresponds to a output low on the ADI port. This allows the user
+	 *        to reverse the behavior of the pneumatics if needed.
 	 *
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics left_piston('a', false);			// Starts retracted, extends when the ADI port is high
-	 *   pros::adi::Pneumatics right_piston('b', false, true);	// Starts retracted, extends when the ADI port is low
+	 *   pros::adi::Pneumatics left_piston('a', false);       // Starts retracted, extends when the ADI port is high
+	 *   pros::adi::Pneumatics right_piston('b', false, true);       // Starts retracted, extends when the ADI port is low
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1820,27 +1866,28 @@ class Pneumatics : public DigitalOut {
 	/**
 	 * Creates a Pneumatics object for the given port pair.
 	 *
-	 * This function uses the following values of errno when an error state is
+	 * This function uses the following values of `errno` when an error state is
 	 * reached:
-	 * ENXIO - The given value is not within the range of ADI Ports
+	 *
+	 * - `ENXIO`: The given value is not within the range of ADI Ports.
 	 *
 	 * \param port_pair
 	 *        The pair of the smart port number (from 1-22) and the
-	 *  	  ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+	 *        ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
 	 * \param start_extended
-	 * 		  If true, the pneumatic will start extended when the program starts.
-	 *		  By default, the piston starts retracted when the program starts.
+	 *        If true, the pneumatic will start extended when the program starts.
+	 *        By default, the piston starts retracted when the program starts.
 	 * \param extended_is_low
-	 * 		  A flag to set whether the pneumatic is extended when the ADI
-	 * 		  it receives a high or a low value. When true, the extended state
-	 * 		  corresponds to a output low on the ADI port. This allows the user
-	 * 		  to reverse the behavior of the pneumatics if needed.
+	 *        A flag to set whether the pneumatic is extended when the ADI
+	 *        it receives a high or a low value. When true, the extended state
+	 *        corresponds to a output low on the ADI port. This allows the user
+	 *        to reverse the behavior of the pneumatics if needed.
 	 *
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);			// Starts retracted, extends when the ADI port is high
-	 *   pros::adi::Pneumatics right_piston({1, 'b'}, false, true);	    // Starts retracted, extends when the ADI port is low
+	 *   pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
+	 *   pros::adi::Pneumatics right_piston({1, 'b'}, false, true);       // Starts retracted, extends when the ADI port is low
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1869,13 +1916,13 @@ class Pneumatics : public DigitalOut {
 	/**
 	 * Extends the piston, if not already extended.
 	 *
-	 * \return 1 if the piston newly extended, 0 if the piston was already
-	 *         extended, or PROS_ERR is the operation failed, setting errno.
+	 * \return `1` if the piston newly extended, `0` if the piston was already
+	 *         extended, or `PROS_ERR` is the operation failed, setting `errno`.
 	 *
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
+	 *   pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1900,13 +1947,13 @@ class Pneumatics : public DigitalOut {
 	/**
 	 * Retracts the piston, if not already retracted.
 	 *
-	 * \return 1 if the piston newly retracted, 0 if the piston was already
-	 *         retracted, or PROS_ERR is the operation failed, setting errno.
+	 * \return `1` if the piston newly retracted, `0` if the piston was already
+	 *         retracted, or `PROS_ERR` is the operation failed, setting `errno`.
 	 *
 	 * \b Example:
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
+	 *   pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
@@ -1932,16 +1979,16 @@ class Pneumatics : public DigitalOut {
 	 * Puts the piston into the opposite state of its current state.
 	 * If it is retracted, it will extend. If it is extended, it will retract.
 	 *
-	 * \return 1 if the operation was successful or PROS_ERR if the operation
-	 * failed, setting errno.
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 *
-	 * \return 1 if the piston successfully toggled, or PROS_ERR if the
-	 *         operation failed, setting errno.
+	 * \return `1` if the piston successfully toggled, or `PROS_ERR` if the
+	 *         operation failed, setting `errno`.
 	 *
-	 *\b Example:
+	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 * 	 pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
+	 *   pros::adi::Pneumatics left_piston({1, 'a'}, false);       // Starts retracted, extends when the ADI port is high
 	 *
 	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
