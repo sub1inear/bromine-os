@@ -12,7 +12,6 @@
 #include "devices/port.h"
 #include "devices/registry.h"
 #include "devices/screen.h"
-#include "system/cpp_support.h"
 #include "system/dev/dev.h"
 #include "system/dev/ser.h"
 #include "system/dev/usd.h"
@@ -29,7 +28,6 @@ static const char scheduler_error[] =
 __attribute__((constructor(102))) static void kernel_initialize(void)
 {
     rtos_initialize();
-    guard_initialize();
     ser_initialize();
     usd_initialize();
     dev_initialize();
