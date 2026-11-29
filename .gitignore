@@ -19,17 +19,6 @@ temp.errors
 compile_commands.json
 .DS_Store
 
-# CLI
-cli/target/
-
-# Extension
-extension/node_modules/
-extension/dist/
-extension/out/
-extension/LICENSE
-extension/THIRD_PARTY_NOTICES.md
-*.vsix
-
 # Docs site
 site/docs/html/
 site/docs/xml/
