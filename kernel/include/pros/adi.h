@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -170,9 +170,9 @@ namespace c {
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   // Displays the value of E_ADI_ANALOG_IN
- *   printf("Port Type: %d\n", adi_port_get_config(ANALOG_SENSOR_PORT));
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     // Displays the value of E_ADI_ANALOG_IN
+ *     printf("Port Type: %d\n", adi_port_get_config(ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -197,8 +197,8 @@ adi_port_config_e_t adi_port_get_config(uint8_t port);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   printf("Port Value: %d\n", adi_port_get_value(ANALOG_SENSOR_PORT));
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     printf("Port Value: %d\n", adi_port_get_value(ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -225,7 +225,7 @@ int32_t adi_port_get_value(uint8_t port);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
  * }
  * \endcode
  */
@@ -256,8 +256,8 @@ int32_t adi_port_set_config(uint8_t port, adi_port_config_e_t type);
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void initialize() {
- *   adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
- *   adi_port_set_value(DIGITAL_SENSOR_PORT, HIGH);
+ *     adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
+ *     adi_port_set_value(DIGITAL_SENSOR_PORT, HIGH);
  * }
  * \endcode
  */
@@ -284,6 +284,7 @@ int32_t adi_port_set_value(uint8_t port, int32_t value);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
+ * - `EADDRINUSE`: The port is not configured as an analog input.
  *
  * \param port
  *        The ADI port to calibrate (from 1-8, 'a'-'h', 'A'-'H')
@@ -295,9 +296,10 @@ int32_t adi_port_set_value(uint8_t port, int32_t value);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   adi_analog_calibrate(ANALOG_SENSOR_PORT);
- *   printf("Calibrated Reading: %d\n", adi_analog_read_calibrated(ANALOG_SENSOR_PORT));
- *   // All readings from then on will be calibrated
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     adi_analog_calibrate(ANALOG_SENSOR_PORT);
+ *     printf("Calibrated Reading: %d\n", adi_analog_read_calibrated(ANALOG_SENSOR_PORT));
+ *     // All readings from then on will be calibrated
  * }
  * \endcode
  */
@@ -306,8 +308,8 @@ int32_t adi_analog_calibrate(uint8_t port);
 /**
  * Gets the 12-bit value of the specified port.
  *
- * The value returned is undefined if the analog pin has been switched to a
- * different mode.
+ * `PROS_ERR` is returned if the analog pin has been switched to a different
+ * mode.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -327,10 +329,11 @@ int32_t adi_analog_calibrate(uint8_t port);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Reading: %d\n", adi_analog_read(ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n", adi_analog_read(ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -362,10 +365,12 @@ int32_t adi_analog_read(uint8_t port);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Reading: %d\n", adi_analog_read_calibrated(ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     adi_analog_calibrate(ANALOG_SENSOR_PORT);
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n", adi_analog_read_calibrated(ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -395,18 +400,19 @@ int32_t adi_analog_read_calibrated(uint8_t port);
  *        returned
  *
  * \return The difference of the sensor value from its calibrated default from
- * -16384 to 16384
+ * -65520 to 65520
  *
  * \b Example
  * \code
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     adi_port_set_config(ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
  *     adi_analog_calibrate(ANALOG_SENSOR_PORT);
- *     printf("Sensor Reading: %d\n", adi_analog_read_calibrated_HR(ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n", adi_analog_read_calibrated_HR(ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -415,10 +421,8 @@ int32_t adi_analog_read_calibrated_HR(uint8_t port);
 /**
  * Gets the digital value (1 or 0) of a port configured as a digital input.
  *
- * If the port is configured as some other mode, the digital value which
- * reflects the current state of the port is returned, which may or may not
- * differ from the currently set value. The return value is undefined for ports
- * configured as any mode other than a Digital Input.
+ * If the port is configured as any mode other than a Digital Input, `PROS_ERR`
+ * is returned and `errno` is set.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -436,10 +440,11 @@ int32_t adi_analog_read_calibrated_HR(uint8_t port);
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Value: %d\n", adi_digital_read(DIGITAL_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_IN);
+ *     while (true) {
+ *         printf("Sensor Value: %d\n", adi_digital_read(DIGITAL_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -473,12 +478,13 @@ int32_t adi_digital_read(uint8_t port);
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if (adi_digital_get_new_press(DIGITAL_SENSOR_PORT)) {
- *       // Toggle pneumatics or other state operations
+ *     adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_IN);
+ *     while (true) {
+ *         if (adi_digital_get_new_press(DIGITAL_SENSOR_PORT)) {
+ *             // Toggle pneumatics or other state operations
+ *         }
+ *         delay(5);
  *     }
- *     delay(5);
- *   }
  * }
  * \endcode
  */
@@ -487,7 +493,8 @@ int32_t adi_digital_get_new_press(uint8_t port);
 /**
  * Sets the digital value (1 or 0) of a port configured as a digital output.
  *
- * If the port is configured as some other mode, behavior is undefined.
+ * If the port is configured as some other mode, `PROS_ERR` is returned and
+ * `errno` is set.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -496,7 +503,7 @@ int32_t adi_digital_get_new_press(uint8_t port);
  * - `EADDRINUSE`: The port is not configured as a digital output.
  *
  * \param port
- *        The ADI port to read (from 1-8, 'a'-'h', 'A'-'H')
+ *        The ADI port to set (from 1-8, 'a'-'h', 'A'-'H')
  * \param value
  *        An expression evaluating to "true" or "false" to set the output to
  *        HIGH or LOW respectively, or the constants HIGH or LOW themselves
@@ -509,12 +516,13 @@ int32_t adi_digital_get_new_press(uint8_t port);
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   bool state = LOW;
- *   while (true) {
- *     state = !state;
- *     adi_digital_write(DIGITAL_SENSOR_PORT, state);
- *     delay(50); // toggle the sensor value every 50ms
- *   }
+ *     bool state = LOW;
+ *     adi_port_set_config(DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
+ *     while (true) {
+ *         state = !state;
+ *         adi_digital_write(DIGITAL_SENSOR_PORT, state);
+ *         delay(50); // toggle the sensor value every 50ms
+ *     }
  * }
  * \endcode
  */
@@ -527,11 +535,12 @@ int32_t adi_digital_write(uint8_t port, bool value);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
+ * - `EINVAL`: The given mode is not one of the values listed below.
  *
  * \param port
- *        The ADI port to read (from 1-8, 'a'-'h', 'A'-'H')
+ *        The ADI port to configure (from 1-8, 'a'-'h', 'A'-'H')
  * \param mode
- *        One of INPUT, INPUT_ANALOG, INPUT_FLOATING, OUTPUT, or OUTPUT_OD
+ *        One of INPUT, INPUT_ANALOG, OUTPUT, or OUTPUT_ANALOG
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
@@ -541,7 +550,7 @@ int32_t adi_digital_write(uint8_t port, bool value);
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   adi_pin_mode(ANALOG_SENSOR_PORT, INPUT_ANALOG);
+ *     adi_pin_mode(ANALOG_SENSOR_PORT, INPUT_ANALOG);
  * }
  * \endcode
  */
@@ -570,9 +579,10 @@ int32_t adi_pin_mode(uint8_t port, uint8_t mode);
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   adi_motor_set(MOTOR_PORT, 127); // Go full speed forward
- *   delay(1000);
- *   adi_motor_set(MOTOR_PORT, 0); // Stop the motor
+ *     adi_port_set_config(MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     adi_motor_set(MOTOR_PORT, 127); // Go full speed forward
+ *     delay(1000);
+ *     adi_motor_set(MOTOR_PORT, 0); // Stop the motor
  * }
  * \endcode
  */
@@ -597,10 +607,11 @@ int32_t adi_motor_set(uint8_t port, int8_t speed);
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   adi_motor_set(MOTOR_PORT, 127); // Go full speed forward
- *   printf("Commanded Motor Power: %d\n", adi_motor_get(MOTOR_PORT)); // Will display 127
- *   delay(1000);
- *   adi_motor_set(MOTOR_PORT, 0); // Stop the motor
+ *     adi_port_set_config(MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     adi_motor_set(MOTOR_PORT, 127);                                   // Go full speed forward
+ *     printf("Commanded Motor Power: %d\n", adi_motor_get(MOTOR_PORT)); // Will display 127
+ *     delay(1000);
+ *     adi_motor_set(MOTOR_PORT, 0); // Stop the motor
  * }
  * \endcode
  */
@@ -626,10 +637,11 @@ int32_t adi_motor_get(uint8_t port);
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   adi_motor_set(MOTOR_PORT, 127); // Go full speed forward
- *   delay(1000);
- *   // adi_motor_set(MOTOR_PORT, 0); // Stop the motor
- *   adi_motor_stop(MOTOR_PORT); // use this instead
+ *     adi_port_set_config(MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     adi_motor_set(MOTOR_PORT, 127); // Go full speed forward
+ *     delay(1000);
+ *     // adi_motor_set(MOTOR_PORT, 0); // Stop the motor
+ *     adi_motor_stop(MOTOR_PORT); // use this instead
  * }
  * \endcode
  */
@@ -665,11 +677,11 @@ typedef int32_t adi_encoder_t;
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
- *   while (true) {
- *   printf("Encoder Value: %d\n", adi_encoder_get(enc));
- *   delay(5);
- *   }
+ *     adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
+ *     while (true) {
+ *         printf("Encoder Value: %d\n", adi_encoder_get(enc));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -682,7 +694,8 @@ int32_t adi_encoder_get(adi_encoder_t enc);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as an encoder.
+ * - `EINVAL`: The two ports are not a valid pair (1 and 2, 3 and 4, 5 and 6, or
+ *   7 and 8).
 
  *
  * \param port_top
@@ -702,11 +715,11 @@ int32_t adi_encoder_get(adi_encoder_t enc);
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
- *   while (true) {
- *     printf("Encoder Value: %d\n", adi_encoder_get(enc));
- *     delay(5);
- *   }
+ *     adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
+ *     while (true) {
+ *         printf("Encoder Value: %d\n", adi_encoder_get(enc));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -737,9 +750,9 @@ adi_encoder_t adi_encoder_init(uint8_t port_top, uint8_t port_bottom, bool rever
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
- *   delay(1000); // Move the encoder around in this time
- *   adi_encoder_reset(enc); // The encoder is now zero again
+ *     adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
+ *     delay(1000);            // Move the encoder around in this time
+ *     adi_encoder_reset(enc); // The encoder is now zero again
  * }
  * \endcode
  */
@@ -766,9 +779,9 @@ int32_t adi_encoder_reset(adi_encoder_t enc);
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
- *   // Use the encoder
- *   adi_encoder_shutdown(enc);
+ *     adi_encoder_t enc = adi_encoder_init(PORT_TOP, PORT_BOTTOM, false);
+ *     // Use the encoder
+ *     adi_encoder_shutdown(enc);
  * }
  * \endcode
  */
@@ -806,12 +819,12 @@ typedef int32_t adi_ultrasonic_t;
  * #define PORT_ECHO 2
  *
  * void opcontrol() {
- *   adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
- *   while (true) {
- *     // Print the distance read by the ultrasonic
- *     printf("Distance: %d\n", adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
+ *     adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
+ *     while (true) {
+ *         // Print the distance read by the ultrasonic
+ *         printf("Distance: %d\n", adi_ultrasonic_get(ult));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -824,7 +837,8 @@ int32_t adi_ultrasonic_get(adi_ultrasonic_t ult);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as an ultrasonic.
+ * - `EINVAL`: The two ports are not a valid pair, with port_ping in port 1, 3,
+ *   5, or 7 and port_echo in the next highest port.
  *
  * \param port_ping
  *        The port connected to the orange OUTPUT cable. This should be in port
@@ -842,12 +856,12 @@ int32_t adi_ultrasonic_get(adi_ultrasonic_t ult);
  * #define PORT_ECHO 2
  *
  * void opcontrol() {
- *   adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
+ *     adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
  *     while (true) {
- *     // Print the distance read by the ultrasonic
- *     printf("Distance: %d\n", adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
+ *         // Print the distance read by the ultrasonic
+ *         printf("Distance: %d\n", adi_ultrasonic_get(ult));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -874,13 +888,10 @@ adi_ultrasonic_t adi_ultrasonic_init(uint8_t port_ping, uint8_t port_echo);
  * #define PORT_ECHO 2
  *
  * void opcontrol() {
- *   adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
- *   while (true) {
+ *     adi_ultrasonic_t ult = adi_ultrasonic_init(PORT_PING, PORT_ECHO);
  *     // Print the distance read by the ultrasonic
  *     printf("Distance: %d\n", adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
- *   adi_ultrasonic_shutdown(ult);
+ *     adi_ultrasonic_shutdown(ult);
  * }
  * \endcode
  */
@@ -910,7 +921,7 @@ typedef int32_t adi_gyro_t;
  * \param gyro
  *        The adi_gyro_t object for which the angle will be returned
  *
- * \return The gyro angle in degrees.
+ * \return The gyro angle in tenths of a degree.
  *
  * \b Example
  * \code
@@ -918,12 +929,12 @@ typedef int32_t adi_gyro_t;
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  *
  * void opcontrol() {
- *   adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", adi_gyro_get(gyro));
- *     delay(5);
- *   }
+ *     adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", adi_gyro_get(gyro));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -941,7 +952,6 @@ double adi_gyro_get(adi_gyro_t gyro);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as a gyro.
  *
  * \param port
  *        The ADI port to initialize as a gyro (from 1-8, 'a'-'h', 'A'-'H')
@@ -958,12 +968,12 @@ double adi_gyro_get(adi_gyro_t gyro);
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  *
  * void opcontrol() {
- *   adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", adi_gyro_get(gyro));
- *     delay(5);
- *   }
+ *     adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", adi_gyro_get(gyro));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -979,7 +989,7 @@ adi_gyro_t adi_gyro_init(uint8_t port, double multiplier);
  * - `EADDRINUSE`: The port is not configured as a gyro.
  *
  * \param gyro
- *        The adi_gyro_t object for which the angle will be returned
+ *        The adi_gyro_t object to be reset
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
@@ -990,20 +1000,20 @@ adi_gyro_t adi_gyro_init(uint8_t port, double multiplier);
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  *
  * void opcontrol() {
- *   adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
- *   uint32_t now = millis();
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", adi_gyro_get(gyro));
+ *     adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", adi_gyro_get(gyro));
  *
- *     if (millis() - now > 2000) {
- *       // Reset the gyro every 2 seconds
- *       adi_gyro_reset(gyro);
- *       now = millis();
+ *         if (millis() - now > 2000) {
+ *             // Reset the gyro every 2 seconds
+ *             adi_gyro_reset(gyro);
+ *             now = millis();
+ *         }
+ *
+ *         delay(5);
  *     }
- *
- *   delay(5);
- *   }
  * }
  * \endcode
  */
@@ -1030,20 +1040,20 @@ int32_t adi_gyro_reset(adi_gyro_t gyro);
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  *
  * void opcontrol() {
- *   adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
- *   uint32_t now = millis();
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", adi_gyro_get(gyro));
+ *     adi_gyro_t gyro = adi_gyro_init(GYRO_PORT, GYRO_MULTIPLIER);
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", adi_gyro_get(gyro));
  *
- *     if (millis() - now > 2000) {
- *       adi_gyro_shutdown(gyro);
- *       // Shut down the gyro after two seconds
- *       break;
+ *         if (millis() - now > 2000) {
+ *             adi_gyro_shutdown(gyro);
+ *             // Shut down the gyro after two seconds
+ *             break;
+ *         }
+ *
+ *         delay(5);
  *     }
- *
- *     delay(5);
- *   }
  * }
  * \endcode
  */
@@ -1057,16 +1067,15 @@ int32_t adi_gyro_shutdown(adi_gyro_t gyro);
 typedef int32_t adi_potentiometer_t;
 
 /**
- * Initializes a potentiometer on the given port of the original potentiometer.
+ * Initializes a potentiometer of the original type on the given port.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as a potentiometer.
  *
  * \param port
- *        The ADI port to initialize as a gyro (from 1-8, 'a'-'h', 'A'-'H')
+ *        The ADI port to initialize as a potentiometer (from 1-8, 'a'-'h', 'A'-'H')
  *
  * \return An adi_potentiometer_t object containing the given port, or `PROS_ERR` if the
  * initialization failed.
@@ -1076,12 +1085,12 @@ typedef int32_t adi_potentiometer_t;
  * #define POTENTIOMETER_PORT 1
  *
  * void opcontrol() {
- *   adi_potentiometer_t potentiometer = adi_potentiometer_init(POTENTIOMETER_PORT);
- *   while (true) {
- *     // Print the potentiometer's angle
- *     printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
- *     delay(5);
- *   }
+ *     adi_potentiometer_t potentiometer = adi_potentiometer_init(POTENTIOMETER_PORT);
+ *     while (true) {
+ *         // Print the potentiometer's angle
+ *         printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1094,10 +1103,9 @@ adi_potentiometer_t adi_potentiometer_init(uint8_t port);
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as a potentiometer.
  *
  * \param port
- *        The ADI port to initialize as a gyro (from 1-8, 'a'-'h', 'A'-'H')
+ *        The ADI port to initialize as a potentiometer (from 1-8, 'a'-'h', 'A'-'H')
  * \param potentiometer_type
  *        An adi_potentiometer_type_e_t enum value specifying the potentiometer version type
  *
@@ -1110,19 +1118,20 @@ adi_potentiometer_t adi_potentiometer_init(uint8_t port);
  * #define POTENTIOMETER_TYPE E_ADI_POT_EDR
  *
  * void opcontrol() {
- *   adi_potentiometer_t potentiometer = adi_potentiometer_type_init(POTENTIOMETER_PORT, POTENTIOMETER_TYPE);
- *   while (true) {
- *     // Print the potentiometer's angle
- *     printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
- *     delay(5);
- *   }
+ *     adi_potentiometer_t potentiometer =
+ *         adi_potentiometer_type_init(POTENTIOMETER_PORT, POTENTIOMETER_TYPE);
+ *     while (true) {
+ *         // Print the potentiometer's angle
+ *         printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
 adi_potentiometer_t adi_potentiometer_type_init(uint8_t port, adi_potentiometer_type_e_t potentiometer_type);
 
 /**
- * Gets the current potentiometer angle in tenths of a degree.
+ * Gets the current potentiometer angle in degrees.
  *
  * The original potentiometer rotates 250 degrees thus returning an angle between 0-250 degrees.
  * Potentiometer V2 rotates 330 degrees thus returning an angle between 0-330 degrees.
@@ -1143,12 +1152,12 @@ adi_potentiometer_t adi_potentiometer_type_init(uint8_t port, adi_potentiometer_
  * #define POTENTIOMETER_PORT 1
  *
  * void opcontrol() {
- *   adi_potentiometer_t potentiometer = adi_potentiometer_init(POTENTIOMETER_PORT);
- *   while (true) {
- *     // Print the potentiometer's angle
- *     printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
- *     delay(5);
- *   }
+ *     adi_potentiometer_t potentiometer = adi_potentiometer_init(POTENTIOMETER_PORT);
+ *     while (true) {
+ *         // Print the potentiometer's angle
+ *         printf("Angle: %lf\n", adi_potentiometer_get_angle(potentiometer));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1163,14 +1172,12 @@ double adi_potentiometer_get_angle(adi_potentiometer_t potentiometer);
 typedef int32_t adi_led_t;
 
 /**
- * Initializes a led on the given port of the original led.
+ * Initializes a led on the given port.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EINVAL`: The ADI port given is not a valid port as defined below.
- * - `EADDRINUSE`: The port is not configured for ADI output.
  *
  * \param port
  *        The ADI port to initialize as a led (from 1-8, 'a'-'h', 'A'-'H')
@@ -1183,13 +1190,14 @@ typedef int32_t adi_led_t;
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the led to the colors in the buffer
- *     adi_led_set(led, buffer, 10);
- *     delay(5);
- *   }
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the led to the colors in the buffer
+ *         adi_led_set(led, buffer, 10);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1215,17 +1223,18 @@ adi_led_t adi_led_init(uint8_t port);
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the led to the colors in the buffer
- *     adi_led_set(led, buffer, 10);
- *     delay(5);
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the led to the colors in the buffer
+ *         adi_led_set(led, buffer, 10);
+ *         delay(5);
  *
- *     // Clear the led strip
- *     adi_led_clear_all(led, buffer, 10);
- *     delay(5);
- *   }
+ *         // Clear the led strip
+ *         adi_led_clear_all(led, buffer, 10);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1243,7 +1252,7 @@ int32_t adi_led_clear_all(adi_led_t led, uint32_t* buffer, uint32_t buffer_lengt
  *
  * \param led port of type adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
- * \param buffer_length length of buffer to clear
+ * \param buffer_length length of the input buffer
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
  * \b Example
@@ -1251,13 +1260,14 @@ int32_t adi_led_clear_all(adi_led_t led, uint32_t* buffer, uint32_t buffer_lengt
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the led strip to the colors in the buffer
- *     adi_led_set(led, buffer, 10);
- *     delay(5);
- *   }
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the led strip to the colors in the buffer
+ *         adi_led_set(led, buffer, 10);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1275,7 +1285,7 @@ int32_t adi_led_set(adi_led_t led, uint32_t* buffer, uint32_t buffer_length);
  *
  * \param led port of type adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
- * \param buffer_length length of buffer to clear
+ * \param buffer_length length of the input buffer
  * \param color color to set all the led strip value to
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
@@ -1284,13 +1294,14 @@ int32_t adi_led_set(adi_led_t led, uint32_t* buffer, uint32_t buffer_length);
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the led strip to red
- *     adi_led_set_all(led, buffer, 10, 0xFF0000);
- *     delay(5);
- *   }
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the led strip to red
+ *         adi_led_set_all(led, buffer, 10, 0xFF0000);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1309,8 +1320,8 @@ int32_t adi_led_set_all(adi_led_t led, uint32_t* buffer, uint32_t buffer_length,
  * \param led port of type adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
  * \param buffer_length length of the input buffer
- * \param color color to clear all the led strip to
- * \param pixel_position position of the pixel to clear
+ * \param color color to set the pixel to
+ * \param pixel_position position of the pixel to set
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
  * \b Example
@@ -1318,13 +1329,14 @@ int32_t adi_led_set_all(adi_led_t led, uint32_t* buffer, uint32_t buffer_length,
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the first pixel to red
- *     adi_led_set_pixel(led, buffer, 10, 0xFF0000, 0);
- *     delay(5);
- *   }
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the first pixel to red
+ *         adi_led_set_pixel(led, buffer, 10, 0xFF0000, 0);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1351,17 +1363,18 @@ int32_t adi_led_set_pixel(adi_led_t led, uint32_t* buffer, uint32_t buffer_lengt
  * #define LED_PORT 1
  *
  * void opcontrol() {
- *   adi_led_t led = adi_led_init(LED_PORT);
- *   uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
- *   while (true) {
- *     // Set the first pixel to red
- *     adi_led_set_pixel(led, buffer, 10, 0xFF0000, 0);
- *     delay(5);
+ *     adi_led_t led = adi_led_init(LED_PORT);
+ *     uint32_t buffer[10] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF,
+ *                            0xFF00FF, 0xFFFFFF, 0x000000, 0x000000, 0x000000};
+ *     while (true) {
+ *         // Set the first pixel to red
+ *         adi_led_set_pixel(led, buffer, 10, 0xFF0000, 0);
+ *         delay(5);
  *
- *     // Clear the first pixel
- *     adi_led_clear_pixel(led, buffer, 10, 0);
- *     delay(5);
- *   }
+ *         // Clear the first pixel
+ *         adi_led_clear_pixel(led, buffer, 10, 0);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */

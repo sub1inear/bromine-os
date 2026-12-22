@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -157,6 +157,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -168,7 +169,7 @@ namespace c {
  * \code
  * #define VISION_PORT 1
  * void initialize() {
- *   vision_clear_led(VISION_PORT);
+ *     vision_clear_led(VISION_PORT);
  * }
  * \endcode
  */
@@ -204,17 +205,17 @@ int32_t vision_clear_led(uint8_t port);
  * #define EXAMPLE_SIG 1
  *
  * void opcontrol() {
- *   // values acquired from the vision utility
- *   vision_signature_s_t RED_SIG =
- *     vision_signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
- *   vision_set_signature(VISION_PORT, EXAMPLE_SIG, &RED_SIG);
- *   while (true) {
- *     vision_object_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
- *     // Gets the largest object of the EXAMPLE_SIG signature
- *     printf("sig: %d", rtn.signature);
- *     // Prints "sig: 1"
- *     delay(2);
- *   }
+ *     // values acquired from the vision utility
+ *     vision_signature_s_t RED_SIG =
+ *         vision_signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
+ *     vision_set_signature(VISION_PORT, EXAMPLE_SIG, &RED_SIG);
+ *     while (true) {
+ *         vision_object_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
+ *         // Gets the largest object of the EXAMPLE_SIG signature
+ *         printf("sig: %d", rtn.signature);
+ *         // Prints "sig: 1"
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -246,7 +247,8 @@ vision_signature_s_t vision_signature_from_utility(const int32_t id, const int32
  * \param sig_id5
  *        The fifth signature id [1-7] to add to the color code
  *
- * \return A `vision_color_code_t` object containing the color code information.
+ * \return A `vision_color_code_t` object containing the color code information,
+ * or `VISION_OBJECT_ERR_SIG` if the signature ids were invalid.
  *
  * \b Example
  * \code
@@ -255,7 +257,8 @@ vision_signature_s_t vision_signature_from_utility(const int32_t id, const int32
  * #define OTHER_SIG 2
  *
  * void opcontrol() {
- *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
+ *     vision_color_code_t code1 =
+ *         vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
  * }
  * \endcode
  */
@@ -270,8 +273,9 @@ vision_color_code_t vision_create_color_code(uint8_t port, const uint32_t sig_id
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
- * - `EDOM`: `size_id` is greater than the number of available objects.
- * - `EHOSTDOWN`: Reading the vision sensor failed for an unknown reason.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
+ * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -280,19 +284,19 @@ vision_color_code_t vision_create_color_code(uint8_t port, const uint32_t sig_id
  *        (0 is the largest item, 1 is the second largest, etc.)
  *
  * \return The `vision_object_s_t` object corresponding to the given size id, or
- * `PROS_ERR` if an error occurred.
+ * an object with the signature `VISION_OBJECT_ERR_SIG` if an error occurred.
  *
  * \b Example
  * \code
  * #define VISION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     vision_object_s_t rtn = vision_get_by_size(VISION_PORT, 0);
- *     // Gets the largest object
- *     printf("sig: %d", rtn.signature);
- *     delay(2);
- *   }
+ *     while (true) {
+ *         vision_object_s_t rtn = vision_get_by_size(VISION_PORT, 0);
+ *         // Gets the largest object
+ *         printf("sig: %d", rtn.signature);
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -306,8 +310,9 @@ vision_object_s_t vision_get_by_size(uint8_t port, const uint32_t size_id);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
- * - `EINVAL`: `sig_id` is outside the range [1-8].
- * - `EDOM`: `size_id` is greater than the number of available objects.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EINVAL`: `sig_id` is outside the range [1-7].
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
  * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
@@ -319,7 +324,8 @@ vision_object_s_t vision_get_by_size(uint8_t port, const uint32_t size_id);
  *        The signature ID [1-7] for which an object will be returned.
  *
  * \return The `vision_object_s_t` object corresponding to the given signature and
- * `size_id`, or `PROS_ERR` if an error occurred.
+ * `size_id`, or an object with the signature `VISION_OBJECT_ERR_SIG` if an error
+ * occurred.
  *
  * \b Example
  * \code
@@ -327,13 +333,13 @@ vision_object_s_t vision_get_by_size(uint8_t port, const uint32_t size_id);
  * #define EXAMPLE_SIG 1
  *
  * void opcontrol() {
- *   while (true) {
- *     vision_object_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
- *     // Gets the largest object of the EXAMPLE_SIG signature
- *     printf("sig: %d", rtn.signature);
- *     // Prints "sig: 1"
- *     delay(2);
- *   }
+ *     while (true) {
+ *         vision_object_s_t rtn = vision_get_by_sig(VISION_PORT, 0, EXAMPLE_SIG);
+ *         // Gets the largest object of the EXAMPLE_SIG signature
+ *         printf("sig: %d", rtn.signature);
+ *         // Prints "sig: 1"
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -347,6 +353,8 @@ vision_object_s_t vision_get_by_sig(uint8_t port, const uint32_t size_id, const 
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
  * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
@@ -358,7 +366,8 @@ vision_object_s_t vision_get_by_sig(uint8_t port, const uint32_t size_id, const 
  *        The `vision_color_code_t` for which an object will be returned
  *
  * \return The `vision_object_s_t` object corresponding to the given color code
- * and `size_id`, or `PROS_ERR` if an error occurred.
+ * and `size_id`, or an object with the signature `VISION_OBJECT_ERR_SIG` if an
+ * error occurred.
  *
  * \b Example
  * \code
@@ -367,13 +376,14 @@ vision_object_s_t vision_get_by_sig(uint8_t port, const uint32_t size_id, const 
  * #define OTHER_SIG 2
  *
  * void opcontrol() {
- *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
- *   while (true) {
- *     vision_object_s_t rtn = vision_get_by_code(VISION_PORT, 0, code1);
- *     // Gets the largest object
- *     printf("sig: %d", rtn.signature);
- *     delay(2);
- *   }
+ *     vision_color_code_t code1 =
+ *         vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
+ *     while (true) {
+ *         vision_object_s_t rtn = vision_get_by_code(VISION_PORT, 0, code1);
+ *         // Gets the largest object
+ *         printf("sig: %d", rtn.signature);
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -387,6 +397,7 @@ vision_object_s_t vision_get_by_code(uint8_t port, const uint32_t size_id, const
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -399,8 +410,9 @@ vision_object_s_t vision_get_by_code(uint8_t port, const uint32_t size_id, const
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   if (vision_get_exposure(VISION_PORT) < 50)
- *     vision_set_exposure(VISION_PORT, 50);
+ *     if (vision_get_exposure(VISION_PORT) < 50) {
+ *         vision_set_exposure(VISION_PORT, 50);
+ *     }
  * }
  * \endcode
  */
@@ -414,6 +426,7 @@ int32_t vision_get_exposure(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -426,10 +439,10 @@ int32_t vision_get_exposure(uint8_t port);
  * #define VISION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Number of Objects Detected: %d\n", vision_get_object_count(VISION_PORT));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         printf("Number of Objects Detected: %ld\n", vision_get_object_count(VISION_PORT));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -443,20 +456,23 @@ int32_t vision_get_object_count(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
  *
- * \return The current RGB white balance setting of the sensor.
+ * \return The current RGB white balance setting of the sensor, or `PROS_ERR` if
+ * an error occurred.
  *
  * \b Example
  * \code
  * #define VISION_PORT 1
- * #define VISION_WHITE 0xff
+ * #define VISION_WHITE 0xffffff
  *
  * void initialize() {
- *   if (vision_get_white_balance(VISION_PORT) != VISION_WHITE)
- *     vision_set_white_balance(VISION_PORT, VISION_WHITE);
+ *     if (vision_get_white_balance(VISION_PORT) != VISION_WHITE) {
+ *         vision_set_white_balance(VISION_PORT, VISION_WHITE);
+ *     }
  * }
  * \endcode
  */
@@ -476,8 +492,8 @@ int32_t vision_get_white_balance(uint8_t port);
  * #define EXAMPLE_SIG 1
  *
  * void opcontrol() {
- *   vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
- *   vision_print_signature(sig);
+ *     vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
+ *     vision_print_signature(sig);
  * }
  * \endcode
  */
@@ -489,10 +505,11 @@ int32_t vision_print_signature(const vision_signature_s_t sig);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `ENXIO`: The given value is not within the range of V5 ports (1-21), or
- *   fewer than `object_count` number of objects were found.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
- * - `EDOM`: `size_id` is greater than the number of available objects.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
+ * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -506,9 +523,10 @@ int32_t vision_print_signature(const vision_signature_s_t sig);
  *
  * \return The number of object signatures copied. This number will be less than
  * `object_count` if there are fewer objects detected by the vision sensor.
- * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
- * than `size_id` were found. All objects in `object_arr` that were not found are
- * given `VISION_OBJECT_ERR_SIG` as their signature.
+ * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+ * `size_id` objects were found. If reading an object fails, the number copied
+ * before the failure is returned. All objects in `object_arr` that were not found
+ * are given `VISION_OBJECT_ERR_SIG` as their signature.
  *
  * \b Example
  * \code
@@ -516,13 +534,13 @@ int32_t vision_print_signature(const vision_signature_s_t sig);
  * #define NUM_VISION_OBJECTS 4
  *
  * void opcontrol() {
- *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
- *   while (true) {
- *     vision_read_by_size(VISION_PORT, 0, NUM_VISION_OBJECTS, object_arr);
- *     printf("sig: %d", object_arr[0].signature);
- *     // Prints the signature of the largest object found
- *     delay(2);
- *   }
+ *     vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+ *     while (true) {
+ *         vision_read_by_size(VISION_PORT, 0, NUM_VISION_OBJECTS, object_arr);
+ *         printf("sig: %d", object_arr[0].signature);
+ *         // Prints the signature of the largest object found
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -535,10 +553,13 @@ int32_t vision_read_by_size(uint8_t port, const uint32_t size_id, const uint32_t
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `ENXIO`: The given value is not within the range of V5 ports (1-21), or
- *   fewer than `object_count` number of objects were found.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
- * - `EDOM`: `size_id` is greater than the number of available objects.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EINVAL`: `sig_id` is outside the range [1-7].
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects,
+ *   or fewer than `object_count` matching objects were found.
+ * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -554,9 +575,10 @@ int32_t vision_read_by_size(uint8_t port, const uint32_t size_id, const uint32_t
  *
  * \return The number of object signatures copied. This number will be less than
  * `object_count` if there are fewer objects detected by the vision sensor.
- * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
- * than `size_id` were found. All objects in `object_arr` that were not found are
- * given `VISION_OBJECT_ERR_SIG` as their signature.
+ * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+ * `size_id` objects were found. If reading an object fails, the number copied
+ * before the failure is returned. All objects in `object_arr` that were not found
+ * are given `VISION_OBJECT_ERR_SIG` as their signature.
  *
  * \b Example
  * \code
@@ -565,13 +587,13 @@ int32_t vision_read_by_size(uint8_t port, const uint32_t size_id, const uint32_t
  * #define NUM_VISION_OBJECTS 4
  *
  * void opcontrol() {
- *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
- *   while (true) {
- *     vision_read_by_sig(VISION_PORT, 0, EXAMPLE_SIG, NUM_VISION_OBJECTS, object_arr);
- *     printf("sig: %d", object_arr[0].signature);
- *     // Prints "sig: 1"
- *     delay(2);
- *   }
+ *     vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+ *     while (true) {
+ *         vision_read_by_sig(VISION_PORT, 0, EXAMPLE_SIG, NUM_VISION_OBJECTS, object_arr);
+ *         printf("sig: %d", object_arr[0].signature);
+ *         // Prints "sig: 1"
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -584,9 +606,12 @@ int32_t vision_read_by_sig(uint8_t port, const uint32_t size_id, const uint32_t 
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `ENXIO`: The given value is not within the range of V5 ports (1-21), or
- *   fewer than `object_count` number of objects were found.
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EDOM`: `size_id` is greater than or equal to the number of available objects,
+ *   or fewer than `object_count` matching objects were found.
+ * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -602,9 +627,10 @@ int32_t vision_read_by_sig(uint8_t port, const uint32_t size_id, const uint32_t 
  *
  * \return The number of object signatures copied. This number will be less than
  * `object_count` if there are fewer objects detected by the vision sensor.
- * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
- * than `size_id` were found. All objects in `object_arr` that were not found are
- * given `VISION_OBJECT_ERR_SIG` as their signature.
+ * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+ * `size_id` objects were found. If reading an object fails, the number copied
+ * before the failure is returned. All objects in `object_arr` that were not found
+ * are given `VISION_OBJECT_ERR_SIG` as their signature.
  *
  * \b Example
  * \code
@@ -614,14 +640,15 @@ int32_t vision_read_by_sig(uint8_t port, const uint32_t size_id, const uint32_t 
  * #define NUM_VISION_OBJECTS 4
  *
  * void opcontrol() {
- *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
- *   vision_color_code_t code1 = vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
- *   while (true) {
- *     vision_read_by_code(VISION_PORT, 0, code1, NUM_VISION_OBJECTS, object_arr);
- *     printf("sig: %d", object_arr[0].signature);
- *     // Prints the signature of the largest object found
- *     delay(2);
- *   }
+ *     vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+ *     vision_color_code_t code1 =
+ *         vision_create_color_code(VISION_PORT, EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
+ *     while (true) {
+ *         vision_read_by_code(VISION_PORT, 0, code1, NUM_VISION_OBJECTS, object_arr);
+ *         printf("sig: %d", object_arr[0].signature);
+ *         // Prints the signature of the largest object found
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -631,12 +658,22 @@ int32_t vision_read_by_code(uint8_t port, const uint32_t size_id, const vision_c
 /**
  * Gets the object detection signature with the given id number.
  *
+ * This function uses the following values of `errno` when an error state is
+ * reached:
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EINVAL`: `signature_id` is outside the range [1-7].
+ * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
+ *
  * \param port
  *        The V5 port number from 1-21
  * \param signature_id
  *        The signature id to read
  *
  * \return A `vision_signature_s_t` containing information about the signature.
+ * Its `id` is `VISION_OBJECT_ERR_SIG` if an error occurred.
  *
  * \b Example
  * \code
@@ -644,8 +681,8 @@ int32_t vision_read_by_code(uint8_t port, const uint32_t size_id, const vision_c
  * #define EXAMPLE_SIG 1
  *
  * void opcontrol() {
- *   vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
- *   vision_print_signature(sig);
+ *     vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
+ *     vision_print_signature(sig);
  * }
  * \endcode
  */
@@ -656,6 +693,14 @@ vision_signature_s_t vision_get_signature(uint8_t port, const uint8_t signature_
  *
  * \note This saves the signature in volatile memory, and the signature will be
  * lost as soon as the sensor is powered down.
+ *
+ * This function uses the following values of `errno` when an error state is
+ * reached:
+ *
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EINVAL`: `signature_id` is outside the range [1-7].
  *
  * \param port
  *        The V5 port number from 1-21
@@ -672,9 +717,9 @@ vision_signature_s_t vision_get_signature(uint8_t port, const uint8_t signature_
  * #define EXAMPLE_SIG 1
  *
  * void opcontrol() {
- *   vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
- *   sig.range = 10.0;
- *   vision_set_signature(VISION_PORT, EXAMPLE_SIG, &sig);
+ *     vision_signature_s_t sig = vision_get_signature(VISION_PORT, EXAMPLE_SIG);
+ *     sig.range = 10.0;
+ *     vision_set_signature(VISION_PORT, EXAMPLE_SIG, &sig);
  * }
  * \endcode
  */
@@ -688,6 +733,7 @@ int32_t vision_set_signature(uint8_t port, const uint8_t signature_id, vision_si
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EINVAL`: `enable` was not 0 or 1.
  *
  * \param port
@@ -703,7 +749,7 @@ int32_t vision_set_signature(uint8_t port, const uint8_t signature_id, vision_si
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   vision_set_auto_white_balance(VISION_PORT, true);
+ *     vision_set_auto_white_balance(VISION_PORT, true);
  * }
  * \endcode
  */
@@ -717,6 +763,7 @@ int32_t vision_set_auto_white_balance(uint8_t port, const uint8_t enable);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -731,8 +778,9 @@ int32_t vision_set_auto_white_balance(uint8_t port, const uint8_t enable);
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   if (vision_get_exposure(VISION_PORT) < 50)
- *     vision_set_exposure(VISION_PORT, 50);
+ *     if (vision_get_exposure(VISION_PORT) < 50) {
+ *         vision_set_exposure(VISION_PORT, 50);
+ *     }
  * }
  * \endcode
  */
@@ -746,6 +794,7 @@ int32_t vision_set_exposure(uint8_t port, const uint8_t exposure);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -760,7 +809,7 @@ int32_t vision_set_exposure(uint8_t port, const uint8_t exposure);
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   vision_set_led(VISION_PORT, COLOR_BLANCHED_ALMOND);
+ *     vision_set_led(VISION_PORT, COLOR_BLANCHED_ALMOND);
  * }
  * \endcode
  */
@@ -774,6 +823,7 @@ int32_t vision_set_led(uint8_t port, const int32_t rgb);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -786,10 +836,10 @@ int32_t vision_set_led(uint8_t port, const int32_t rgb);
  * \b Example
  * \code
  * #define VISION_PORT 1
- * #define VISION_WHITE 0xff
+ * #define VISION_WHITE 0xffffff
  *
  * void initialize() {
- *   vision_set_white_balance(VISION_PORT, VISION_WHITE);
+ *     vision_set_white_balance(VISION_PORT, VISION_WHITE);
  * }
  * \endcode
  */
@@ -807,6 +857,7 @@ int32_t vision_set_white_balance(uint8_t port, const int32_t rgb);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -821,7 +872,7 @@ int32_t vision_set_white_balance(uint8_t port, const int32_t rgb);
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   vision_set_zero_point(VISION_PORT, E_VISION_ZERO_CENTER);
+ *     vision_set_zero_point(VISION_PORT, E_VISION_ZERO_CENTER);
  * }
  * \endcode
  */
@@ -834,6 +885,8 @@ int32_t vision_set_zero_point(uint8_t port, vision_zero_e_t zero_point);
  * reached:
  *
  * - `ENXIO`: The given port is not within the range of V5 ports (1-21).
+ * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EACCES`: Another resource is currently trying to access the port.
  *
  * \param port
@@ -849,7 +902,7 @@ int32_t vision_set_zero_point(uint8_t port, vision_zero_e_t zero_point);
  * #define VISION_PORT 1
  *
  * void initialize() {
- *   vision_set_wifi_mode(VISION_PORT, 0);
+ *     vision_set_wifi_mode(VISION_PORT, 0);
  * }
  * \endcode
  */

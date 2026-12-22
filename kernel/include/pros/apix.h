@@ -11,7 +11,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -64,11 +64,18 @@ typedef void* sem_t;
  *
  * \b Example
  * \code
- * task_t task = task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                           TASK_STACK_DEPTH_DEFAULT, "task_fn");
- * task_delay(1000);
- * // in another task somewhere else, this will abort the task_delay above:
- * task_abort_delay(task);
+ * void task_fn(void *param) {
+ *     task_delay(10000);
+ *     printf("%s is awake\n", (char *)param);
+ * }
+ *
+ * void opcontrol(void) {
+ *     task_t task = task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                               TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *     task_delay(1000);
+ *     // in another task somewhere else, this will abort the task_delay above:
+ *     task_abort_delay(task);
+ * }
  * \endcode
  */
 bool task_abort_delay(task_t task);
@@ -87,15 +94,23 @@ bool task_abort_delay(task_t task);
  *
  * \b Example
  * \code
- * task_t task_to_delete = task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                                     TASK_STACK_DEPTH_DEFAULT, "task_fn");
- * task_t task_to_notify = task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                                     TASK_STACK_DEPTH_DEFAULT, "task_fn2");
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         task_delay(20);
+ *     }
+ * }
  *
- * task_notify_ext(task_to_notify, 0, NOTIFY_ACTION_INCR, NULL);
+ * void opcontrol(void) {
+ *     task_t task_to_delete = task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                         TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *     task_t task_to_notify = task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                         TASK_STACK_DEPTH_DEFAULT, "task_fn2");
  *
- * task_notify_when_deleting(task_to_delete, task_get_current(), 0, NOTIFY_ACTION_NONE);
- * task_delete(task_to_delete);
+ *     task_notify_ext(task_to_notify, 0, NOTIFY_ACTION_INCR, NULL);
+ *
+ *     task_notify_when_deleting(task_to_delete, task_get_current(), 0, NOTIFY_ACTION_NONE);
+ *     task_delete(task_to_delete);
+ * }
  * \endcode
  */
 void task_notify_when_deleting(task_t target_task, task_t task_to_notify, uint32_t value,
@@ -112,31 +127,35 @@ void task_notify_when_deleting(task_t target_task, task_t task_to_notify, uint32
  *
  * \b Example
  * \code
- * mutex_t mutex = mutex_create();
+ * mutex_t mutex;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     mutex_take(mutex, 1000);
- *     // critical section
- *     mutex_give(mutex);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         mutex_take(mutex, 1000);
+ *         // critical section
+ *         mutex_give(mutex);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     mutex = mutex_create();
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  *
  * void opcontrol(void) {
- *   while (1) {
- *     if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
- *       task_t owner = mutex_get_owner(mutex);
- *       if (owner != NULL) {
- *         printf("Mutex is owned by task %s", task_get_name(owner));
- *       } else {
- *         printf("Mutex is not owned");
- *       }
+ *     while (1) {
+ *         if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
+ *             task_t owner = mutex_get_owner(mutex);
+ *             if (owner != NULL) {
+ *                 printf("Mutex is owned by task %s", task_get_name(owner));
+ *             } else {
+ *                 printf("Mutex is not owned");
+ *             }
+ *         }
+ *         task_delay(20);
  *     }
- *     task_delay(20);
- *   }
  * }
  * \endcode
  */
@@ -156,18 +175,22 @@ task_t mutex_get_owner(mutex_t mutex);
  * \b Example
  * \code
  * // Binary semaphore acts as a mutex
- * sem_t sem = sem_create(1, 0);
+ * sem_t sem;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     sem_wait(sem, 1000);
- *     // critical section
- *     sem_post(sem);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         sem_wait(sem, 1000);
+ *         // critical section
+ *         sem_post(sem);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     sem = sem_create(1, 1);
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 sem_t sem_create(uint32_t max_count, uint32_t init_count);
@@ -181,28 +204,33 @@ sem_t sem_create(uint32_t max_count, uint32_t init_count);
  * \b Example
  * \code
  * // Binary semaphore acts as a mutex
- * sem_t sem = sem_create(1, 0);
+ * sem_t sem;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     sem_wait(sem, 1000);
- *     // critical section
- *     sem_post(sem);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         sem_wait(sem, 1000);
+ *         // critical section
+ *         sem_post(sem);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     sem = sem_create(1, 1);
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  *
  * void opcontrol(void) {
- *   while (1) {
- *     if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
- *       // honestly this is a bad example because you should never
- *       // delete a semaphore like this
- *       sem_delete(sem);
+ *     while (1) {
+ *         if (controller_get_digital(E_CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_UP)) {
+ *             // honestly this is a bad example because you should never
+ *             // delete a semaphore like this
+ *             sem_delete(sem);
+ *             sem = NULL;
+ *         }
+ *         task_delay(20);
  *     }
- *     task_delay(20);
- *   }
  * }
  * \endcode
  */
@@ -216,18 +244,23 @@ void sem_delete(sem_t sem);
  * \b Example
  * \code
  * // Binary semaphore acts as a mutex
- * sem_t sem = sem_binary_create();
+ * sem_t sem;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     sem_wait(sem, 1000);
- *     // critical section
- *     sem_post(sem);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         sem_wait(sem, 1000);
+ *         // critical section
+ *         sem_post(sem);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     sem = sem_binary_create();
+ *     sem_post(sem);
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 sem_t sem_binary_create(void);
@@ -239,41 +272,46 @@ sem_t sem_binary_create(void);
  * \param sem
  *        Semaphore to wait on
  * \param timeout
- *        Time to wait before the semaphore's becomes available. A timeout of 0
+ *        Time to wait before the semaphore becomes available. A timeout of 0
  *        can be used to poll the semaphore. `TIMEOUT_MAX` can be used to block
  *        indefinitely.
  *
- * \return `true` if the semaphore was successfully taken, `false` otherwise. If
- * `false` is returned, then `errno` is set with a hint about why the semaphore
- * couldn't be taken.
+ * \return `true` if the semaphore was successfully taken, `false` otherwise.
+ * `errno` is set to `EINVAL` if `sem` is `NULL`; it is not set when the wait
+ * times out.
  *
  * \b Example
  * \code
  * // Binary semaphore acts as a mutex
- * sem_t sem = sem_create(1, 0);
+ * sem_t sem;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     if(!sem_wait(sem, 1000)) {
- *       printf("Failed to take semaphore");
- *       task_delay(1000);
- *       continue;
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         if (!sem_wait(sem, 1000)) {
+ *             printf("Failed to take semaphore");
+ *             task_delay(1000);
+ *             continue;
+ *         }
+ *         // critical section
+ *         sem_post(sem);
+ *         task_delay(1000);
  *     }
- *     // critical section
- *     sem_post(sem);
- *     task_delay(1000);
- *   }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     sem = sem_create(1, 1);
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  *
  * void opcontrol(void) {
- *   while (1) {
- *     if (sem_wait(sem, 0)) {
- *       printf("Semaphore is available");
+ *     while (1) {
+ *         if (sem_wait(sem, 0)) {
+ *             printf("Semaphore is available");
+ *             sem_post(sem);
+ *         }
+ *         task_delay(20);
  *     }
- *     task_delay(20);
- *   }
  * }
  * \endcode
  */
@@ -286,24 +324,28 @@ bool sem_wait(sem_t sem, uint32_t timeout);
  *        Semaphore to post
  *
  * \return `true` if the value was incremented, `false` otherwise. If `false` is
- * returned, then `errno` is set with a hint about why the semaphore couldn't be
- * taken.
+ * returned, then `errno` is set to `ENOSPC` if the semaphore is already at its
+ * maximum count, or `EINVAL` if `sem` is `NULL`.
  *
  * \b Example
  * \code
  * // Binary semaphore acts as a mutex
- * sem_t sem = sem_create(1, 0);
+ * sem_t sem;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     sem_post(sem); // increments, mimicking to "claim"
- *     // critical section
- *     sem_post(sem);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         sem_wait(sem, 1000); // decrements, mimicking to "claim"
+ *         // critical section
+ *         sem_post(sem);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *             TASK_STACK_DEPTH_DEFAULT, "task_fn");
+ *
+ * void initialize(void) {
+ *     sem = sem_create(1, 1);
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 bool sem_post(sem_t sem);
@@ -319,16 +361,18 @@ bool sem_post(sem_t sem);
  *
  * \b Example
  * \code
- * // Binary semaphore acts as a mutex
- * sem_t sem = sem_create(1, 0);
- * printf("semaphore count: %d", sem_get_count(sem));
- * // semaphore count: 0
- * sem_post(sem);
- * printf("semaphore count: %d", sem_get_count(sem));
- * // semaphore count: 1
- * sem_wait(sem, 1000);
- * printf("semaphore count: %d", sem_get_count(sem));
- * // semaphore count: 0
+ * void initialize(void) {
+ *     // Binary semaphore acts as a mutex
+ *     sem_t sem = sem_create(1, 0);
+ *     printf("semaphore count: %lu", sem_get_count(sem));
+ *     // semaphore count: 0
+ *     sem_post(sem);
+ *     printf("semaphore count: %lu", sem_get_count(sem));
+ *     // semaphore count: 1
+ *     sem_wait(sem, 1000);
+ *     printf("semaphore count: %lu", sem_get_count(sem));
+ *     // semaphore count: 0
+ * }
  * \endcode
  */
 uint32_t sem_get_count(sem_t sem);
@@ -347,11 +391,11 @@ uint32_t sem_get_count(sem_t sem);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_waiting(queue));
+ *     queue_t queue = queue_create(10, sizeof(int));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     printf("queue length: %lu", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -375,11 +419,11 @@ queue_t queue_create(uint32_t length, uint32_t item_size);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_waiting(queue));
+ *     queue_t queue = queue_create(10, sizeof(int));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     printf("queue length: %lu", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -398,16 +442,16 @@ bool queue_prepend(queue_t queue, const void* item, uint32_t timeout);
  *        to attempt to post without blocking. `TIMEOUT_MAX` can be used to block
  *        indefinitely.
  *
- * \return `true` if the item was prepended, `false` otherwise.
+ * \return `true` if the item was appended, `false` otherwise.
  *
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   printf("queue length: %d", queue_get_waiting(queue));
+ *     queue_t queue = queue_create(10, sizeof(int));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     printf("queue length: %lu", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -430,14 +474,14 @@ bool queue_append(queue_t queue, const void* item, uint32_t timeout);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   char* item = "Hello! this is a test";
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   char* recv = malloc(sizeof("Hello! this is a test"));
- *   queue_peek(queue, recv, 1000);
- *   printf("Queue: %s", recv);
- *   free(recv);
+ *     queue_t queue = queue_create(10, sizeof("Hello! this is a test"));
+ *     char *item = "Hello! this is a test";
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     char *recv = malloc(sizeof("Hello! this is a test"));
+ *     queue_peek(queue, recv, 1000);
+ *     printf("Queue: %s", recv);
+ *     free(recv);
  * }
  * \endcode
  */
@@ -461,14 +505,14 @@ bool queue_peek(queue_t queue, void* const buffer, uint32_t timeout);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   char* item = "Hello! this is a test";
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   char* recv = malloc(sizeof("Hello! this is a test"));
- *   queue_recv(queue, recv, 1000);
- *   printf("Queue: %s", recv);
- *   free(recv);
+ *     queue_t queue = queue_create(10, sizeof("Hello! this is a test"));
+ *     char *item = "Hello! this is a test";
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     char *recv = malloc(sizeof("Hello! this is a test"));
+ *     queue_recv(queue, recv, 1000);
+ *     printf("Queue: %s", recv);
+ *     free(recv);
  * }
  * \endcode
  */
@@ -485,12 +529,12 @@ bool queue_recv(queue_t queue, void* const buffer, uint32_t timeout);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
+ *     queue_t queue = queue_create(10, sizeof(int));
  *
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   printf("queue waiting: %d", queue_get_waiting(queue));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     printf("queue waiting: %lu", queue_get_waiting(queue));
  * }
  * \endcode
  */
@@ -507,12 +551,12 @@ uint32_t queue_get_waiting(const queue_t queue);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
+ *     queue_t queue = queue_create(10, sizeof(int));
  *
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   printf("queue available: %d", queue_get_available(queue));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     printf("queue available: %lu", queue_get_available(queue));
  * }
  * \endcode
  */
@@ -527,8 +571,8 @@ uint32_t queue_get_available(const queue_t queue);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   queue_delete(queue);
+ *     queue_t queue = queue_create(10, sizeof(int));
+ *     queue_delete(queue);
  * }
  * \endcode
  */
@@ -543,11 +587,11 @@ void queue_delete(queue_t queue);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   queue_t queue = queue_create(10, sizeof(int));
- *   int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
- *   queue_prepend(queue, item, 1000);
- *   queue_append(queue, item, 1000);
- *   queue_reset(queue);
+ *     queue_t queue = queue_create(10, sizeof(int));
+ *     int item[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+ *     queue_prepend(queue, item, 1000);
+ *     queue_append(queue, item, 1000);
+ *     queue_reset(queue);
  * }
  * \endcode
  */
@@ -562,13 +606,13 @@ void queue_reset(queue_t queue);
  * Registers a device in the given zero-indexed port.
  *
  * Registers a device of the given type in the given port into the registry, if
- * that type of device is detected to be plugged in to that port.
+ * no other type of device is detected to be plugged in to that port.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (0-20).
- * - `EADDRINUSE`: The port is already registered to another device, or a
+ * - `EADDRINUSE`: The port is already registered to a device, or a
  *   different device than specified is plugged in.
  *
  * \param port
@@ -581,7 +625,7 @@ void queue_reset(queue_t queue);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   registry_bind_port(1, E_DEVICE_MOTOR);
+ *     registry_bind_port(1, E_DEVICE_MOTOR);
  * }
  * \endcode
  */
@@ -605,8 +649,8 @@ int registry_bind_port(uint8_t port, v5_device_e_t device_type);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   registry_bind_port(1, E_DEVICE_MOTOR);
- *   registry_unbind_port(1);
+ *     registry_bind_port(1, E_DEVICE_MOTOR);
+ *     registry_unbind_port(1);
  * }
  * \endcode
  */
@@ -629,8 +673,8 @@ int registry_unbind_port(uint8_t port);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   registry_bind_port(1, E_DEVICE_MOTOR);
- *   printf("port 1 is registered to a motor: %d", registry_get_bound_type(1) == E_DEVICE_MOTOR);
+ *     registry_bind_port(1, E_DEVICE_MOTOR);
+ *     printf("port 1 is registered to a motor: %d", registry_get_bound_type(1) == E_DEVICE_MOTOR);
  * }
  * \endcode
  */
@@ -653,8 +697,8 @@ v5_device_e_t registry_get_bound_type(uint8_t port);
  * \b Example
  * \code
  * void opcontrol(void) {
- *   registry_bind_port(1, E_DEVICE_MOTOR);
- *   printf("port 1 is registered to a motor: %d", registry_get_plugged_type(1) == E_DEVICE_MOTOR);
+ *     registry_bind_port(1, E_DEVICE_MOTOR);
+ *     printf("port 1 has a motor plugged in: %d", registry_get_plugged_type(1) == E_DEVICE_MOTOR);
  * }
  * \endcode
  */
@@ -670,7 +714,7 @@ v5_device_e_t registry_get_plugged_type(uint8_t port);
  *
  * \warning This function must be called BEFORE the PROS daemon starts.
  * The easiest way to achieve this is to NOT call this function directly,
- * and instead use the `BANNER_ENABLE` macro.
+ * and instead use the `ENABLE_BANNER` macro.
  *
  * \param enabled
  *        Whether the banner should be enabled or disabled.
@@ -716,10 +760,13 @@ void enable_banner(bool enabled);
  * \param extra_arg
  *        An argument to pass in based on the action
  *
+ * \return `0` if the action succeeded or `PROS_ERR` if it failed, setting
+ * `errno`.
+ *
  * \b Example
  * \code
  * void opcontrol(void) {
- *   serctl(SERCTL_DISABLE_COBS, NULL);
+ *     serctl(SERCTL_DISABLE_COBS, NULL);
  * }
  * \endcode
  */
@@ -750,11 +797,16 @@ int32_t serctl(const uint32_t action, void* const extra_arg);
  * \param extra_arg
  *        An argument to pass in based on the action
  *
+ * \return A value that depends on the action, or `-1` (`PROS_ERR` for an
+ * unsupported action) if the operation failed, setting `errno`.
+ *
  * \b Example
  * \code
+ * #include <fcntl.h>
+ *
  * void opcontrol(void) {
- *   int32_t fd = open("/dev/1", O_RDWR);
- *   fdctl(fd, DEVCTL_SET_BAUDRATE, (void*) 9600);
+ *     int32_t fd = open("/dev/1", O_RDWR);
+ *     fdctl(fd, DEVCTL_SET_BAUDRATE, (void *)9600);
  * }
  * \endcode
  */
@@ -770,6 +822,7 @@ int32_t fdctl(int file, const uint32_t action, void* const extra_arg);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -782,8 +835,8 @@ int32_t fdctl(int file, const uint32_t action, void* const extra_arg);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_set_reversed(1, true);
- *   printf("Is this motor reversed? %d\n", motor_is_reversed(1));
+ *     motor_set_reversed(1, true);
+ *     printf("Is this motor reversed? %d\n", motor_is_reversed(1));
  * }
  * \endcode
  */
@@ -797,6 +850,7 @@ int32_t motor_set_reversed(int8_t port, const bool reverse);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -807,8 +861,8 @@ int32_t motor_set_reversed(int8_t port, const bool reverse);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Is the motor reversed? %d\n", motor_is_reversed(1));
- *   // Prints "Is the motor reversed? 0"
+ *     printf("Is the motor reversed? %d\n", motor_is_reversed(1));
+ *     // Prints "Is the motor reversed? 0"
  * }
  * \endcode
  */

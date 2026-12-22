@@ -110,6 +110,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param voltage
 	 *        The new motor voltage from -127 to 127
@@ -133,6 +134,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The absolute position to move to in the motor's encoder units
@@ -148,7 +150,7 @@ class AbstractMotor {
 	 * Sets the relative target position for the motor to move to.
 	 *
 	 * This movement is relative to the current position of the motor as given in
-	 * pros::Motor::motor_get_position(). Providing 10.0 as the position parameter
+	 * pros::Motor::get_position(). Providing 10.0 as the position parameter
 	 * would result in the motor moving clockwise 10 units, no matter what the
 	 * current position is.
 	 *
@@ -159,6 +161,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The relative position to move to in the motor's encoder units
@@ -176,16 +179,17 @@ class AbstractMotor {
 	 * This velocity corresponds to different actual speeds depending on the
 	 * gearset used for the motor. This results in a range of +-100 for
 	 * E_MOTOR_GEARSET_36, +-200 for E_MOTOR_GEARSET_18, and +-600 for
-	 * E_MOTOR_GEARSET_6. The velocity is held with PID to ensure consistent
+	 * E_MOTOR_GEARSET_06. The velocity is held with PID to ensure consistent
 	 * speed, as opposed to setting the motor's voltage.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param velocity
-	 *        The new motor velocity from -+-100, +-200, or +-600 depending on the
+	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -200,6 +204,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
@@ -213,26 +218,31 @@ class AbstractMotor {
 	 * Stops the motor using the currently configured brake mode.
 	 *
 	 * This function sets motor velocity to zero, which will cause it to act
-	 * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+	 * according to the set brake mode. If brake mode is set to `pros::MotorBrake::hold`,
 	 * this function may behave differently than calling `move_absolute(0)`
-	 * or `motor_move_relative(0)`.
+	 * or `move_relative(0)`.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
 	 */
 	virtual std::int32_t brake(void) const = 0;
 
 	/**
-	 * Changes the output velocity for a profiled movement (motor_move_absolute or
-	 * motor_move_relative). This will have no effect if the motor is not following
+	 * Changes the output velocity for a profiled movement (move_absolute or
+	 * move_relative). This will have no effect if the motor is not following
 	 * a profiled movement.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param velocity
 	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
@@ -251,9 +261,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The target position in its encoder units or `PROS_ERR_F` if the
@@ -268,6 +279,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the target position(s) in its encoder units or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
@@ -281,9 +293,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The commanded motor velocity from +-100, +-200, or +-600, or
@@ -298,6 +311,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the commanded motor velocity/velocities from +-100,
 	 * +-200, or +-600, or `PROS_ERR` if the operation failed, setting `errno`.
@@ -318,9 +332,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's actual velocity in RPM or `PROS_ERR_F` if the operation
@@ -335,6 +350,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' actual velocity/velocities in RPM or `PROS_ERR_F`
 	 * if the operation failed, setting `errno`.
@@ -348,9 +364,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's current in mA or `PROS_ERR` if the operation failed,
@@ -365,6 +382,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' current(s) in mA or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -378,9 +396,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` for moving in the positive direction, `-1` for moving in the
@@ -395,6 +414,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing 1 for moving in the positive direction, -1 for moving in the
 	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
@@ -412,9 +432,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's efficiency in percent or `PROS_ERR_F` if the operation
@@ -433,6 +454,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' efficiency/efficiencies in percent or `PROS_ERR_F` if the operation
 	 * failed, setting `errno`.
@@ -448,9 +470,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A bitfield containing the motor's faults.
@@ -466,8 +489,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A bitfield containing the motor's/motors' faults.
+	 * \return A vector containing the bitfield(s) of the motor's/motors' faults.
 	 */
 	virtual std::vector<std::uint32_t> get_faults_all(void) const = 0;
 	/**
@@ -479,9 +503,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return A bitfield containing the motor's flags.
@@ -497,8 +522,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A bitfield containing the motor's/motors' flags.
+	 * \return A vector containing the bitfield(s) of the motor's/motors' flags.
 	 */
 	virtual std::vector<std::uint32_t> get_flags_all(void) const = 0;
 
@@ -509,9 +535,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's absolute position in its encoder units or `PROS_ERR_F`
@@ -526,6 +553,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 
 	 *
 	 * \return A vector containing the motor's/motors' absolute position(s) in its encoder units or `PROS_ERR_F`
@@ -540,9 +568,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's power draw in Watts or `PROS_ERR_F` if the operation
@@ -557,6 +586,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' power draw in Watts or `PROS_ERR_F` if the operation
 	 * failed, setting `errno`.
@@ -564,41 +594,43 @@ class AbstractMotor {
 	virtual std::vector<double> get_power_all(void) const = 0;
 
 	/**
-	 * Gets the raw encoder count of the motor at a given timestamp.
+	 * Gets the raw encoder count of the motor and its timestamp.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \param[in] timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
-	 * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
+	 * \return The raw encoder count at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 */
 	virtual std::int32_t get_raw_position(std::uint32_t* const timestamp, const std::uint8_t index = 0) const = 0;
 
 	/**
-	 * Gets a vector of the raw encoder count(s) of the motor(s) at a given timestamp.
+	 * Gets a vector of the raw encoder count(s) of the motor(s) and their timestamp.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \param timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
-	 * \return A vector containing the raw encoder count(s) at the given timestamp or `PROS_ERR` if the
+	 * \return A vector containing the raw encoder count(s) at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 */
 	virtual std::vector<std::int32_t> get_raw_position_all(std::uint32_t* const timestamp) const = 0;
@@ -610,9 +642,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's temperature in degrees Celsius or `PROS_ERR_F` if the
@@ -627,6 +660,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' temperature(s) in degrees Celsius or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
@@ -639,9 +673,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's torque in Nm or `PROS_ERR_F` if the operation failed,
@@ -656,6 +691,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' torque(s) in Nm or `PROS_ERR_F` if the operation failed,
 	 * setting `errno`.
@@ -668,12 +704,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
-	 * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * \return The motor's voltage in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 */
 	virtual std::int32_t get_voltage(const std::uint8_t index = 0) const = 0;
@@ -685,8 +722,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing the motor's/motors' voltage(s) in mV or `PROS_ERR_F` if the operation failed,
+	 * \return A vector containing the motor's/motors' voltage(s) in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 */
 	virtual std::vector<std::int32_t> get_voltage_all(void) const = 0;
@@ -698,9 +736,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the motor's current limit is being exceeded and `0` if the
@@ -716,8 +755,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return `1` if the motor's current limit is being exceeded and `0` if the
+	 * \return A vector containing `1` if the motor's current limit is being exceeded and `0` if the
 	 * current limit is not exceeded, or `PROS_ERR` if the operation failed, setting
 	 * `errno`.
 	 */
@@ -730,9 +770,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
@@ -747,8 +788,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
+	 * \return A vector containing `1` if the temperature limit is exceeded and `0` if the temperature is
 	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 */
 	virtual std::vector<std::int32_t> is_over_temp_all(void) const = 0;
@@ -767,13 +809,14 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return One of MotorBrake, according to what was set for the
-	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * motor, or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 */
 	virtual MotorBrake get_brake_mode(const std::uint8_t index = 0) const = 0;
 
@@ -784,9 +827,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing MotorBrake(s), according to what was set for the
-	 * motor(s), or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * motor(s), or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 */
 	virtual std::vector<MotorBrake> get_brake_mode_all(void) const = 0;
 
@@ -799,9 +843,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return The motor's current limit in mA or `PROS_ERR` if the operation failed,
@@ -818,6 +863,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's/motors' current limit(s) in mA or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -831,13 +877,14 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return One of MotorUnits according to what is set for the
-	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * motor or pros::MotorUnits::invalid if the operation failed.
 	 */
 	virtual MotorUnits get_encoder_units(const std::uint8_t index = 0) const = 0;
 
@@ -848,9 +895,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector of MotorUnits according to what is set for the
-	 * motor(s) or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * motor(s) or pros::MotorUnits::invalid if the operation failed.
 	 */
 	virtual std::vector<MotorUnits> get_encoder_units_all(void) const = 0;
 
@@ -861,9 +909,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return One of MotorGears according to what is set for the motor,
@@ -878,6 +927,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector of MotorGears according to what is set for the motor(s),
 	 * or pros::MotorGears::invalid if the operation failed.
@@ -885,7 +935,7 @@ class AbstractMotor {
 	virtual std::vector<MotorGears> get_gearing_all(void) const = 0;
 
 	/**
-	 * @brief Gets returns a vector with all the port numbers in the motor group.
+	 * @brief Returns a vector with all the port numbers in the motor group.
 	 *
 	 * @return std::vector<std::int8_t>
 	 */
@@ -901,12 +951,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
-	 * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * \return The motor's voltage limit in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 */
 	virtual std::int32_t get_voltage_limit(const std::uint8_t index = 0) const = 0;
@@ -921,8 +972,9 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing the motor's/motors' voltage limit(s) in V or `PROS_ERR` if the operation failed,
+	 * \return A vector containing the motor's/motors' voltage limit(s) in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 */
 	virtual std::vector<std::int32_t> get_voltage_limit_all(void) const = 0;
@@ -934,9 +986,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the motor has been reversed and `0` if the motor was not
@@ -951,6 +1004,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the motor has been reversed and `0` if the motor was not
 	 * reversed, or `PROS_ERR` if the operation failed, setting `errno`.
@@ -964,9 +1018,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return One of MotorType according to the type of the motor,
@@ -981,6 +1036,7 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector of MotorType according to the type(s) of the motor(s),
 	 * or pros::MotorType::invalid if the operation failed.
@@ -995,12 +1051,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1017,12 +1074,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1038,12 +1096,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param units
 	 *        The new motor encoder units
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1054,19 +1113,20 @@ class AbstractMotor {
 	virtual std::int32_t set_encoder_units_all(const MotorUnits units) const = 0;
 	virtual std::int32_t set_encoder_units_all(const pros::motor_encoder_units_e_t units) const = 0;
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1085,13 +1145,13 @@ class AbstractMotor {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EOVERFLOW`: The index is out of bounds.
 	 *
 	 * \param reverse
 	 *        True reverses the motor, false is default
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1101,18 +1161,19 @@ class AbstractMotor {
 	virtual std::int32_t set_reversed_all(const bool reverse) = 0;
 
 	/**
-	 * Sets the voltage limit for the motor in Volts.
+	 * Sets the voltage limit for the motor in millivolts.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param limit
-	 *        The new voltage limit in Volts
+	 *        The new voltage limit in millivolts
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1131,12 +1192,13 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1152,9 +1214,10 @@ class AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param index
-	 *        Optional parameter. The index of the motor to get the target position of.
+	 *        Optional parameter. The index of the motor.
 	 *        By default index is 0, and will return an error for an out of bounds index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation

@@ -9,12 +9,12 @@
  * VEX LCD, containing a set of functions that facilitate the use of a software-
  * emulated version of the classic VEX LCD module.
  *
- * Visit https://pros.cs.purdue.edu/v5/tutorials/topical/adi.html to learn more.
+ * Visit https://pros.cs.purdue.edu/v5/tutorials/topical/llemu.html to learn more.
  *
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \copyright (c) 2017-2023, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2023, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -27,10 +27,10 @@
  * \image html llemu/llemu-3.8.png
  * 
  * LLEMU provides a virtual 40x8 LCD screen with 3 buttons. The user can set the
- * text of the screen and set create functions that are run when the buttons are
+ * text of the screen and create functions that are run when the buttons are
  * pressed. 
  * 
- * LLEMU is a emulation of the UART-based LCD screens that were available with 
+ * LLEMU is an emulation of the UART-based LCD screens that were available with
  * VEX's cortex product line.
  * @}
  */
@@ -65,7 +65,7 @@ namespace lcd {
  * @brief Represents how to align the text in the LCD
  */
 enum class Text_Align {
-	/// Align the text to the left side of LCD line
+	/// Align the text to the left side of the LCD line
 	LEFT = 0,
 	/// Align the text to the center of the LCD line
 	CENTER = 1,
@@ -80,11 +80,14 @@ enum class Text_Align {
  * 
  * \b Example
  * \code
- * if (pros::lcd::is_initialized()) {
- *   pros::lcd::print("LLEMU!");
- * }
- * else {
- *   printf("Error: LLEMU is not initialized\n");
+ * #include "pros/llemu.hpp"
+ *
+ * void initialize() {
+ *     if (pros::lcd::is_initialized()) {
+ *         pros::lcd::print(0, "LLEMU!");
+ *     } else {
+ *         printf("Error: LLEMU is not initialized\n");
+ *     }
  * }
  * \endcode
  */
@@ -99,14 +102,13 @@ bool is_initialized(void);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void initialize() {
- *   if (pros::lcd::initialize()) {
- *     pros::lcd::print("LLEMU!");	
- *   }
- *   else {
- * 	   printf("Error: LLEMU could not initailize\n");
- *   }
+ *     if (pros::lcd::initialize()) {
+ *         pros::lcd::print(0, "LLEMU!");
+ *     } else {
+ *         printf("Error: LLEMU could not initialize\n");
+ *     }
  * }
  * \endcode
  */
@@ -120,7 +122,7 @@ bool initialize(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * ENXIO - The LCD has not been initialized. Call lcd_initialize() first.
+ * - ENXIO - The LCD has not been initialized. Call lcd_initialize() first.
  *
  * \return True if the operation was successful, or false otherwise, setting
  * errno values as specified above.
@@ -128,9 +130,9 @@ bool initialize(void);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void disabled() {
- *   pros::lcd::shutdown();
+ *     pros::lcd::shutdown();
  * }
  * \endcode
  */
@@ -141,8 +143,8 @@ bool shutdown(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
- * EINVAL - The line number specified is not in the range [0-7]
+ * - ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
+ * - EINVAL - The line number specified is not in the range [0-7]
  *
  * \param line
  *        The line on which to display the text [0-7]
@@ -155,10 +157,10 @@ bool shutdown(void);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::set_text(0, "My custom LLEMU text!");
+ *     pros::lcd::initialize();
+ *     pros::lcd::set_text(0, "My custom LLEMU text!");
  * }
  * \endcode
  */
@@ -169,8 +171,7 @@ bool set_text(std::int16_t line, std::string text);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
- * EINVAL - The line number specified is not in the range [0-7]
+ * - ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
  *
  * \return True if the operation was successful, or false otherwise, setting
  * errno values as specified above.
@@ -178,10 +179,10 @@ bool set_text(std::int16_t line, std::string text);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::clear(); // Clear the LCD screen
+ *     pros::lcd::initialize();
+ *     pros::lcd::clear(); // Clear the LCD screen
  * }
  * \endcode
  */
@@ -192,8 +193,8 @@ bool clear(void);
  *
  * This function uses the following values of errno when an error state is
  * reached:
- * ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
- * EINVAL - The line number specified is not in the range [0-7]
+ * - ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
+ * - EINVAL - The line number specified is not in the range [0-7]
  *
  * \param line
  *        The line to clear
@@ -204,10 +205,10 @@ bool clear(void);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::clear_line(0); // Clear line 0
+ *     pros::lcd::initialize();
+ *     pros::lcd::clear_line(0); // Clear line 0
  * }
  * \endcode
  */
@@ -227,17 +228,17 @@ using lcd_btn_cb_fn_t = void (*)(void);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void left_callback() {
- *   static int i = 0;
- *   
- *   pros::lcd::print(0, "Left button pressed %i times", i);
- *   i++
+ *     static int i = 0;
+ *
+ *     pros::lcd::print(0, "Left button pressed %i times", i);
+ *     i++;
  * }
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::register_btn0_cb();
+ *     pros::lcd::initialize();
+ *     pros::lcd::register_btn0_cb(left_callback);
  * }
  * \endcode
  */
@@ -256,17 +257,17 @@ void register_btn0_cb(lcd_btn_cb_fn_t cb);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void center_callback() {
- *   static int i = 0;
- *   
- *   pros::lcd::print(0, "Center button pressed %i times", i);
- *   i++
+ *     static int i = 0;
+ *
+ *     pros::lcd::print(0, "Center button pressed %i times", i);
+ *     i++;
  * }
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::register_btn1_cb();
+ *     pros::lcd::initialize();
+ *     pros::lcd::register_btn1_cb(center_callback);
  * }
  * \endcode
  */
@@ -284,17 +285,17 @@ void register_btn1_cb(lcd_btn_cb_fn_t cb);
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
- * 
+ *
  * void right_callback() {
- *   static int i = 0;
- *   
- *   pros::lcd::print(0, "Right button pressed %i times", i);
- *   i++
+ *     static int i = 0;
+ *
+ *     pros::lcd::print(0, "Right button pressed %i times", i);
+ *     i++;
  * }
- * 
+ *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::register_btn2_cb();
+ *     pros::lcd::initialize();
+ *     pros::lcd::register_btn2_cb(right_callback);
  * }
  * \endcode
  */
@@ -305,22 +306,22 @@ void register_btn2_cb(lcd_btn_cb_fn_t cb);
  * 
  * \param alignment
  * 		An enum specifying the alignment. Available alignments are:
- * 			TEXT_ALIGN_LEFT
- * 			TEXT_ALIGN_RIGHT
- * 			TEXT_ALIGN_CENTER
+ * 		- Text_Align::LEFT
+ * 		- Text_Align::RIGHT
+ * 		- Text_Align::CENTER
  * 
  * \b Example
  * \code
  * #include "pros/llemu.hpp"
  *
  * void initialize() {
- *   pros::lcd::initialize();
- *   pros::lcd::set_alignment(pros::lcd::Text_Align::LEFT);
- *   pros::lcd::print(0, "Left Aligned Text");
- *   pros::lcd::set_alignment(pros::lcd::Text_Align::CENTER);
- *   pros::lcd::print(1, "Center Aligned Text");
- *   pros::lcd::set_alignment(pros::lcd::Text_Align::RIGHT);
- *   pros::lcd::print(2, "Right Aligned Text");
+ *     pros::lcd::initialize();
+ *     pros::lcd::set_text_align(pros::lcd::Text_Align::LEFT);
+ *     pros::lcd::print(0, "Left Aligned Text");
+ *     pros::lcd::set_text_align(pros::lcd::Text_Align::CENTER);
+ *     pros::lcd::print(1, "Center Aligned Text");
+ *     pros::lcd::set_text_align(pros::lcd::Text_Align::RIGHT);
+ *     pros::lcd::print(2, "Right Aligned Text");
  * }
  * \endcode
  */
@@ -338,6 +339,10 @@ void set_text_align(Text_Align alignment);
  * with the caveat that the V5 touch screen does not actually support pressing
  * multiple points on the screen at the same time.
  *
+ * This function uses the following values of errno when an error state is
+ * reached:
+ * - ENXIO  - The LCD has not been initialized. Call lcd_initialize() first.
+ *
  * \return The buttons pressed as a bit mask
  * 
  * \b Example
@@ -345,20 +350,17 @@ void set_text_align(Text_Align alignment);
  * #include "pros/llemu.hpp"
  *
  * void initialize() {
- *   pros::lcd::initialize();
+ *     pros::lcd::initialize();
  * }
- * 
+ *
  * void opcontrol() {
- *   while(true) {
- *     std::uint8_t state = pros::lcd::read_buttons();
- *     pros::lcd::print(0, "%d %d %d", 
- *       (state & LCD_BTN_LEFT) >> 2
- *       (state & LCD_BTN_CENTER) >> 1,
- *       (state & LCD_BTN_RIGHT) >> 0
- *     );
- *     
- *     pros::delay(10);
- *   }
+ *     while (true) {
+ *         std::uint8_t state = pros::lcd::read_buttons();
+ *         pros::lcd::print(0, "%d %d %d", (state & LCD_BTN_LEFT) >> 2, (state & LCD_BTN_CENTER) >> 1,
+ *                          (state & LCD_BTN_RIGHT) >> 0);
+ *
+ *         pros::delay(10);
+ *     }
  * }
  * \endcode
  */

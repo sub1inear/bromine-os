@@ -30,7 +30,8 @@
  * If defined, C++ literals will be available for use. All literals are in the
  * `pros::literals` namespace.
  *
- * For instance, you can do `4_mtr = 50` to set motor 4's target velocity to 50.
+ * For instance, you can do `(4_mtr).move_velocity(50)` to set motor 4's target
+ * velocity to 50.
  */
 #define PROS_USE_LITERALS
 

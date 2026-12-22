@@ -6,7 +6,7 @@
  *
  * Contains user calls to the v5 screen for touching and displaying graphics.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -74,15 +74,16 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::set_pen(pros::Color::red);
      * }
      *
      * void opcontrol() {
-     *   int iter = 0;
-     *   while(1){
-     *     // This should print in red.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", iter++);
-     *   }
+     *     int iter = 0;
+     *     while (1) {
+     *         // This should print in red.
+     *         pros::screen::print(TEXT_MEDIUM, 1, "%d", iter++);
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -105,16 +106,17 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   // set pen color to red
-     *   pros::screen::set_pen(0x00FF0000);
+     *     // set pen color to red
+     *     pros::screen::set_pen(0x00FF0000);
      * }
      *
      * void opcontrol() {
-     *   int iter = 0;
-     *   while(1){
-     *     // This should print in red.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", iter++);
-     *   }
+     *     int iter = 0;
+     *     while (1) {
+     *         // This should print in red.
+     *         pros::screen::print(TEXT_MEDIUM, 1, "%d", iter++);
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -138,16 +140,16 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   // set eraser color to red
-     *   pros::screen::set_eraser(pros::Color::red);
+     *     // set eraser color to red
+     *     pros::screen::set_eraser(pros::Color::red);
      * }
      *
      * void opcontrol() {
-     *   int iter = 0;
-     *   while(1){
-     *     // This should print in red.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", iter++);
-     *   }
+     *     while (1) {
+     *         // This should turn the screen red.
+     *         pros::screen::erase();
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -170,15 +172,16 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   // set eraser color to red
-     *   pros::screen::set_eraser(0x00FF0000);
+     *     // set eraser color to red
+     *     pros::screen::set_eraser(0x00FF0000);
      * }
      *
      * void opcontrol() {
-     *   while(1){
-     *     // This should turn the screen red.
-     *     pros::screen::erase();
-     *   }
+     *     while (1) {
+     *         // This should turn the screen red.
+     *         pros::screen::erase();
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -199,14 +202,15 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::set_pen(pros::Color::red);
      * }
      *
      * void opcontrol() {
-     *   while(1){
-     *     // Should print number equivalent to red defined in colors.hpp.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_pen());
-     *   }
+     *     while (1) {
+     *         // Should print number equivalent to red defined in colors.hpp.
+     *         pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_pen());
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -227,14 +231,15 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_eraser(pros::Color::red);
+     *     pros::screen::set_eraser(pros::Color::red);
      * }
      *
      * void opcontrol() {
-     *   while(1){
-     *     // Should print number equivalent to red defined in colors.h.
-     *     pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_eraser());
-     *   }
+     *     while (1) {
+     *         // Should print number equivalent to red defined in colors.hpp.
+     *         pros::screen::print(TEXT_MEDIUM, 1, "%d", pros::screen::get_eraser());
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -254,14 +259,15 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void initialize() {
-     *   pros::screen::set_eraser(pros::Color::red);
+     *     pros::screen::set_eraser(pros::Color::red);
      * }
      *
      * void opcontrol() {
-     *   while(1){
-     *     // This should turn the screen red.
-     *     pros::screen::erase();
-     *   }
+     *     while (1) {
+     *         // This should turn the screen red.
+     *         pros::screen::erase();
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -286,9 +292,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::print(TEXT_MEDIUM, 4, "Line Here");
-     *   // Scroll 3 lines
-     *   pros::screen::scroll(4, 3);
+     *     pros::screen::print(TEXT_MEDIUM, 4, "Line Here");
+     *     // Scroll 3 lines
+     *     pros::screen::scroll(4, 3);
      * }
      * \endcode
      */
@@ -297,7 +303,7 @@ const char* convert_args(const std::string& arg) {
     /**
      * Scroll lines within a region on the display.
      *
-     * This function behaves in the same way as `screen_scroll`, except that you
+     * This function behaves in the same way as `pros::screen::scroll`, except that you
      * specify a rectangular region within which to scroll lines instead of a start
      * line.
      *
@@ -319,9 +325,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::print(TEXT_MEDIUM, 1, "Line Here");
-     *   // Scrolls area of screen upwards slightly. including line of text
-     *   pros::screen::scroll_area(0,0, 400, 200, 3);
+     *     pros::screen::print(TEXT_MEDIUM, 1, "Line Here");
+     *     // Scrolls area of screen upwards slightly, including line of text
+     *     pros::screen::scroll_area(0, 0, 400, 200, 3);
      * }
      * \endcode
      */
@@ -354,11 +360,13 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   uint32_t* buf = (uint32_t*)malloc(sizeof(uint32_t) * 400 * 200);
-     *   pros::screen::print(TEXT_MEDIUM, 1, "Line Here");
-     *   // Copies area of the screen including text
-     *   pros::screen::copy_area(0, 0, 400, 200, (uint32_t*)buf, 400 + 1);
-     *   // Equation for stride is x2 - x1 + 1
+     *     static uint32_t buf[400 * 200];
+     *     for (int i = 0; i < 400 * 200; i++) {
+     *         buf[i] = static_cast<uint32_t>(pros::Color::red);
+     *     }
+     *     // Copies the buffer to a 400 x 200 area of the screen
+     *     pros::screen::copy_area(0, 0, 399, 199, buf, 400);
+     *     // Equation for stride is x1 - x0 + 1
      * }
      * \endcode
      */
@@ -382,18 +390,18 @@ const char* convert_args(const std::string& arg) {
      * \code
      * int i = 0;
      * void opcontrol() {
-     *   while(i < 200){
-     *     pros::screen::draw_pixel(100,i++);
-     *     // Draws a line at x = 100 gradually down the screen, pixel by pixel
-     *     pros::delay(200);
-     *   }
+     *     while (i < 200) {
+     *         pros::screen::draw_pixel(100, i++);
+     *         // Draws a line at x = 100 gradually down the screen, pixel by pixel
+     *         pros::delay(200);
+     *     }
      * }
      * \endcode
      */
     std::uint32_t draw_pixel(const std::int16_t x, const std::int16_t y);
 
     /**
-     * Erase a pixel from the screen (Sets the location).
+     * Erase a pixel from the screen (Sets the location to the eraser color).
      *
      * This function uses the following values of `errno` when an error state is
      * reached:
@@ -401,7 +409,7 @@ const char* convert_args(const std::string& arg) {
      * - `EACCES`: Another resource is currently trying to access the screen mutex.
      *
      * \param x, y
-     *        The (x,y) coordinates of the erased
+     *        The (x,y) coordinates of the erased pixel
      *
      * \return `1` if there were no errors, or `PROS_ERR` if an error occurred
      * taking or returning the screen mutex.
@@ -409,15 +417,15 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   // Color the Screen in Red
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::fill_rect(0,0,400,200);
-     *   int i = 0;
-     *   while(i < 200){
-     *     pros::screen::erase_pixel(100,i++);
-     *     // Erases a line at x = 100 gradually down the screen, pixel by pixel
-     *     pros::delay(200);
-     *   }
+     *     // Color the Screen in Red
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::fill_rect(0, 0, 400, 200);
+     *     int i = 0;
+     *     while (i < 200) {
+     *         pros::screen::erase_pixel(100, i++);
+     *         // Erases a line at x = 100 gradually down the screen, pixel by pixel
+     *         pros::delay(200);
+     *     }
      * }
      * \endcode
      */
@@ -442,9 +450,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(pros::Color::red);
-     *   // Draw line down the screen at x = 100
-     *   pros::screen::draw_line(100,0,100,200);
+     *     pros::screen::set_pen(pros::Color::red);
+     *     // Draw line down the screen at x = 100
+     *     pros::screen::draw_line(100, 0, 100, 200);
      * }
      * \endcode
      */
@@ -469,11 +477,11 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   // Color the Screen in Red
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::fill_rect(0,0,400,200);
-     *   // Erase line down the screen at x = 100
-     *   pros::screen::erase_line(100,0,100,200);
+     *     // Color the Screen in Red
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::fill_rect(0, 0, 400, 200);
+     *     // Erase line down the screen at x = 100
+     *     pros::screen::erase_line(100, 0, 100, 200);
      * }
      * \endcode
      */
@@ -498,8 +506,8 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::draw_rect(1,1,480,200);
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::draw_rect(1, 1, 480, 200);
      * }
      * \endcode
      */
@@ -524,9 +532,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   // Draw Box Around Half the Screen in Red
-     *   pros::screen::set_eraser(pros::Color::red);
-     *   pros::screen::erase_rect(5,5,240,200);
+     *     // Erase a Box Around Half the Screen to Red
+     *     pros::screen::set_eraser(pros::Color::red);
+     *     pros::screen::erase_rect(5, 5, 240, 200);
      * }
      * \endcode
      */
@@ -551,9 +559,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   // Fill Around Half the Screen in Red
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::fill_rect(5,5,240,200);
+     *     // Fill Around Half the Screen in Red
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::fill_rect(5, 5, 240, 200);
      * }
      * \endcode
      */
@@ -578,9 +586,9 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   // Draw a circle with radius of 100 in red
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::draw_circle(240, 200, 100);
+     *     // Draw a circle with radius of 100 in red
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::draw_circle(240, 200, 100);
      * }
      * \endcode
      */
@@ -605,11 +613,11 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::fill_rect(5,5,240,200);
-     *   // Erase a circle with radius of 100 in blue
-     *   pros::screen::set_pen(pros::Color::blue);
-     *   pros::screen::erase_circle(240, 200, 100);
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::fill_rect(5, 5, 240, 200);
+     *     // Erase a circle with radius of 100 in blue
+     *     pros::screen::set_eraser(pros::Color::blue);
+     *     pros::screen::erase_circle(240, 200, 100);
      * }
      * \endcode
      */
@@ -634,11 +642,11 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   pros::screen::set_pen(pros::Color::red);
-     *   pros::screen::fill_rect(5,5,240,200);
-     *   // Fill a circular area with radius of 100 in blue
-     *   pros::screen::set_pen(pros::Color::blue);
-     *   pros::screen::fill_circle(240, 200, 100);
+     *     pros::screen::set_pen(pros::Color::red);
+     *     pros::screen::fill_rect(5, 5, 240, 200);
+     *     // Fill a circular area with radius of 100 in blue
+     *     pros::screen::set_pen(pros::Color::blue);
+     *     pros::screen::fill_circle(240, 200, 100);
      * }
      * \endcode
      */
@@ -657,13 +665,14 @@ const char* convert_args(const std::string& arg) {
      *
      * \param txt_fmt
      *        Text format enum that determines if the text is medium, large,
-     *        medium_center, or large_center. (DOES NOT SUPPORT SMALL)
+     *        medium_center, or large_center. (DOES NOT SUPPORT SMALL when
+     *        printing on a line)
      * \param line
      *        The line number on which to print
      * \param x
-     *        The (x,y) coordinates of the top left corner of the string
+     *        The x coordinate of the top left corner of the string
      * \param y
-     *        The (x,y) coordinates of the top left corner of the string
+     *        The y coordinate of the top left corner of the string
      * \param text
      *        Format string
      * \param ...
@@ -672,13 +681,13 @@ const char* convert_args(const std::string& arg) {
      * \b Example
      * \code
      * void opcontrol() {
-     *   int i = 0;
-     *   pros::screen::set_pen(pros::Color::blue);
-     *   while(1){
-     *     // Will print seconds started since program started on line 3
-     *     pros::screen::print(pros::TEXT_MEDIUM, 3, "Seconds Passed: %3d", i++);
-     *     pros::delay(1000);
-     *   }
+     *     int i = 0;
+     *     pros::screen::set_pen(pros::Color::blue);
+     *     while (1) {
+     *         // Will print seconds passed since program started on line 3
+     *         pros::screen::print(pros::E_TEXT_MEDIUM, 3, "Seconds Passed: %3d", i++);
+     *         pros::delay(1000);
+     *     }
      * }
      * \endcode
      */
@@ -702,29 +711,34 @@ const char* convert_args(const std::string& arg) {
     /**
      * Gets the touch status of the last touch of the screen.
      *
-     * \return The `last_touch_e_t` enum specifier that indicates the last touch
-     * status of the screen (`E_TOUCH_EVENT_RELEASE`, `E_TOUCH_EVENT_PRESS`, or
-     * `E_TOUCH_EVENT_PRESS_AND_HOLD`). This will be released by default if no
-     * action was taken. If an error occurred, the `screen_touch_status_s_t` will
-     * have its `last_touch_e_t` enum specifier set to `E_TOUCH_ERR`, and other
+     * This function uses the following values of `errno` when an error state is
+     * reached:
+     *
+     * - `EACCES`: Another resource is currently trying to access the screen mutex.
+     *
+     * \return A `screen_touch_status_s_t` whose `last_touch_e_t` enum specifier
+     * indicates the last touch status of the screen (`E_TOUCH_RELEASED`,
+     * `E_TOUCH_PRESSED`, or `E_TOUCH_HELD`). This will be released by default if
+     * no action was taken. If an error occurred, the `screen_touch_status_s_t` will
+     * have its `last_touch_e_t` enum specifier set to `E_TOUCH_ERROR`, and other
      * values set to `-1`.
      *
      * \b Example
      * \code
      * void opcontrol() {
-     *   int i = 0;
-     *   pros::screen_touch_status_s_t status;
-     *   while(1){
-     *     status = pros::screen::touch_status();
+     *     int i = 0;
+     *     pros::screen_touch_status_s_t status;
+     *     while (1) {
+     *         status = pros::screen::touch_status();
      *
-     *     // Will print various information about the last touch
-     *     pros::screen::print(TEXT_MEDIUM, 1, "Touch Status (Type): %d", status.touch_status);
-     *     pros::screen::print(TEXT_MEDIUM, 2, "Last X: %d", status.x);
-     *     pros::screen::print(TEXT_MEDIUM, 3, "Last Y: %d", status.y);
-     *     pros::screen::print(TEXT_MEDIUM, 4, "Press Count: %d", status.press_count);
-     *     pros::screen::print(TEXT_MEDIUM, 5, "Release Count: %d", status.release_count);
-     *     pros::delay(20);
-     *   }
+     *         // Will print various information about the last touch
+     *         pros::screen::print(TEXT_MEDIUM, 1, "Touch Status (Type): %d", status.touch_status);
+     *         pros::screen::print(TEXT_MEDIUM, 2, "Last X: %d", status.x);
+     *         pros::screen::print(TEXT_MEDIUM, 3, "Last Y: %d", status.y);
+     *         pros::screen::print(TEXT_MEDIUM, 4, "Press Count: %d", status.press_count);
+     *         pros::screen::print(TEXT_MEDIUM, 5, "Release Count: %d", status.release_count);
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */
@@ -737,6 +751,8 @@ const char* convert_args(const std::string& arg) {
      * reached:
      *
      * - `EACCES`: Another resource is currently trying to access the screen mutex.
+     * - `EINVAL`: `cb` is NULL or `event_type` is not a touch event.
+     * - `ENOMEM`: The callback could not be allocated.
      *
      * \param cb
      *        Function pointer to callback when event type happens
@@ -748,17 +764,16 @@ const char* convert_args(const std::string& arg) {
      *
      * \b Example
      * \code
-     * touch_event_cb_fn_t changePixel(){
-     *   pros::screen_touch_status_s_t status = pros::screen::touch_status();
-     *   pros::screen::draw_pixel(status.x,status.y);
-     *   return NULL;
+     * void changePixel() {
+     *     pros::screen_touch_status_s_t status = pros::screen::touch_status();
+     *     pros::screen::draw_pixel(status.x, status.y);
      * }
      *
      * void opcontrol() {
-     *   pros::screen::touch_callback(changePixel(), TOUCH_PRESSED);
-     *   while(1) {
-     *     pros::delay(20);
-     *   }
+     *     pros::screen::touch_callback(changePixel, TOUCH_PRESSED);
+     *     while (1) {
+     *         pros::delay(20);
+     *     }
      * }
      * \endcode
      */

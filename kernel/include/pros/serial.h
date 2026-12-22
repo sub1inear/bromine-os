@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -61,9 +61,11 @@ namespace c {
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
  * }
  * \endcode
  */
@@ -75,8 +77,10 @@ int32_t serial_enable(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -88,13 +92,15 @@ int32_t serial_enable(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     serial_write(1, "Hello World!", 12);
- *     delay(100);
- *   }
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         serial_write(1, (uint8_t *)"Hello World!", 12);
+ *         delay(100);
+ *     }
  * }
  * \endcode
  */
@@ -115,8 +121,10 @@ int32_t serial_set_baudrate(uint8_t port, int32_t baudrate);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -126,14 +134,16 @@ int32_t serial_set_baudrate(uint8_t port, int32_t baudrate);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     serial_flush(1);
- *     serial_write(1, "Hello World!", 12);
- *     delay(100);
- *   }
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         serial_flush(1);
+ *         serial_write(1, (uint8_t *)"Hello World!", 12);
+ *         delay(100);
+ *     }
  * }
  * \endcode
  */
@@ -149,8 +159,10 @@ int32_t serial_flush(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -160,17 +172,19 @@ int32_t serial_flush(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_get_read_avail(1) >= 12) {
- *       char buffer[12];
- *       serial_read(1, buffer, 12);
- *       printf("%s", buffer);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_get_read_avail(1) >= 12) {
+ *             uint8_t buffer[13] = {0};
+ *             serial_read(1, buffer, 12);
+ *             printf("%s", buffer);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -185,8 +199,10 @@ int32_t serial_get_read_avail(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -196,15 +212,17 @@ int32_t serial_get_read_avail(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_get_write_free(1) >= 12) {
- *       serial_write(1, "Hello World!", 12);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_get_write_free(1) >= 12) {
+ *             serial_write(1, (uint8_t *)"Hello World!", 12);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -216,8 +234,10 @@ int32_t serial_get_write_free(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -227,17 +247,19 @@ int32_t serial_get_write_free(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_peek_byte(1) == 'H') {
- *       char buffer[12];
- *       serial_read(1, buffer, 12);
- *       printf("%s", buffer);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_peek_byte(1) == 'H') {
+ *             uint8_t buffer[13] = {0};
+ *             serial_read(1, buffer, 12);
+ *             printf("%s", buffer);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -249,8 +271,10 @@ int32_t serial_peek_byte(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -260,17 +284,19 @@ int32_t serial_peek_byte(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_read_byte(1) == 'H') {
- *       char buffer[12];
- *       serial_read(1, buffer, 12);
- *       printf("%s", buffer);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_read_byte(1) == 'H') {
+ *             uint8_t buffer[13] = {0};
+ *             serial_read(1, buffer, 12);
+ *             printf("%s", buffer);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -286,8 +312,10 @@ int32_t serial_read_byte(uint8_t port);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
@@ -301,17 +329,19 @@ int32_t serial_read_byte(uint8_t port);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_get_read_avail(1) >= 12) {
- *       char buffer[12];
- *       serial_read(1, buffer, 12);
- *       printf("%s", buffer);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_get_read_avail(1) >= 12) {
+ *             uint8_t buffer[13] = {0};
+ *             serial_read(1, buffer, 12);
+ *             printf("%s", buffer);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -326,8 +356,10 @@ int32_t serial_read(uint8_t port, uint8_t* buffer, int32_t length);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EIO`: Serious internal write error.
  *
  * \param port
@@ -340,27 +372,29 @@ int32_t serial_read(uint8_t port, uint8_t* buffer, int32_t length);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_get_write_free(1) >= 12) {
- *       serial_write_byte(1, 'H');
- *       serial_write_byte(1, 'e');
- *       serial_write_byte(1, 'l');
- *       serial_write_byte(1, 'l');
- *       serial_write_byte(1, 'o');
- *       serial_write_byte(1, ' ');
- *       serial_write_byte(1, 'W');
- *       serial_write_byte(1, 'o');
- *       serial_write_byte(1, 'r');
- *       serial_write_byte(1, 'l');
- *       serial_write_byte(1, 'd');
- *       serial_write_byte(1, '!');
- *       serial_write_byte(1, '\n');
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_get_write_free(1) >= 13) {
+ *             serial_write_byte(1, 'H');
+ *             serial_write_byte(1, 'e');
+ *             serial_write_byte(1, 'l');
+ *             serial_write_byte(1, 'l');
+ *             serial_write_byte(1, 'o');
+ *             serial_write_byte(1, ' ');
+ *             serial_write_byte(1, 'W');
+ *             serial_write_byte(1, 'o');
+ *             serial_write_byte(1, 'r');
+ *             serial_write_byte(1, 'l');
+ *             serial_write_byte(1, 'd');
+ *             serial_write_byte(1, '!');
+ *             serial_write_byte(1, '\n');
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */
@@ -376,8 +410,10 @@ int32_t serial_write_byte(uint8_t port, uint8_t buffer);
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
- * - `EINVAL`: The given value is not within the range of V5 ports (1-21).
+ * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `EACCES`: Another resource is currently trying to access the port.
+ * - `ENODEV`: No device is detected on the port.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EIO`: Serious internal write error.
  *
  * \param port
@@ -392,15 +428,17 @@ int32_t serial_write_byte(uint8_t port, uint8_t buffer);
  *
  * \b Example
  * \code{.c}
+ * #include "pros/serial.h"
+ *
  * void opcontrol() {
- *   serial_enable(1);
- *   serial_set_baudrate(1, 9600);
- *   while (true) {
- *     if (serial_get_write_free(1) >= 12) {
- *       serial_write(1, "Hello World!\n", 12);
+ *     serial_enable(1);
+ *     serial_set_baudrate(1, 9600);
+ *     while (true) {
+ *         if (serial_get_write_free(1) >= 13) {
+ *             serial_write(1, (uint8_t *)"Hello World!\n", 13);
+ *         }
+ *         delay(100);
  *     }
- *     delay(100);
- *   }
  * }
  * \endcode
  */

@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -128,6 +128,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is already calibrating, or time out setting the status flag.
  *
  * \param port
@@ -140,16 +141,16 @@ namespace c {
  * #define IMU_PORT 1
  *
  * void initialize() {
- *   imu_reset(IMU_PORT);
- *   int time = millis();
- *   int iter = 0;
- *   while (imu_get_status(IMU_PORT) & E_IMU_STATUS_CALIBRATING) {
- *     printf("IMU calibrating... %d\n", iter);
- *     iter += 10;
- *     delay(10);
- *   }
- *   // should print about 2000 ms
- *   printf("IMU is done calibrating (took %d ms)\n", iter - time);
+ *     imu_reset(IMU_PORT);
+ *     int time = millis();
+ *     int iter = 0;
+ *     while (imu_get_status(IMU_PORT) & E_IMU_STATUS_CALIBRATING) {
+ *         printf("IMU calibrating... %d\n", iter);
+ *         iter += 10;
+ *         delay(10);
+ *     }
+ *     // should print about 2000 ms
+ *     printf("IMU is done calibrating (took %d ms)\n", millis() - time);
  * }
  * \endcode
  */
@@ -169,6 +170,7 @@ int32_t imu_reset(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is already calibrating, or time out setting the status flag.
  *
  * \param port
@@ -194,6 +196,7 @@ int32_t imu_reset_blocking(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -205,7 +208,16 @@ int32_t imu_reset_blocking(uint8_t port);
  *
  * \b Example
  * \code
+ * #define IMU_PORT 1
  *
+ * void opcontrol() {
+ *     // Set the refresh rate to 5ms
+ *     imu_set_data_rate(IMU_PORT, 5);
+ *     while (true) {
+ *         printf("IMU get rotation: %f degrees\n", imu_get_rotation(IMU_PORT));
+ *         delay(5);
+ *     }
+ * }
  * \endcode
  */
 int32_t imu_set_data_rate(uint8_t port, uint32_t rate);
@@ -222,6 +234,7 @@ int32_t imu_set_data_rate(uint8_t port, uint32_t rate);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -234,10 +247,10 @@ int32_t imu_set_data_rate(uint8_t port, uint32_t rate);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("IMU get rotation: %f degrees\n", imu_get_rotation(IMU_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("IMU get rotation: %f degrees\n", imu_get_rotation(IMU_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -247,15 +260,15 @@ double imu_get_rotation(uint8_t port);
  * Get the Inertial Sensor's heading relative to the initial direction of its
  * x-axis.
  *
- * This value is bounded by [0,360). Clockwise rotations are represented with
- * positive degree values, while counterclockwise rotations are represented with
- * negative ones.
+ * This value is bounded by [0,360). Clockwise rotations increase the value,
+ * while counterclockwise rotations decrease it.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -268,10 +281,10 @@ double imu_get_rotation(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("IMU get heading: %f degrees\n", imu_get_heading(IMU_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("IMU get heading: %f degrees\n", imu_get_heading(IMU_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -285,6 +298,7 @@ double imu_get_heading(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -298,11 +312,11 @@ double imu_get_heading(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     quaternion_s_t qt = imu_get_quaternion(IMU_PORT);
- *     printf("IMU quaternion: {x: %f, y: %f, z: %f, w: %f}\n", qt.x, qt.y, qt.z, qt.w);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         quaternion_s_t qt = imu_get_quaternion(IMU_PORT);
+ *         printf("IMU quaternion: {x: %f, y: %f, z: %f, w: %f}\n", qt.x, qt.y, qt.z, qt.w);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -316,6 +330,7 @@ quaternion_s_t imu_get_quaternion(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -329,11 +344,11 @@ quaternion_s_t imu_get_quaternion(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     euler_s_t eu = imu_get_euler(IMU_PORT);
- *     printf("IMU euler angles: {pitch: %f, roll: %f, yaw: %f}\n", eu.pitch, eu.roll, eu.yaw);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         euler_s_t eu = imu_get_euler(IMU_PORT);
+ *         printf("IMU euler angles: {pitch: %f, roll: %f, yaw: %f}\n", eu.pitch, eu.roll, eu.yaw);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -347,22 +362,24 @@ euler_s_t imu_get_euler(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The pitch angle, or `PROS_ERR_F` if the operation failed, setting
- * `errno`.
+ * \return The raw gyroscope values. If the operation failed, all the
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("IMU pitch: %f\n", imu_get_pitch(IMU_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         imu_gyro_s_t gyro = imu_get_gyro_rate(IMU_PORT);
+ *         printf("IMU gyro values: {x: %f, y: %f, z: %f}\n", gyro.x, gyro.y, gyro.z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -376,21 +393,24 @@ imu_gyro_s_t imu_get_gyro_rate(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The roll angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
+ * \return The raw accelerometer values. If the operation failed, all the
+ * structure's members are filled with `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("IMU roll: %f\n", imu_get_roll(IMU_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         imu_accel_s_t accel = imu_get_accel(IMU_PORT);
+ *         printf("IMU accel values: {x: %f, y: %f, z: %f}\n", accel.x, accel.y, accel.z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -404,21 +424,28 @@ imu_accel_s_t imu_get_accel(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The yaw angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
+ * \return The Inertial Sensor's status code, or `E_IMU_STATUS_ERROR` if the
+ * operation failed, setting `errno`.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
- * void opcontrol() {
- *   while (true) {
- *     printf("IMU yaw: %f\n", imu_get_yaw(IMU_PORT));
- *     delay(20);
- *   }
+ * void initialize() {
+ *     imu_reset(IMU_PORT);
+ *     int time = millis();
+ *     int iter = 0;
+ *     while (imu_get_status(IMU_PORT) & E_IMU_STATUS_CALIBRATING) {
+ *         printf("IMU calibrating... %d\n", iter);
+ *         iter += 10;
+ *         delay(10);
+ *     }
+ *     // should print about 2000 ms
+ *     printf("IMU is done calibrating (took %d ms)\n", millis() - time);
  * }
  * \endcode
  */
@@ -434,23 +461,26 @@ imu_status_e_t imu_get_status(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The raw gyroscope values. If the operation failed, all the
- * structure's members are filled with `PROS_ERR_F` and `errno` is set.
+ * \param target
+ *        Target euler values for the euler values to be set to
+ * \return `1` if the operation was successful or `PROS_ERR` if the operation
+ * failed, setting `errno`.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     int32_t val = imu_set_euler(IMU_PORT, (euler_s_t){45, 60, 90});
- *     printf("IMU : {gyro vals: %d}\n", val);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         int32_t val = imu_set_euler(IMU_PORT, (euler_s_t){45, 60, 90});
+ *         printf("IMU set euler result: %d\n", val);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -464,23 +494,23 @@ int32_t imu_set_euler(uint8_t port, euler_s_t target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The raw accelerometer values. If the operation failed, all the
- * structure's members are filled with `PROS_ERR_F` and `errno` is set.
+ * \return The pitch angle, or `PROS_ERR_F` if the operation failed, setting
+ * `errno`.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     imu_accel_s_t accel = imu_get_accel(IMU_PORT);
- *     printf("IMU accel values: {x: %f, y: %f, z: %f}\n", accel.x, accel.y, accel.z);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("IMU pitch: %f\n", imu_get_pitch(IMU_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -494,28 +524,22 @@ double imu_get_pitch(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \return The Inertial Sensor's status code, or `PROS_ERR` if the operation
- * failed, setting `errno`.
+ * \return The roll angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
  *
  * \b Example
  * \code
  * #define IMU_PORT 1
  *
- * void initialize() {
- *   imu_reset(IMU_PORT);
- *   int time = millis();
- *   int iter = 0;
- *   while (imu_get_status(IMU_PORT) & E_IMU_STATUS_CALIBRATING) {
- *     printf("IMU calibrating... %d\n", iter);
- *     iter += 10;
- *     delay(10);
- *   }
- *   // should print about 2000 ms
- *   printf("IMU is done calibrating (took %d ms)\n", iter - time);
+ * void opcontrol() {
+ *     while (true) {
+ *         printf("IMU roll: %f\n", imu_get_roll(IMU_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -529,11 +553,24 @@ double imu_get_roll(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
  * \return The yaw angle, or `PROS_ERR_F` if the operation failed, setting `errno`.
+ *
+ * \b Example
+ * \code
+ * #define IMU_PORT 1
+ *
+ * void opcontrol() {
+ *     while (true) {
+ *         printf("IMU yaw: %f\n", imu_get_yaw(IMU_PORT));
+ *         delay(20);
+ *     }
+ * }
+ * \endcode
  */
 double imu_get_yaw(uint8_t port);
 
@@ -554,6 +591,7 @@ double imu_get_yaw(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -566,12 +604,12 @@ double imu_get_yaw(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_heading(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_heading(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -585,6 +623,7 @@ int32_t imu_tare_heading(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -597,12 +636,12 @@ int32_t imu_tare_heading(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_rotation(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_rotation(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -616,6 +655,7 @@ int32_t imu_tare_rotation(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -628,12 +668,12 @@ int32_t imu_tare_rotation(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_pitch(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_pitch(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -647,6 +687,7 @@ int32_t imu_tare_pitch(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -659,12 +700,12 @@ int32_t imu_tare_pitch(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_roll(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_roll(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -678,6 +719,7 @@ int32_t imu_tare_roll(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -690,12 +732,12 @@ int32_t imu_tare_roll(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_yaw(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_yaw(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -709,6 +751,7 @@ int32_t imu_tare_yaw(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -721,12 +764,12 @@ int32_t imu_tare_yaw(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare_euler(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare_euler(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -740,6 +783,7 @@ int32_t imu_tare_euler(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -752,12 +796,12 @@ int32_t imu_tare_euler(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_tare(IMU_PORT);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_tare(IMU_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -779,6 +823,7 @@ int32_t imu_tare(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -793,12 +838,12 @@ int32_t imu_tare(uint8_t port);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_euler(IMU_PORT, (euler_s_t){45,45,45});
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_euler(IMU_PORT, (euler_s_t){45, 45, 45});
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -812,6 +857,7 @@ int32_t imu_set_euler(uint8_t port, euler_s_t target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -826,12 +872,12 @@ int32_t imu_set_euler(uint8_t port, euler_s_t target);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_rotation(IMU_PORT, 45);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_rotation(IMU_PORT, 45);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -846,6 +892,7 @@ int32_t imu_set_rotation(uint8_t port, double target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -860,12 +907,12 @@ int32_t imu_set_rotation(uint8_t port, double target);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_heading(IMU_PORT, 45);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_heading(IMU_PORT, 45);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -880,6 +927,7 @@ int32_t imu_set_heading(uint8_t port, double target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -894,12 +942,12 @@ int32_t imu_set_heading(uint8_t port, double target);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_pitch(IMU_PORT, 45);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_pitch(IMU_PORT, 45);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -914,6 +962,7 @@ int32_t imu_set_pitch(uint8_t port, double target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -928,12 +977,12 @@ int32_t imu_set_pitch(uint8_t port, double target);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_roll(IMU_PORT, 45);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_roll(IMU_PORT, 45);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -948,6 +997,7 @@ int32_t imu_set_roll(uint8_t port, double target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  * - `EAGAIN`: The sensor is still calibrating.
  *
  * \param port
@@ -962,12 +1012,12 @@ int32_t imu_set_roll(uint8_t port, double target);
  * #define IMU_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       imu_set_yaw(IMU_PORT, 45);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             imu_set_yaw(IMU_PORT, 45);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -981,10 +1031,11 @@ int32_t imu_set_yaw(uint8_t port, double target);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as an Inertial Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Inertial Sensor port number from 1-21
- * \returns The orientation of the Inertial Sensor or `PROS_ERR` if an error occurred.
+ * \returns The orientation of the Inertial Sensor or `E_IMU_ORIENTATION_ERROR` if an error occurred.
  */
 imu_orientation_e_t imu_get_physical_orientation(uint8_t port);
 

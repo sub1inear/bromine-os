@@ -8,7 +8,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -79,7 +79,8 @@ namespace pros {
 #define TASK_STACK_DEPTH_MIN 0x200
 
 /**
- * The maximum number of characters allowed in a task's name.
+ * The maximum number of characters allowed in a task's name, including the
+ * null terminator.
  */
 #define TASK_NAME_MAX_LEN 32
 
@@ -120,7 +121,7 @@ typedef enum {
 	E_TASK_STATE_RUNNING = 0, /**< The task is actively executing. */
 	E_TASK_STATE_READY, /**< The task exists and is available to run, but is not currently running. */
 	E_TASK_STATE_BLOCKED, /**< The task is delayed or blocked by a mutex, semaphore, or I/O operation. */
-	E_TASK_STATE_SUSPENDED, /**< The task is supended using task_suspend. */
+	E_TASK_STATE_SUSPENDED, /**< The task is suspended using task_suspend. */
 	E_TASK_STATE_DELETED, /**< The task has been deleted using task_delete. */
 	E_TASK_STATE_INVALID /**< The task handle does not point to a current or past task.*/
 } task_state_e_t;
@@ -172,6 +173,7 @@ typedef enum {
 /// @} Name: Simple enum names
 
 /// \name Typedefs
+/// @{
 
 /**
  * A [mutex.](@ref multitasking)
@@ -212,37 +214,37 @@ namespace c {
  * \b Example
  * \code
  * void opcontrol() {
- *   uint32_t now = millis();
- *   while (true) {
- *     // Do opcontrol things
- *     task_delay_until(&now, 2);
- *   }
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Do opcontrol things
+ *         task_delay_until(&now, 2);
+ *     }
  * }
  * \endcode
  */
 uint32_t millis(void);
 
 /**
- * Gets the number of microseconds since PROS initialized,
+ * Gets the number of microseconds since PROS initialized.
  *
  * \return The number of microseconds since PROS initialized
  *
  * \b Example
  * \code
  * void opcontrol() {
- *   uint64_t now = micros();
- *   while (true) {
- *     // Do opcontrol things
- *     printf("Microseconds since start: %llu\n", micros() - now);
- *     delay(2);
- *   }
+ *     uint64_t now = micros();
+ *     while (true) {
+ *         // Do opcontrol things
+ *         printf("Microseconds since start: %llu\n", micros() - now);
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
 uint64_t micros(void);
 
 /**
- * Creates a new task and add it to the list of tasks that are ready to run.
+ * Creates a new task and adds it to the list of tasks that are ready to run.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -259,11 +261,11 @@ uint64_t micros(void);
  *        The priority at which the task should run.
  *        TASK_PRIORITY_DEFAULT plus/minus 1 or 2 is typically used.
  * \param stack_depth
- *        The number of words (i.e. 4 * stack_depth) available on the task's
+ *        The number of words (i.e. 4 * stack_depth bytes) available on the task's
  *        stack. TASK_STACK_DEPTH_DEFAULT is typically sufficient.
  * \param name
  *        A descriptive name for the task.  This is mainly used to facilitate
- *        debugging. The name may be up to 32 characters long.
+ *        debugging. The name may be up to 31 characters long.
  *
  * \return A handle by which the newly created task can be referenced. If an
  * error occurred, `NULL` will be returned and `errno` can be checked for hints as
@@ -271,14 +273,14 @@ uint64_t micros(void);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                               TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
  * }
  * \endcode
  */
@@ -298,16 +300,16 @@ task_t task_create(task_fn_t function, void* const parameters, uint32_t prio, co
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   // Do other things
- *   task_delete(my_task);
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     // Do other things
+ *     task_delete(my_task);
  * }
  * \endcode
  */
@@ -326,10 +328,10 @@ void task_delete(task_t task);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     // Do opcontrol things
- *     task_delay(2);
- *   }
+ *     while (true) {
+ *         // Do opcontrol things
+ *         task_delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -348,10 +350,10 @@ void task_delay(const uint32_t milliseconds);
  * \b Example
  * \code
  * void opcontrol() {
- * while (true) {
- *   // Do opcontrol things
- *   delay(2);
- *   }
+ *     while (true) {
+ *         // Do opcontrol things
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -373,11 +375,11 @@ void delay(const uint32_t milliseconds);
  * \b Example
  * \code
  * void opcontrol() {
- *   uint32_t now = millis();
- *   while (true) {
- *     // Do opcontrol things
- *     task_delay_until(&now, 2);
- *   }
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Do opcontrol things
+ *         task_delay_until(&now, 2);
+ *     }
  * }
  * \endcode
  */
@@ -393,15 +395,15 @@ void task_delay_until(uint32_t* const prev_time, const uint32_t delta);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   printf("Task Priority: %d\n", task_get_priority(my_task));
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     printf("Task Priority: %d\n", task_get_priority(my_task));
  * }
  * \endcode
  */
@@ -421,14 +423,14 @@ uint32_t task_get_priority(task_t task);
  *
  * \b Example
  * \code
- * void my_task_fn(void* ign) {
- *   // Do things
+ * void my_task_fn(void *ign) {
+ *     // Do things
  * }
  *
  * void opcontrol() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "Example Task");
- *   task_set_priority(my_task, TASK_PRIORITY_DEFAULT + 1);
+ *     task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                                  "Example Task");
+ *     task_set_priority(my_task, TASK_PRIORITY_DEFAULT + 1);
  * }
  * \endcode
  */
@@ -444,15 +446,15 @@ void task_set_priority(task_t task, uint32_t prio);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   printf("Task's State: %d\n", task_get_state(my_task));
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     printf("Task's State: %d\n", task_get_state(my_task));
  * }
  * \endcode
  */
@@ -469,27 +471,28 @@ task_state_e_t task_get_state(task_t task);
  * mutex_t counter_mutex;
  * int counter = 0;
  *
- * void my_task_fn(void* param) {
- *   while(true) {
- *     mutex_take(counter_mutex, TIMEOUT_MAX);// Mutexes are used for protecting shared resources
- *     counter++;
- *     mutex_give(counter_mutex);
- *     delay(10);
- *   }
+ * void my_task_fn(void *param) {
+ *     while (true) {
+ *         mutex_take(counter_mutex, TIMEOUT_MAX); // Mutexes are used for protecting shared resources
+ *         counter++;
+ *         mutex_give(counter_mutex);
+ *         delay(10);
+ *     }
  * }
  *
  * void opcontrol() {
- *   task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     counter_mutex = mutex_create();
+ *     task_t task =
+ *         task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  *
- *   while(true) {
- *     mutex_take(counter_mutex, TIMEOUT_MAX);
- *     if(counter > 100) {
- *       task_suspend(task);
- *   }
- *     mutex_give(counter_mutex);
- *     delay(10);
- *   }
+ *     while (true) {
+ *         mutex_take(counter_mutex, TIMEOUT_MAX);
+ *         if (counter > 100) {
+ *             task_suspend(task);
+ *         }
+ *         mutex_give(counter_mutex);
+ *         delay(10);
+ *     }
  * }
  * \endcode
  */
@@ -503,35 +506,33 @@ void task_suspend(task_t task);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   while(true) {
- *     // Do stuff
- *     delay(10);
- *   }
+ * void my_task_fn(void *param) {
+ *     while (true) {
+ *         // Do stuff
+ *         delay(10);
+ *     }
  * }
  *
  * task_t task;
  *
  * void initialize() {
- *   task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                               TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     task =
+ *         task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  * }
  *
  * void autonomous() {
- *   task_resume(task);
+ *     task_resume(task);
  *
- *   // Run autonomous , then suspend the task so it doesn't interfere run
- *
- *   // outside of autonomous or opcontrol
- *   task_suspend(task);
+ *     // Run autonomous, then suspend the task so it doesn't interfere
+ *     // outside of autonomous or opcontrol
+ *     task_suspend(task);
  * }
  *
  * void opcontrol() {
- *   task_resume(task);
- *   // Opcontrol code here
- *   task_suspend(task);
+ *     task_resume(task);
+ *     // Opcontrol code here
+ *     task_suspend(task);
  * }
- *
  * \endcode
  */
 void task_resume(task_t task);
@@ -546,15 +547,15 @@ void task_resume(task_t task);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   printf("Number of Running Tasks: %d\n", task_get_count());
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     printf("Number of Running Tasks: %d\n", task_get_count());
  * }
  * \endcode
  */
@@ -570,15 +571,15 @@ uint32_t task_get_count(void);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   printf("Task Name: %s\n", task_get_name(my_task));
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     printf("Task Name: %s\n", task_get_name(my_task));
  * }
  * \endcode
  */
@@ -596,16 +597,16 @@ char* task_get_name(task_t task);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   printf("Hello %s\n", (char*)param);
- *   // ...
+ * void my_task_fn(void *param) {
+ *     printf("Hello %s\n", (char *)param);
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
- *   // Do other things
- *   task_delete(task_get_by_name("My Task"));
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     // Do other things
+ *     task_delete(task_get_by_name("My Task"));
  * }
  * \endcode
  */
@@ -619,17 +620,17 @@ task_t task_get_by_name(const char* name);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   task_t this_task = task_get_current();
- *   if (task_get_state(this_task) == E_TASK_STATE_RUNNING) {
- *     printf("This task is currently running\n");
- *   }
- * // ...
+ * void my_task_fn(void *param) {
+ *     task_t this_task = task_get_current();
+ *     if (task_get_state(this_task) == E_TASK_STATE_RUNNING) {
+ *         printf("This task is currently running\n");
+ *     }
+ *     // ...
  * }
  *
  * void initialize() {
- *   task_t my_task = task_create(my_task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     task_t my_task = task_create(my_task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT,
+ *                                  TASK_STACK_DEPTH_DEFAULT, "My Task");
  * }
  * \endcode
  */
@@ -645,21 +646,22 @@ task_t task_get_current();
  *
  * \b Example
  * \code
- * void my_task_fn(void* ign) {
- *   while(task_notify_take(true, TIMEOUT_MAX) == 0) {
- *     // Code while waiting
- *   }
- *   puts("I was unblocked!");
+ * void my_task_fn(void *ign) {
+ *     while (task_notify_take(true, TIMEOUT_MAX) == 0) {
+ *         // Code while waiting
+ *     }
+ *     puts("I was unblocked!");
  * }
  *
  * void opcontrol() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "Notify me! Task");
- *   while(true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
- *       task_notify(my_task);
+ *     task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                                  "Notify me! Task");
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+ *             task_notify(my_task);
+ *         }
+ *         delay(10);
  *     }
- *   }
  * }
  * \endcode
  */
@@ -673,22 +675,20 @@ uint32_t task_notify(task_t task);
  * \param task
  *        The handle of the task to wait on.
  *
- * \return void
- *
  * \b Example
  * \code
- * void my_task_fn(void* ign) {
- *   lcd_print(1, "%s running", task_get_name(NULL));
- *   task_delay(1000);
- *   lcd_print(2, "End of %s", task_get_name(NULL));
+ * void my_task_fn(void *ign) {
+ *     lcd_print(1, "%s running", task_get_name(NULL));
+ *     task_delay(1000);
+ *     lcd_print(2, "End of %s", task_get_name(NULL));
  * }
  *
  * void opcontrol() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "Example Task");
- *   lcd_set_text(0, "Running task.");
- *   task_join(my_task);
- *   lcd_set_text(3, "Task completed.");
+ *     task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                                  "Example Task");
+ *     lcd_set_text(0, "Running task.");
+ *     task_join(my_task);
+ *     lcd_set_text(3, "Task completed.");
  * }
  * \endcode
  */
@@ -717,32 +717,35 @@ void task_join(task_t task);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   while(true) {
- *     // Wait until we have been notified 20 times before running the code
- *     if(task_notify_take(false, TIMEOUT_MAX) == 20) {
- *       // ... Code to do stuff here ...
+ * void my_task_fn(void *param) {
+ *     int count = 0;
  *
- *       // Reset the notification counter
- *       task_notify_take(true, TIMEOUT_MAX);
+ *     while (true) {
+ *         // Wait until we have been notified 20 times before running the code
+ *         task_notify_take(false, TIMEOUT_MAX);
+ *         if (++count == 20) {
+ *             // ... Code to do stuff here ...
+ *
+ *             // Reset the notification counter
+ *             count = 0;
+ *         }
+ *         delay(10);
  *     }
- *     delay(10);
- * }
  * }
  *
  * void opcontrol() {
- *   task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     task_t task =
+ *         task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  *
- *   uint32_t count = 0;
+ *     uint32_t count = 0;
  *
- *   while(true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
- *       task_notify_ext(task, 1, NOTIFY_ACTION_INCR, &count);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+ *             task_notify_ext(task, 1, NOTIFY_ACTION_INCR, &count);
+ *         }
+ *
+ *         delay(20);
  *     }
- *
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -766,21 +769,22 @@ uint32_t task_notify_ext(task_t task, uint32_t value, notify_action_e_t action, 
  *
  * \b Example
  * \code
- * void my_task_fn(void* ign) {
- *   task_t current_task = task_get_current();
- *   while(task_notify_take(true, TIMEOUT_MAX)) {
- *     puts("I was unblocked!");
- *   }
+ * void my_task_fn(void *ign) {
+ *     task_t current_task = task_get_current();
+ *     while (task_notify_take(true, TIMEOUT_MAX)) {
+ *         puts("I was unblocked!");
+ *     }
  * }
  *
  * void opcontrol() {
- *   task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                             TASK_STACK_DEPTH_DEFAULT, "Notify me! Task");
- *   while(true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
- *       task_notify(my_task);
+ *     task_t my_task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                                  "Notify me! Task");
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+ *             task_notify(my_task);
+ *         }
+ *         delay(10);
  *     }
- *   }
  * }
  * \endcode
  */
@@ -799,27 +803,27 @@ uint32_t task_notify_take(bool clear_on_exit, uint32_t timeout);
  *
  * \b Example
  * \code
- * void my_task_fn(void* param) {
- *   task_t task = task_get_current();
- *   while(true) {
- *     printf("Waiting for notification...\n");
- *     printf("Got a notification: %d\n", task_notify_take(false, TIMEOUT_MAX));
+ * void my_task_fn(void *param) {
+ *     task_t task = task_get_current();
+ *     while (true) {
+ *         printf("Waiting for notification...\n");
+ *         printf("Got a notification: %d\n", task_notify_take(false, TIMEOUT_MAX));
  *
- *     task_notify_clear(task);
- *     delay(10);
- *   }
+ *         task_notify_clear(task);
+ *         delay(10);
+ *     }
  * }
  *
  * void opcontrol() {
- *  task_t task = task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT,
- *                            TASK_STACK_DEPTH_DEFAULT, "My Task");
+ *     task_t task =
+ *         task_create(my_task_fn, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "My Task");
  *
- *   while(true) {
- *     if(controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
- *       task_notify(task);
+ *     while (true) {
+ *         if (controller_get_digital(CONTROLLER_MASTER, DIGITAL_L1)) {
+ *             task_notify(task);
+ *         }
+ *         delay(10);
  *     }
- *     delay(10);
- *   }
  * }
  * \endcode
  */
@@ -847,59 +851,60 @@ bool task_notify_clear(task_t task);
  * // all 3 values at once to avoid errors.
  * mutex_t odom_mutex;
  *
- * void odom_task(void* param) {
- *   while(true) {
- *     // First we fetch the odom coordinates from the previous iteration of the
- *     // odometry task. These are put into local variables so that we can
- *     // keep the size of the critical section as small as possible. This lets
- *     // other tasks that need to use the odometry data run until we need to
- *     // update it again.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double x_old = odom_x;
- *     double y_old = odom_y;
- *     double heading_old = odom_heading;
- *     mutex_give(odom_mutex);
+ * void odom_task(void *param) {
+ *     while (true) {
+ *         // First we fetch the odom coordinates from the previous iteration of the
+ *         // odometry task. These are put into local variables so that we can
+ *         // keep the size of the critical section as small as possible. This lets
+ *         // other tasks that need to use the odometry data run until we need to
+ *         // update it again.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double x_old = odom_x;
+ *         double y_old = odom_y;
+ *         double heading_old = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     double x_new = 0.0;
- *     double y_new = 0.0;
- *     double heading_new = 0.0;
+ *         double x_new = 0.0;
+ *         double y_new = 0.0;
+ *         double heading_new = 0.0;
  *
- *     // --- Calculate new pose for the robot here ---
+ *         // --- Calculate new pose for the robot here ---
  *
- *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     odom_x = x_new;
- *     odom_y = y_new;
- *     odom_heading = heading_new;
- *     mutex_give(odom_mutex);
+ *         // Now that we have the new pose, we can update the global variables
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         odom_x = x_new;
+ *         odom_y = y_new;
+ *         odom_heading = heading_new;
+ *         mutex_give(odom_mutex);
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
- * void chassis_task(void* param) {
- *   while(true) {
- *     // Here we copy the current odom values into local variables so that
- *     // we can use them without worrying about the odometry task changing say,
- *     // the y value right after we've read the x. This ensures our values are
- *     // sound.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double current_x = odom_x;
- *     double current_y = odom_y;
- *     double current_heading = odom_heading;
- *     mutex_give(odom_mutex);
+ * void chassis_task(void *param) {
+ *     while (true) {
+ *         // Here we copy the current odom values into local variables so that
+ *         // we can use them without worrying about the odometry task changing say,
+ *         // the y value right after we've read the x. This ensures our values are
+ *         // sound.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double current_x = odom_x;
+ *         double current_y = odom_y;
+ *         double current_heading = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     // ---- Move the robot using the current locations goes here ----
+ *         // ---- Move the robot using the current locations goes here ----
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
  * void initialize() {
- *   odom_mutex = mutex_create();
+ *     odom_mutex = mutex_create();
  *
- *   task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
- *   task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Chassis Task");
+ *     task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
+ *     task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "Chassis Task");
  * }
  * \endcode
  */
@@ -920,8 +925,8 @@ mutex_t mutex_create(void);
  *        indefinitely.
  *
  * \return True if the mutex was successfully taken, false otherwise. If false
- * is returned, then `errno` is set with a hint about why the mutex
- * couldn't be taken.
+ * is returned for a reason other than the timeout expiring, then `errno` is set
+ * with a hint about why the mutex couldn't be taken.
  *
  * \b Example
  * \code
@@ -936,59 +941,60 @@ mutex_t mutex_create(void);
  * // all 3 values at once to avoid errors.
  * mutex_t odom_mutex;
  *
- * void odom_task(void* param) {
- *   while(true) {
- *     // First we fetch the odom coordinates from the previous iteration of the
- *     // odometry task. These are put into local variables so that we can
- *     // keep the size of the critical section as small as possible. This lets
- *     // other tasks that need to use the odometry data run until we need to
- *     // update it again.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double x_old = odom_x;
- *     double y_old = odom_y;
- *     double heading_old = odom_heading;
- *     mutex_give(odom_mutex);
+ * void odom_task(void *param) {
+ *     while (true) {
+ *         // First we fetch the odom coordinates from the previous iteration of the
+ *         // odometry task. These are put into local variables so that we can
+ *         // keep the size of the critical section as small as possible. This lets
+ *         // other tasks that need to use the odometry data run until we need to
+ *         // update it again.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double x_old = odom_x;
+ *         double y_old = odom_y;
+ *         double heading_old = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     double x_new = 0.0;
- *     double y_new = 0.0;
- *     double heading_new = 0.0;
+ *         double x_new = 0.0;
+ *         double y_new = 0.0;
+ *         double heading_new = 0.0;
  *
- *     // --- Calculate new pose for the robot here ---
+ *         // --- Calculate new pose for the robot here ---
  *
- *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     odom_x = x_new;
- *     odom_y = y_new;
- *     odom_heading = heading_new;
- *     mutex_give(odom_mutex);
+ *         // Now that we have the new pose, we can update the global variables
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         odom_x = x_new;
+ *         odom_y = y_new;
+ *         odom_heading = heading_new;
+ *         mutex_give(odom_mutex);
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
- * void chassis_task(void* param) {
- *   while(true) {
- *     // Here we copy the current odom values into local variables so that
- *     // we can use them without worrying about the odometry task changing say,
- *     // the y value right after we've read the x. This ensures our values are
- *     // sound.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double current_x = odom_x;
- *     double current_y = odom_y;
- *     double current_heading = odom_heading;
- *     mutex_give(odom_mutex);
+ * void chassis_task(void *param) {
+ *     while (true) {
+ *         // Here we copy the current odom values into local variables so that
+ *         // we can use them without worrying about the odometry task changing say,
+ *         // the y value right after we've read the x. This ensures our values are
+ *         // sound.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double current_x = odom_x;
+ *         double current_y = odom_y;
+ *         double current_heading = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     // ---- Move the robot using the current locations goes here ----
+ *         // ---- Move the robot using the current locations goes here ----
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
  * void initialize() {
- *   odom_mutex = mutex_create();
+ *     odom_mutex = mutex_create();
  *
- *   task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
- *   task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Chassis Task");
+ *     task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
+ *     task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "Chassis Task");
  * }
  * \endcode
  */
@@ -1020,59 +1026,60 @@ bool mutex_take(mutex_t mutex, uint32_t timeout);
  * // all 3 values at once to avoid errors.
  * mutex_t odom_mutex;
  *
- * void odom_task(void* param) {
- *   while(true) {
- *     // First we fetch the odom coordinates from the previous iteration of the
- *     // odometry task. These are put into local variables so that we can
- *     // keep the size of the critical section as small as possible. This lets
- *     // other tasks that need to use the odometry data run until we need to
- *     // update it again.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double x_old = odom_x;
- *     double y_old = odom_y;
- *     double heading_old = odom_heading;
- *     mutex_give(odom_mutex);
+ * void odom_task(void *param) {
+ *     while (true) {
+ *         // First we fetch the odom coordinates from the previous iteration of the
+ *         // odometry task. These are put into local variables so that we can
+ *         // keep the size of the critical section as small as possible. This lets
+ *         // other tasks that need to use the odometry data run until we need to
+ *         // update it again.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double x_old = odom_x;
+ *         double y_old = odom_y;
+ *         double heading_old = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     double x_new = 0.0;
- *     double y_new = 0.0;
- *     double heading_new = 0.0;
+ *         double x_new = 0.0;
+ *         double y_new = 0.0;
+ *         double heading_new = 0.0;
  *
- *     // --- Calculate new pose for the robot here ---
+ *         // --- Calculate new pose for the robot here ---
  *
- *     // Now that we have the new pose, we can update the global variables
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     odom_x = x_new;
- *     odom_y = y_new;
- *     odom_heading = heading_new;
- *     mutex_give(odom_mutex);
+ *         // Now that we have the new pose, we can update the global variables
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         odom_x = x_new;
+ *         odom_y = y_new;
+ *         odom_heading = heading_new;
+ *         mutex_give(odom_mutex);
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
- * void chassis_task(void* param) {
- *   while(true) {
- *     // Here we copy the current odom values into local variables so that
- *     // we can use them without worrying about the odometry task changing say,
- *     // the y value right after we've read the x. This ensures our values are
- *     // sound.
- *     mutex_take(odom_mutex, TIMEOUT_MAX);
- *     double current_x = odom_x;
- *     double current_y = odom_y;
- *     double current_heading = odom_heading;
- *     mutex_give(odom_mutex);
+ * void chassis_task(void *param) {
+ *     while (true) {
+ *         // Here we copy the current odom values into local variables so that
+ *         // we can use them without worrying about the odometry task changing say,
+ *         // the y value right after we've read the x. This ensures our values are
+ *         // sound.
+ *         mutex_take(odom_mutex, TIMEOUT_MAX);
+ *         double current_x = odom_x;
+ *         double current_y = odom_y;
+ *         double current_heading = odom_heading;
+ *         mutex_give(odom_mutex);
  *
- *     // ---- Move the robot using the current locations goes here ----
+ *         // ---- Move the robot using the current locations goes here ----
  *
- *     delay(10);
- *   }
+ *         delay(10);
+ *     }
  * }
  *
  * void initialize() {
- *   odom_mutex = mutex_create();
+ *     odom_mutex = mutex_create();
  *
- *   task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
- *   task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Chassis Task");
+ *     task_create(odom_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT, "Odometry Task");
+ *     task_create(chassis_task, NULL, TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "Chassis Task");
  * }
  * \endcode
  */
@@ -1085,19 +1092,22 @@ bool mutex_give(mutex_t mutex);
  *
  * \b Example
  * \code
- * mutex_t mutex = mutex_recursive_create();
+ * mutex_t mutex;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     mutex_recursive_take(mutex, 1000);
- *     // critical section
- *     mutex_recursive_give(mutex);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         mutex_recursive_take(mutex, 1000);
+ *         // critical section
+ *         mutex_recursive_give(mutex);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                           TASK_STACK_DEPTH_DEFAULT, "task_fn");
  *
+ * void initialize() {
+ *     mutex = mutex_recursive_create();
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 mutex_t mutex_recursive_create(void);
@@ -1114,19 +1124,22 @@ mutex_t mutex_recursive_create(void);
  *
  * \b Example
  * \code
- * mutex_t mutex = mutex_recursive_create();
+ * mutex_t mutex;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     mutex_recursive_take(mutex, 1000);
- *     // critical section
- *     mutex_recursive_give(mutex);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         mutex_recursive_take(mutex, 1000);
+ *         // critical section
+ *         mutex_recursive_give(mutex);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                           TASK_STACK_DEPTH_DEFAULT, "task_fn");
  *
+ * void initialize() {
+ *     mutex = mutex_recursive_create();
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 bool mutex_recursive_take(mutex_t mutex, uint32_t timeout);
@@ -1137,23 +1150,26 @@ bool mutex_recursive_take(mutex_t mutex, uint32_t timeout);
  * \param mutex
  *        A mutex handle created by mutex_recursive_create
  *
- * \return 1 if the mutex was obtained, 0 otherwise
+ * \return 1 if the mutex was released, 0 otherwise
  *
  * \b Example
  * \code
- * mutex_t mutex = mutex_recursive_create();
+ * mutex_t mutex;
  *
- * void task_fn(void* param) {
- *   while(1) {
- *     mutex_recursive_take(mutex, 1000);
- *     // critical section
- *     mutex_recursive_give(mutex);
- *     task_delay(1000);
- *   }
+ * void task_fn(void *param) {
+ *     while (1) {
+ *         mutex_recursive_take(mutex, 1000);
+ *         // critical section
+ *         mutex_recursive_give(mutex);
+ *         task_delay(1000);
+ *     }
  * }
- * task_create(task_fn, (void*)"PROS", TASK_PRIORITY_DEFAULT,
- *                           TASK_STACK_DEPTH_DEFAULT, "task_fn");
  *
+ * void initialize() {
+ *     mutex = mutex_recursive_create();
+ *     task_create(task_fn, (void *)"PROS", TASK_PRIORITY_DEFAULT, TASK_STACK_DEPTH_DEFAULT,
+ *                 "task_fn");
+ * }
  * \endcode
  */
 bool mutex_recursive_give(mutex_t mutex);
@@ -1162,20 +1178,22 @@ bool mutex_recursive_give(mutex_t mutex);
  * Deletes a mutex or recursive mutex
  *
  * \param mutex
- *        Mutex to unlock.
+ *        Mutex to delete.
  *
  * \b Example
  * \code
- * mutex_t mutex = mutex_create();
- * // Acquire the mutex; other tasks using this command will wait until the mutex is released
- * // timeout can specify the maximum time to wait, or MAX_DELAY to wait forever
- * // If the timeout expires, "false" will be returned, otherwise "true"
- * mutex_take(mutex, TIMEOUT_MAX);
- * // do some work
- * // Release the mutex for other tasks
- * mutex_give(mutex);
- * // Delete the mutex
- * mutex_delete(mutex);
+ * void opcontrol() {
+ *     mutex_t mutex = mutex_create();
+ *     // Acquire the mutex; other tasks using this command will wait until the mutex is released
+ *     // timeout can specify the maximum time to wait, or TIMEOUT_MAX to wait forever
+ *     // If the timeout expires, "false" will be returned, otherwise "true"
+ *     mutex_take(mutex, TIMEOUT_MAX);
+ *     // do some work
+ *     // Release the mutex for other tasks
+ *     mutex_give(mutex);
+ *     // Delete the mutex
+ *     mutex_delete(mutex);
+ * }
  * \endcode
  */
 void mutex_delete(mutex_t mutex);

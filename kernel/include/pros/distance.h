@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -45,20 +45,22 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EAGAIN`: The sensor is not ready.
  *
  * \param port The V5 Distance Sensor port number from 1-21
  * \return The distance value or `PROS_ERR` if the operation failed, setting
- * `errno`.
+ * `errno`. Will return `9999` if the sensor can not detect an object.
  *
  * \b Example
  * \code
  * #define DISTANCE_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Distance Value: %d mm\n", distance_get(DISTANCE_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Distance Value: %d mm\n", distance_get(DISTANCE_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -76,6 +78,8 @@ int32_t distance_get(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EAGAIN`: The sensor is not ready.
  *
  * \param port The V5 Distance Sensor port number from 1-21
  * \return The confidence value or `PROS_ERR` if the operation failed, setting
@@ -86,10 +90,10 @@ int32_t distance_get(uint8_t port);
  * #define DISTANCE_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Distance Confidence Value: %d\n", distance_get_confidence(DISTANCE_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Distance Confidence Value: %d\n", distance_get_confidence(DISTANCE_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -107,20 +111,22 @@ int32_t distance_get_confidence(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EAGAIN`: The sensor is not ready.
  *
  * \param port The V5 Distance Sensor port number from 1-21
  * \return The size value or `PROS_ERR` if the operation failed, setting
- * `errno`.
+ * `errno`. Will return `-1` if the sensor is not able to determine object size.
  *
  * \b Example
  * \code
  * #define DISTANCE_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Distance Object Size: %d\n", distance_get_object_size(DISTANCE_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Distance Object Size: %d\n", distance_get_object_size(DISTANCE_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -134,6 +140,8 @@ int32_t distance_get_object_size(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EAGAIN`: The sensor is not ready.
  *
  * \param port The V5 Distance Sensor port number from 1-21
  * \return The velocity value or `PROS_ERR` if the operation failed, setting
@@ -144,10 +152,10 @@ int32_t distance_get_object_size(uint8_t port);
  * #define DISTANCE_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Distance Object Velocity: %f\n", distance_get_object_velocity(DISTANCE_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Distance Object Velocity: %f\n", distance_get_object_velocity(DISTANCE_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */

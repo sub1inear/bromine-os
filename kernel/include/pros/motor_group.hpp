@@ -10,7 +10,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -49,9 +49,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param ports
-	 *        A initializer list of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
+	 *        An initializer list of V5 port numbers from 1 to 21, or from -21 to -1 for reversed motors.
 	 *        A reversed motor will reverse the input or output movement functions and movement related
 	 *        telemetry in order to produce consistent behavior with non-reversed motors
 	 *
@@ -66,9 +68,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
-	 *   MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *   // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
+	 *     pros::MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
+	 *     pros::MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue,
+	 *                                   pros::v5::MotorUnits::rotations);
+	 *     // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
@@ -83,6 +86,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param ports
@@ -101,10 +105,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
-	 *   // with both motors using the green gearset and degrees as the encoder units
-	 *   MotorGroup rotations_mg({4, 5}, pros::v5::MotorGears::blue, pros::v5::MotorUnits::rotations);
-	 *   // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
+	 *     std::vector<std::int8_t> first_ports = {1, -2};
+	 *     pros::MotorGroup first_mg(
+	 *         first_ports); // Creates a motor on port 1 and a reversed motor on port 2
+	 *     std::vector<std::int8_t> rotations_ports = {4, 5};
+	 *     pros::MotorGroup rotations_mg(rotations_ports, pros::v5::MotorGears::blue,
+	 *                                   pros::v5::MotorUnits::rotations);
+	 *     // Creates a motor group on ports 4 and 5 with blue motors using rotations as the encoder units
 	 * }
 	 * \endcode
 	 */
@@ -119,6 +126,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param motor_group
@@ -128,10 +136,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
-	 *   // with both motors using the green gearset and degrees as the encoder units
-	 *   AbstractMotor& abs_mtr_group = first_mg;
-	 *   MotorGroup new_mg(abs_mtr_group);
+	 *     pros::MotorGroup first_mg({1, -2}); // Creates a motor on port 1 and a reversed motor on port 2
+	 *     pros::AbstractMotor &abs_mtr_group = first_mg;
+	 *     pros::MotorGroup new_mg(abs_mtr_group);
 	 * }
 	 * \endcode
 	 */
@@ -152,6 +159,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param voltage
@@ -163,12 +171,12 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup MotorGroup ({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -188,6 +196,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group has size 0.
 	 *
 	 * \param position
@@ -201,21 +210,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg ({1,3});
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
-	 *     // Continue running this loop as long as the mg is not within +-5 units of its goal
-	 *     pros::delay(2);
-	 *   }
-	 *   mg.move_absolute(100, 100); // This does not cause a movement
-	 *   while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
-	 *     pros::delay(2);
-	 *   }
-	 *   mg.tare_position();
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
+	 *         // Continue running this loop as long as the mg is not within +-5 units of its goal
+	 *         pros::delay(2);
+	 *     }
+	 *     mg.move_absolute(100, 100); // This does not cause a movement
+	 *     while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
+	 *         pros::delay(2);
+	 *     }
+	 *     mg.tare_position_all();
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -236,6 +245,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param position
@@ -249,16 +259,16 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_relative(100, 100); // Moves 100 units forward
-	 *   while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
-	 *     // Continue running this loop as long as the motor is not within +-5 units of its goal
-	 *     pros::delay(2);
-	 *   }
-	 *   mg.move_relative(100, 100); // Also moves 100 units forward
-	 *   while (!((mg.get_position() < 205) && (mg.get_position() > 195))) {
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_relative(100, 100); // Moves 100 units forward
+	 *     while (!((mg.get_position() < 105) && (mg.get_position() > 95))) {
+	 *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+	 *         pros::delay(2);
+	 *     }
+	 *     mg.move_relative(100, 100); // Also moves 100 units forward
+	 *     while (!((mg.get_position() < 205) && (mg.get_position() > 195))) {
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -270,13 +280,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * This velocity corresponds to different actual speeds depending on the
 	 * gearset used for the motor. This results in a range of +-100 for
 	 * E_MOTOR_GEARSET_36, +-200 for E_MOTOR_GEARSET_18, and +-600 for
-	 * E_MOTOR_GEARSET_6. The velocity is held with PID to ensure consistent
+	 * E_MOTOR_GEARSET_06. The velocity is held with PID to ensure consistent
 	 * speed, as opposed to setting the motor's voltage.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param velocity
@@ -289,10 +300,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_velocity(100);
-	 *   pros::delay(1000); // Move at 100 RPM for 1 second
-	 *   mg.move_velocity(0);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_velocity(100);
+	 *     pros::delay(1000); // Move at 100 RPM for 1 second
+	 *     mg.move_velocity(0);
 	 * }
 	 * \endcode
 	 */
@@ -305,6 +316,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
@@ -315,9 +328,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   mg.move_voltage(12000);
-	 *   pros::delay(1000); // Move at max voltage for 1 second
-	 *   mg.move_voltage(0);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_voltage(12000);
+	 *     pros::delay(1000); // Move at max voltage for 1 second
+	 *     mg.move_voltage(0);
 	 * }
 	 * \endcode
 	 */
@@ -329,12 +343,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * This function sets motor velocity to zero, which will cause it to act
 	 * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
 	 * this function may behave differently than calling `move_absolute(0)`
-	 * or `motor_move_relative(0)`.
+	 * or `move_relative(0)`.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -343,10 +358,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   Motor motor(1);
-	 *   mg.move_voltage(12000);
-	 *   pros::delay(1000); // Move at max voltage for 1 second
-	 *   motor.brake();
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_voltage(12000);
+	 *     pros::delay(1000); // Move at max voltage for 1 second
+	 *     mg.brake();
 	 * }
 	 * \endcode
 	 */
@@ -361,6 +376,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param velocity
@@ -373,10 +389,10 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg ({1,3});
-	 *   mg.move_absolute(100, 100);
-	 *   pros::delay(100);
-	 *   mg.modify_profiled_velocity(0); // Stop the motor group early
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100);
+	 *     pros::delay(100);
+	 *     mg.modify_profiled_velocity(0); // Stop the motor group early
 	 * }
 	 * \endcode
 	 */
@@ -390,11 +406,12 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param index
-	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
+	 *        The zero-indexed index of the motor in the motor group
 	 *
 	 * \return The target position in its encoder units or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
@@ -402,11 +419,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100);
-	 *   // get the target position from motor at index 1. (port 3)
-	 *   std::cout << "Motor Target: " << mg.get_target_position(1);
-	 *   // Prints 100
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100);
+	 *     // get the target position from motor at index 1. (port 3)
+	 *     std::cout << "Motor Target: " << mg.get_target_position(1);
+	 *     // Prints 100
 	 * }
 	 * \endcode
 	 */
@@ -419,18 +436,19 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return The a vector of the target positions in its encoder units or `PROS_ERR_F` if the
+	 * \return A vector of the target positions in its encoder units or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100);
-	 *   std::cout << "Motor Target: " << mg.get_target_position_all()[0];
-	 *   // Prints 100
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100);
+	 *     std::cout << "Motor Target: " << mg.get_target_position_all()[0];
+	 *     // Prints 100
 	 * }
 	 * \endcode
 	 */
@@ -443,6 +461,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 * - `EDOM`: The motor group is empty.
 	 *
@@ -455,14 +474,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg ({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // get the target velocity from motor at index 1. (port 3)
-	 *     std::cout << "Motor Velocity: " << mg.get_target_velocity(1);
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move_velocity(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // get the target velocity from motor at index 1. (port 3)
+	 *         std::cout << "Motor Velocity: " << mg.get_target_velocity(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -475,6 +494,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of the commanded motor velocity from +-100, +-200, or +-600, or
@@ -483,13 +503,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg ({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Velocity: " << mg.get_target_velocity_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move_velocity(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Velocity: " << mg.get_target_velocity_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -508,6 +528,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -520,40 +541,43 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   while (true) {
-	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // get the actual velocity from motor at index 1. (port 3)
-	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     while (true) {
+	 *         mg.move(pros::c::controller_get_analog(pros::E_CONTROLLER_MASTER,
+	 *                                                pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // get the actual velocity from motor at index 1. (port 3)
+	 *         printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	double get_actual_velocity(const std::uint8_t index = 0) const;
 
 	/**
-	 * Gets a vector of the actual velocity of each motor the motor group.
+	 * Gets a vector of the actual velocity of each motor in the motor group.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A vector of the each motor's actual velocity in RPM or `PROS_ERR_F` if the operation
+	 * \return A vector of each motor's actual velocity in RPM or `PROS_ERR_F` if the operation
 	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   while (true) {
-	 *     mg.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // get the target velocity from motor at index 1. (port 3)
-	 *     printf("Actual velocity: %lf\n", mg.get_actual_velocity(1));
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     while (true) {
+	 *         mg.move(pros::c::controller_get_analog(pros::E_CONTROLLER_MASTER,
+	 *                                                pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // get the actual velocity from motor at index 1. (port 3)
+	 *         printf("Actual velocity: %lf\n", mg.get_actual_velocity_all()[1]);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -566,6 +590,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -578,25 +603,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // Print the current draw for the motor at index 1. (port 3)
-	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw(1);
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // Print the current draw for the motor at index 1. (port 3)
+	 *         std::cout << "Motor Current Draw: " << mg.get_current_draw(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t get_current_draw(const std::uint8_t index = 0) const;
 	/**
-	 * Gets a vector of the current drawn each motor in the motor group in mA.
+	 * Gets a vector of the current drawn by each motor in the motor group in mA.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with each motor's current in mA or `PROS_ERR` if the operation failed,
@@ -605,13 +631,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Current Draw: " << mg.get_current_draw_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Current Draw: " << mg.get_current_draw_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -624,6 +650,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -636,14 +663,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // Print the motor direction for the motor at index 1. (port 3)
-	 *     std::cout << "Motor Direction: " << mg.get_direction();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // Print the motor direction for the motor at index 1. (port 3)
+	 *         std::cout << "Motor Direction: " << mg.get_direction(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -655,6 +682,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return `1` for moving in the positive direction, `-1` for moving in the
@@ -663,13 +691,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Direction: " << mg.get_direction_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Direction: " << mg.get_direction_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -686,6 +714,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -698,14 +727,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     //Prints the efficiency of the motor at index 1 (port 3)
-	 *     std::cout << "Motor Efficiency: " << mg.get_efficiency(1);
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // Prints the efficiency of the motor at index 1 (port 3)
+	 *         std::cout << "Motor Efficiency: " << mg.get_efficiency(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -721,6 +750,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing each motor's efficiency in percent or `PROS_ERR_F` if the operation
@@ -729,13 +759,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Efficiency: " << mg.get_efficiency_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Efficiency: " << mg.get_efficiency_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -750,24 +780,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return A bitfield containing the motor's faults.
+	 * \return A bitfield containing the motor's faults, or `PROS_ERR` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << mg.get_faults();
-	 * pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Faults: " << mg.get_faults();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -781,20 +813,22 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A vector containing the bitfields containing each motor's faults.
+	 * \return A vector containing the bitfields containing each motor's faults, or
+	 * `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << mg.get_faults_all()[0];
-	 * pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Faults: " << mg.get_faults_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -808,31 +842,33 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return A bitfield containing the motor's flags.
+	 * \return A bitfield containing the motor's flags, or `PROS_ERR` if the
+	 * operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << mg.get_faults(1);
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Flags: " << mg.get_flags(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::uint32_t get_flags(const std::uint8_t index = 0) const;
 
 	/**
-	 * Gets a vector of the flags set by each motor in the motor groups's operation.
+	 * Gets a vector of the flags set by each motor in the motor group's operation.
 	 *
 	 * Compare this bitfield to the bitmasks in pros::motor_flag_e_t.
 	 *
@@ -840,20 +876,22 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A bitfield containing the motor's flags.
+	 * \return A vector containing the bitfields containing each motor's flags, or
+	 * `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << mg.get_faults_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Flags: " << mg.get_flags_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -866,6 +904,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -878,13 +917,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << mg.get_position(1);
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << mg.get_position(1);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -896,6 +935,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of the motor's absolute position in its encoder units or `PROS_ERR_F`
@@ -904,13 +944,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << mg.get_position_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << mg.get_position_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -923,6 +963,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -935,13 +976,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Power: " << mg.get_power();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Power: " << mg.get_power();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -953,6 +994,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of each motor's power draw in Watts or `PROS_ERR_F` if the operation
@@ -961,80 +1003,83 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Power: " << mg.get_power_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Power: " << mg.get_power_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::vector<double> get_power_all(void) const;
 	/**
-	 * Gets the raw encoder count of a motor in the motor group at a given timestamp.
+	 * Gets the raw encoder count of a motor in the motor group and its timestamp.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
-	 * \param timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
+	 * \return The raw encoder count at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::uint32_t now = pros::millis();
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << mg.get_raw_position(&now);
-	 *     pros::delay(2);
-	 *   }
+	 *     std::uint32_t now = pros::millis();
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << mg.get_raw_position(&now);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t get_raw_position(std::uint32_t* const timestamp, const std::uint8_t index = 0) const;
 	/**
-	 * Gets the raw encoder count of each motor at a given timestamp.
+	 * Gets the raw encoder count of each motor and its timestamp.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \param timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
-	 * \return A vector of each raw encoder count at the given timestamp or `PROS_ERR` if the
+	 * \return A vector of each raw encoder count at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::uint32_t now = pros::millis();
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << mg.get_raw_position_all(&now)[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     std::uint32_t now = pros::millis();
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << mg.get_raw_position_all(&now)[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1047,6 +1092,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1059,13 +1105,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Temperature: " << mg.get_temperature();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Temperature: " << mg.get_temperature();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1077,6 +1123,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of each motor's temperature in degrees Celsius or `PROS_ERR_F` if the
@@ -1085,13 +1132,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Temperature: " << mg.get_temperature_all()[1];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Temperature: " << mg.get_temperature_all()[1];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1103,6 +1150,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1115,13 +1163,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Torque: " << mg.get_torque();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Torque: " << mg.get_torque();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1133,6 +1181,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing each motor's torque in Nm or `PROS_ERR_F` if the operation failed,
@@ -1141,13 +1190,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Torque: " << mg.get_torque();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Torque: " << mg.get_torque_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1159,25 +1208,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * \return The motor's voltage in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Voltage: " << mg.get_voltage();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Voltage: " << mg.get_voltage();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1189,21 +1239,22 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return A vector of each motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * \return A vector of each motor's voltage in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Voltage: " << mg.get_voltage_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Voltage: " << mg.get_voltage_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1216,6 +1267,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1229,13 +1281,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its current limit?: " << mg.is_over_current();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its current limit?: " << mg.is_over_current();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1247,6 +1299,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector containing the following for each motor: 1 if the motor's current limit is being exceeded and 0 if
@@ -1255,13 +1308,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its current limit?: " << mg.is_over_current_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its current limit?: " << mg.is_over_current_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1274,6 +1327,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1286,13 +1340,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1304,21 +1358,22 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
-	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
+	 * \return A vector containing the following for each motor: `1` if the temperature limit is exceeded and `0` if the
+	 * temperature is below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its temperature limit?: " << mg.is_over_temp_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1337,6 +1392,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1344,14 +1400,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorBrake, according to what was set for the
-	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * motor, or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1363,17 +1419,18 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorBrake for each motor in the motor group, according to what was set for the
-	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * motor, or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode_all()[0]);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1388,6 +1445,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1400,11 +1458,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   while (true) {
-	 *     std::cout << "Motor Current Limit: " << mg.get_current_limit();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     while (true) {
+	 *         std::cout << "Motor Current Limit: " << mg.get_current_limit();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1419,6 +1477,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector of each motor's current limit in mA or `PROS_ERR` if the operation failed,
@@ -1427,11 +1486,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   while (true) {
-	 *     std::cout << "Motor Current Limit: " << mg.get_current_limit_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::MotorGroup mg({1, 3});
+	 *     while (true) {
+	 *         std::cout << "Motor Current Limit: " << mg.get_current_limit_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1444,6 +1503,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1451,13 +1511,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return One of MotorUnits according to what is set for the
-	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * motor or pros::MotorUnits::invalid if the operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units());
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1470,16 +1530,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with the following for each motor, One of MotorUnits according to what is set for the
-	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * motor or pros::MotorUnits::invalid if the operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units_all()[0]);
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Encoder Units: " << static_cast<int>(mg.get_encoder_units_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1492,6 +1553,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1504,8 +1566,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1517,6 +1579,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorGears according to what is set for the motor,
@@ -1525,8 +1588,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing_all()[0]);
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Gearing: " << static_cast<int>(mg.get_gearing_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1550,20 +1613,21 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
-	 * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * \return The motor's voltage limit in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Motor Voltage Limit: " << mg.get_voltage_limit(1);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     std::cout << "Motor Voltage Limit: " << mg.get_voltage_limit(1);
 	 * }
 	 * \endcode
 	 */
@@ -1579,16 +1643,17 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
-	 * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * \return A vector of each motor's voltage limit in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Motor Voltage Limit: " << mg.get_voltage_limit_all()[0];
+	 *     pros::MotorGroup mg({1, 3});
+	 *     std::cout << "Motor Voltage Limit: " << mg.get_voltage_limit_all()[0];
 	 * }
 	 * \endcode
 	 */
@@ -1612,9 +1677,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Is the motor reversed? " << mg.is_reversed();
-	 *   // Prints "0"
+	 *     pros::MotorGroup mg({1, 3});
+	 *     std::cout << "Is the motor reversed? " << mg.is_reversed();
+	 *     // Prints "0"
 	 * }
 	 * \endcode
 	 */
@@ -1633,9 +1698,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   std::cout << "Is the motor reversed? " << mg.is_reversed_all()[0];
-	 *   // Prints "0"
+	 *     pros::MotorGroup mg({1, 3});
+	 *     std::cout << "Is the motor reversed? " << mg.is_reversed_all()[0];
+	 *     // Prints "0"
 	 * }
 	 * \endcode
 	 */
@@ -1648,6 +1713,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1660,8 +1726,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Type: " << static_cast<int>(mg.get_type());
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Type: " << static_cast<int>(mg.get_type());
 	 * }
 	 * \endcode
 	 */
@@ -1673,6 +1739,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return A vector with one of MotorType according to the type of the motor,
@@ -1681,8 +1748,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg ({1,3}, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Type: " << static_cast<int>(mg.get_type_all()[0]);
+	 *     pros::MotorGroup mg({1, 3}, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Type: " << static_cast<int>(mg.get_type_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1696,6 +1763,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1711,9 +1779,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode(pros::MotorBrake::brake, 1);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode(pros::MotorBrake::brake, 1);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode(1));
 	 * }
 	 * \endcode
 	 */
@@ -1726,6 +1794,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1741,25 +1810,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD, 1);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD, 1);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode(1));
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_brake_mode(const pros::motor_brake_mode_e_t mode, const std::uint8_t index = 0) const;
 	/**
-	 * Sets one of MotorBrake all the motors in the motor group. Works with the C enum
+	 * Sets one of MotorBrake to all the motors in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param mode
-	 *        The MotorBrake to set for the motor
+	 *        The MotorBrake to set for the motors
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -1767,25 +1837,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode_all(pros::MotorBrake::brake);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode_all(pros::MotorBrake::brake);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_brake_mode_all(const MotorBrake mode) const;
 	/**
-	 * Sets one of MotorBrake to a motor in the motor group. Works with the C enum
+	 * Sets one of MotorBrake to all the motors in the motor group. Works with the C enum
 	 * and the C++ enum class.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param mode
-	 *        The MotorBrake to set for the motor
+	 *        The MotorBrake to set for the motors
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -1793,9 +1864,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(mg.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1807,6 +1878,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1822,15 +1894,16 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 * mg.set_current_limit(1000);
-	 * while (true) {
-	 *   mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
-	 *   pros::delay(2);
-	 *   }
+	 *     mg.set_current_limit(1000);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor at index 0 (port 1) will reduce its output at 1000 mA instead of the default
+	 *         // 2500 mA
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1842,6 +1915,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param limit
@@ -1853,15 +1927,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 * mg.set_current_limit_all(1000);
-	 * while (true) {
-	 *   mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
-	 *   pros::delay(2);
-	 *   }
+	 *     mg.set_current_limit_all(1000);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // Each motor will reduce its output at 1000 mA instead of the default 2500 mA
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1874,6 +1948,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1888,9 +1963,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_encoder_units(E_MOTOR_ENCODER_DEGREES, 1);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_encoder_units(pros::MotorUnits::degrees, 1);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units(1));
 	 * }
 	 * \endcode
 	 */
@@ -1903,6 +1978,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -1917,9 +1993,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_encoder_units(E_MOTOR_ENCODER_DEGREES, 1);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES, 1);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units(1));
 	 * }
 	 * \endcode
 	 */
@@ -1932,6 +2008,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param units
@@ -1943,9 +2020,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_encoder_units_all(pros::MotorUnits::degrees);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1958,6 +2035,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param units
@@ -1969,28 +2047,29 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(mg.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_encoder_units_all(const pros::motor_encoder_units_e_t units) const;
 
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
-	 * the C++ enum class and the C enum.
+	 * Sets the gear cartridge (red, green, blue) for each motor in the motor group by taking in a vector of the
+	 * cartridges. Usable with the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `E2BIG`: The size of the vector mismatches the number of motors in the motor group.
 	 *
 	 * \note If there are more motors than gearsets passed in,
 	 * only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
-	 * If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
+	 * If there are more gearsets passed in than motors, then only the first m gearsets will be used,
 	 * where m is the number of motors. In either case, `errno` will be set to `E2BIG`, but the operation still occurs
 	 *
 	 * \param gearsets
@@ -2002,21 +2081,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing(pros::MotorGears::blue, 1);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing(
+	 *         std::vector<pros::motor_gearset_e_t>{pros::E_MOTOR_GEARSET_06, pros::E_MOTOR_GEARSET_18});
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing(1));
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing(std::vector<pros::motor_gearset_e_t> gearsets) const;
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -2032,9 +2113,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing(E_MOTOR_GEARSET_06, 1);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing(pros::E_MOTOR_GEARSET_06, 1);
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing(1));
 	 * }
 	 * \endcode
 	 */
@@ -2048,12 +2129,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `E2BIG`: The size of the vector mismatches the number of motors in the motor group.
 	 *
 	 * \note If there are more motors than gearsets passed in,
 	 * only the first n motors will have their gearsets changed where n is the number of gearsets passed in.
-	 * If there are more gearsets passed in than motors, then the only the first m gearsets will be used,
+	 * If there are more gearsets passed in than motors, then only the first m gearsets will be used,
 	 * where m is the number of motors. In either case, `errno` will be set to `E2BIG`, but the operation still occurs
 	 *
 	 * \param gearsets
@@ -2065,22 +2147,23 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing(pros::MotorGears::blue, 1);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing(std::vector<pros::MotorGears>{pros::MotorGears::blue, pros::MotorGears::green});
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing(1));
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing(std::vector<MotorGears> gearsets) const;
 
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for one motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -2096,25 +2179,26 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing(E_MOTOR_GEARSET_06, 1);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing(pros::MotorGears::blue, 1);
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing(1));
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing(const MotorGears gearset, const std::uint8_t index = 0) const;
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for one motor in the motor group. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for every motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param gearset
-	 *        The new gearset of the motor
+	 *        The new gearset of the motors
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2122,21 +2206,22 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing_all(pros::MotorGears::blue);
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing_all(const MotorGears gearset) const;
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for every motor in the motor group. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for every motor in the motor group. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param gearset
@@ -2148,16 +2233,16 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_gearing_all(pros::E_MOTOR_GEARSET_06);
+	 *     std::cout << "Gearset: " << static_cast<int>(mg.get_gearing());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing_all(const pros::motor_gearset_e_t gearset) const;
 
 	/**
-	 * sets the reversal for a motor in the motor group.
+	 * Sets the reversal for a motor in the motor group.
 	 *
 	 * This will invert its movements and the values returned for its position.
 	 *
@@ -2179,14 +2264,14 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   // reverse the motor at index 1 (port 3)
-	 *   mg.set_reversed(true, 1);
-	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
-	 *   pros::delay(100);
-	 *   // unreverse the motor at index 1 (port 3)
-	 *   mg.set_reversed(false, 1);
-	 *   std::cout << "Is this motor reversed? " << mg.is_reversed(1);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     // reverse the motor at index 1 (port 3)
+	 *     mg.set_reversed(true, 1);
+	 *     std::cout << "Is this motor reversed? " << mg.is_reversed(1);
+	 *     pros::delay(100);
+	 *     // unreverse the motor at index 1 (port 3)
+	 *     mg.set_reversed(false, 1);
+	 *     std::cout << "Is this motor reversed? " << mg.is_reversed(1);
 	 * }
 	 * \endcode
 	 */
@@ -2210,9 +2295,9 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.set_reversed_all(true);
-	 *   std::cout << "Is this motor reversed? " << mg.is_reversed();
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.set_reversed_all(true);
+	 *     std::cout << "Is this motor reversed? " << mg.is_reversed();
 	 * }
 	 * \endcode
 	 */
@@ -2225,11 +2310,12 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
 	 * \param limit
-	 *        The new voltage limit in Volts
+	 *        The new voltage limit in millivolts
 	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
@@ -2240,15 +2326,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 *   mg.set_voltage_limit(10000, 1);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // The motor on at index 1 (port 3) will not output more than 10 V
-	 *     pros::delay(2);
-	 *   }
+	 *     mg.set_voltage_limit(10000, 1);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor at index 1 (port 3) will not output more than 10 V
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -2261,10 +2347,11 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param limit
-	 *        The new voltage limit in Volts
+	 *        The new voltage limit in millivolts
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2272,15 +2359,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::MotorGroup mg({1, 3});
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 *   mg.set_voltage_limit_all(10000);
-	 *   while (true) {
-	 *     mg.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // The motor will not output more than 10 V
-	 *     pros::delay(2);
-	 *   }
+	 *     mg.set_voltage_limit_all(10000);
+	 *     while (true) {
+	 *         mg.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor will not output more than 10 V
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -2296,6 +2383,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -2310,12 +2398,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   mg.move_absolute(100, 100); // This does not cause a movement
-	 *   mg.set_zero_position(80);
-	 *   mg.set_zero_position(80, 1);
-	 *   mg.move_absolute(100, 100); // Moves 20 units forward
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     pros::delay(1000);
+	 *     mg.move_absolute(100, 100); // This does not cause a movement
+	 *     mg.set_zero_position(80);
+	 *     mg.set_zero_position(80, 1);
+	 *     mg.move_absolute(100, 100); // Moves 20 units forward
 	 * }
 	 * \endcode
 	 *
@@ -2331,6 +2420,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \param position
@@ -2342,12 +2432,13 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   mg.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     pros::delay(1000);
+	 *     mg.move_absolute(100, 100); // This does not cause a movement
 	 *
-	 *   mg.set_zero_position_all(80);
-	 *   mg.move_absolute(100, 100); // Moves 20 units forward
+	 *     mg.set_zero_position_all(80);
+	 *     mg.move_absolute(100, 100); // Moves 20 units forward
 	 * }
 	 * \endcode
 	 *
@@ -2361,6 +2452,7 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EDOM`: The motor group is empty.
 	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
 	 *
@@ -2373,14 +2465,15 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   mg.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     pros::delay(1000);
+	 *     mg.move_absolute(100, 100); // This does not cause a movement
 	 *
-	 *   mg.tare_position();
-	 *   mg.tare_position(1);
+	 *     mg.tare_position();
+	 *     mg.tare_position(1);
 	 *
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
 	 * }
 	 * \endcode
 	 */
@@ -2393,6 +2486,8 @@ class MotorGroup : public virtual AbstractMotor {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: The motor group is empty.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2400,11 +2495,12 @@ class MotorGroup : public virtual AbstractMotor {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::MotorGroup mg({1,3});
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
-	 *   mg.move_absolute(100, 100); // This does not cause a movement
-	 *   mg.tare_position_all();
-	 *   mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     pros::MotorGroup mg({1, 3});
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
+	 *     pros::delay(1000);
+	 *     mg.move_absolute(100, 100); // This does not cause a movement
+	 *     mg.tare_position_all();
+	 *     mg.move_absolute(100, 100); // Moves 100 units forward
 	 * }
 	 * \endcode
 	 */
@@ -2420,11 +2516,18 @@ class MotorGroup : public virtual AbstractMotor {
 	/**
 	 * Gets the port of a motor in the motor group via index
 	 *
+	 * This function uses the following values of `errno` when an error state is
+	 * reached:
+	 *
+	 * - `EDOM`: The motor group is empty.
+	 * - `EOVERFLOW`: The index is greater than or equal to `MotorGroup::size()`.
+	 *
 	 * \param index
 	 *        Optional parameter, 0 by default. The zero-indexed index of the motor in the motor group
 	 *
 	 * \return The port of the motor at the specified index.
-	 * The return value is negative if the corresponding motor is reversed
+	 * The return value is negative if the corresponding motor is reversed, or
+	 * `PROS_ERR_BYTE` if the operation failed, setting `errno`
 	 */
 	std::int8_t get_port(const std::uint8_t index = 0) const;
 
@@ -2445,13 +2548,14 @@ class MotorGroup : public virtual AbstractMotor {
 	void append(AbstractMotor&);
 
 	/**
-	 * Removes the all motors on the port (regardless of reversal) from the motor group
+	 * Removes all the motors on the port (regardless of reversal) from the motor group
 	 *
 	 * \param port The port to remove from the motor group
 	 *
 	 */
 	void erase_port(std::int8_t port);
 
+	///@}
 	///@}
 	private:
 	/**

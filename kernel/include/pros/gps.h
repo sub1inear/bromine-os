@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -80,11 +80,11 @@ typedef struct __attribute__((__packed__)) gps_orientation_s {
  * \struct gps_raw_s
  */
 struct gps_raw_s {
-	/// Perceived Pitch based on GPS + IMU
+	/// Raw value in x-axis
 	double x;
-	/// Perceived Roll based on GPS + IMU
+	/// Raw value in y-axis
 	double y;
-	/// Perceived Yaw based on GPS + IMU
+	/// Raw value in z-axis
 	double z;
 };
 
@@ -112,20 +112,20 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
- * \param x_offset
- *        Cartesian 4-Quadrant X offset from center of turning (meters)
- * \param y_offset
- *        Cartesian 4-Quadrant Y offset from center of turning (meters)
  * \param x_initial
  *        Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
  * \param y_initial
  *        Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
  * \param heading_initial
  *        Heading with 0 being north on the field, in degrees [0,360) going clockwise
+ * \param x_offset
+ *        Cartesian 4-Quadrant X offset from center of turning (meters)
+ * \param y_offset
+ *        Cartesian 4-Quadrant Y offset from center of turning (meters)
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
@@ -139,7 +139,7 @@ namespace c {
  * #define HEADING_INITIAL 90
  *
  * void initialize() {
- *   gps_initialize_full(GPS_PORT, X_OFFSET, Y_OFFSET, X_INITIAL, Y_INITIAL, HEADING_INITIAL);
+ *     gps_initialize_full(GPS_PORT, X_INITIAL, Y_INITIAL, HEADING_INITIAL, X_OFFSET, Y_OFFSET);
  * }
  * \endcode
  */
@@ -154,7 +154,7 @@ int32_t gps_initialize_full(uint8_t port, double x_initial, double y_initial, do
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -172,7 +172,7 @@ int32_t gps_initialize_full(uint8_t port, double x_initial, double y_initial, do
  * #define Y_OFFSET .225
  *
  * void initialize() {
- *   gps_set_offset(GPS_PORT, X_OFFSET, Y_OFFSET);
+ *     gps_set_offset(GPS_PORT, X_OFFSET, Y_OFFSET);
  * }
  * \endcode
  */
@@ -186,7 +186,7 @@ int32_t gps_set_offset(uint8_t port, double x_offset, double y_offset);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -199,13 +199,13 @@ int32_t gps_set_offset(uint8_t port, double x_offset, double y_offset);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_position_s_t pos;
+ *     gps_position_s_t pos;
  *
- *   while (true) {
- *     pos = gps_get_offset(GPS_PORT);
- *     screen_print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         pos = gps_get_offset(GPS_PORT);
+ *         screen_print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -219,7 +219,7 @@ gps_position_s_t gps_get_offset(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -240,7 +240,7 @@ gps_position_s_t gps_get_offset(uint8_t port);
  * #define HEADING_INITIAL 90
  *
  * void initialize() {
- *   gps_set_position(GPS_PORT, X_INITIAL, Y_INITIAL, HEADING_INITIAL);
+ *     gps_set_position(GPS_PORT, X_INITIAL, Y_INITIAL, HEADING_INITIAL);
  * }
  * \endcode
  */
@@ -254,7 +254,7 @@ int32_t gps_set_position(uint8_t port, double x_initial, double y_initial, doubl
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -268,11 +268,12 @@ int32_t gps_set_position(uint8_t port, double x_initial, double y_initial, doubl
  * #define GPS_PORT 1
  * #define GPS_DATA_RATE 5
  *
- * void initialize() {
- *   gps_set_data_rate(GPS_PORT, GPS_DATA_RATE);
- *   while (true) {
- *     // Do something
- *   }
+ * void opcontrol() {
+ *     gps_set_data_rate(GPS_PORT, GPS_DATA_RATE);
+ *     while (true) {
+ *         // Do something
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -286,7 +287,7 @@ int32_t gps_set_data_rate(uint8_t port, uint32_t rate);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -299,9 +300,9 @@ int32_t gps_set_data_rate(uint8_t port, uint32_t rate);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double error;
- *   error = gps_get_error(GPS_PORT);
- *   screen_print(TEXT_MEDIUM, 1, "Error: %f", error);
+ *     double error;
+ *     error = gps_get_error(GPS_PORT);
+ *     screen_print(TEXT_MEDIUM, 1, "Error: %f", error);
  * }
  * \endcode
  */
@@ -315,7 +316,7 @@ double gps_get_error(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -329,13 +330,14 @@ double gps_get_error(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_status_s_t status;
+ *     gps_status_s_t status;
  *
- *   while (true) {
- *     status = gps_get_position_and_orientation(GPS_PORT);
- *     printf("X: %f, Y: %f, Pitch: %f, Roll: %f, Yaw: %f\n", status.x, status.y, status.pitch, status.roll, status.yaw);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         status = gps_get_position_and_orientation(GPS_PORT);
+ *         printf("X: %f, Y: %f, Pitch: %f, Roll: %f, Yaw: %f\n", status.x, status.y, status.pitch,
+ *                status.roll, status.yaw);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -349,7 +351,7 @@ gps_status_s_t gps_get_position_and_orientation(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -363,27 +365,27 @@ gps_status_s_t gps_get_position_and_orientation(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_position_s_t position;
+ *     gps_position_s_t position;
  *
- *   while (true) {
- *     position = gps_get_position(GPS_PORT);
- *     printf("X: %f, Y: %f\n", position.x, position.y);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         position = gps_get_position(GPS_PORT);
+ *         printf("X: %f, Y: %f\n", position.x, position.y);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
 gps_position_s_t gps_get_position(uint8_t port);
 
 /**
- * Gets the X position in meters of the robot relative to the starting position.
+ * Gets the X position in meters of the robot on the field.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -396,27 +398,27 @@ gps_position_s_t gps_get_position(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double pos_x;
+ *     double pos_x;
  *
- *   while (true) {
- *     pos_x = gps_get_position_x(GPS_PORT);
- *     printf("X: %f\n", pos_x);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         pos_x = gps_get_position_x(GPS_PORT);
+ *         printf("X: %f\n", pos_x);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
 double gps_get_position_x(uint8_t port);
 
 /**
- * Gets the Y position in meters of the robot relative to the starting position.
+ * Gets the Y position in meters of the robot on the field.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -429,13 +431,13 @@ double gps_get_position_x(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double pos_y;
+ *     double pos_y;
  *
- *   while (true) {
- *     pos_y = gps_get_position_y(GPS_PORT);
- *     printf("Y: %f\n", pos_y);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         pos_y = gps_get_position_y(GPS_PORT);
+ *         printf("Y: %f\n", pos_y);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -449,7 +451,7 @@ double gps_get_position_y(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -463,13 +465,14 @@ double gps_get_position_y(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_orientation_s_t orientation;
+ *     gps_orientation_s_t orientation;
  *
- *   while (true) {
- *     orientation = gps_get_orientation(GPS_PORT);
- *     printf("pitch: %f, roll: %f, yaw: %f\n", orientation.pitch, orientation.roll, orientation.yaw);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         orientation = gps_get_orientation(GPS_PORT);
+ *         printf("pitch: %f, roll: %f, yaw: %f\n", orientation.pitch, orientation.roll,
+ *                orientation.yaw);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -483,7 +486,7 @@ gps_orientation_s_t gps_get_orientation(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -496,13 +499,13 @@ gps_orientation_s_t gps_get_orientation(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double pitch;
+ *     double pitch;
  *
- *   while (true) {
- *     pitch = gps_get_pitch(GPS_PORT);
- *     printf("pitch: %f\n", pitch);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         pitch = gps_get_pitch(GPS_PORT);
+ *         printf("pitch: %f\n", pitch);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -516,7 +519,7 @@ double gps_get_pitch(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -529,13 +532,13 @@ double gps_get_pitch(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double roll;
+ *     double roll;
  *
- *   while (true) {
- *     roll = gps_get_roll(GPS_PORT);
- *     printf("roll: %f\n", roll);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         roll = gps_get_roll(GPS_PORT);
+ *         printf("roll: %f\n", roll);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -549,7 +552,7 @@ double gps_get_roll(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -562,13 +565,13 @@ double gps_get_roll(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double yaw;
+ *     double yaw;
  *
- *   while (true) {
- *     yaw = gps_get_yaw(GPS_PORT);
- *     printf("yaw: %f\n", yaw);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         yaw = gps_get_yaw(GPS_PORT);
+ *         printf("yaw: %f\n", yaw);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -582,7 +585,7 @@ double gps_get_yaw(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -595,13 +598,13 @@ double gps_get_yaw(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double heading;
+ *     double heading;
  *
- *   while (true) {
- *     heading = gps_get_heading(GPS_PORT);
- *     printf("heading: %f\n", heading);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         heading = gps_get_heading(GPS_PORT);
+ *         printf("heading: %f\n", heading);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -615,12 +618,12 @@ double gps_get_heading(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
  *
- * \return The heading in [`DOUBLE_MIN`, `DOUBLE_MAX`] values. If the operation
+ * \return The heading in [`-DBL_MAX`, `DBL_MAX`] values. If the operation
  * fails, returns `PROS_ERR_F` and `errno` is set.
  *
  * \b Example
@@ -628,13 +631,13 @@ double gps_get_heading(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double heading_raw;
+ *     double heading_raw;
  *
- *   while (true) {
- *     heading_raw = gps_get_heading_raw(GPS_PORT);
- *     printf("heading_raw: %f\n", heading_raw);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         heading_raw = gps_get_heading_raw(GPS_PORT);
+ *         printf("heading_raw: %f\n", heading_raw);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -648,7 +651,7 @@ double gps_get_heading_raw(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -661,13 +664,13 @@ double gps_get_heading_raw(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_gyro_s_t gyro;
+ *     gps_gyro_s_t gyro;
  *
- *   while (true) {
- *     gyro = gps_get_gyro_rate(GPS_PORT);
- *     printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         gyro = gps_get_gyro_rate(GPS_PORT);
+ *         printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -681,7 +684,7 @@ gps_gyro_s_t gps_get_gyro_rate(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -693,13 +696,13 @@ gps_gyro_s_t gps_get_gyro_rate(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double gyro_x;
+ *     double gyro_x;
  *
- *   while (true) {
- *     gyro_x = gps_get_gyro_rate_x(GPS_PORT);
- *     printf("gyro_x: %f\n", gyro_x);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         gyro_x = gps_get_gyro_rate_x(GPS_PORT);
+ *         printf("gyro_x: %f\n", gyro_x);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -713,7 +716,7 @@ double gps_get_gyro_rate_x(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -725,13 +728,13 @@ double gps_get_gyro_rate_x(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double gyro_y;
+ *     double gyro_y;
  *
- *   while (true) {
- *     gyro_y = gps_get_gyro_rate_y(GPS_PORT);
- *     printf("gyro_y: %f\n", gyro_y);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         gyro_y = gps_get_gyro_rate_y(GPS_PORT);
+ *         printf("gyro_y: %f\n", gyro_y);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -745,7 +748,7 @@ double gps_get_gyro_rate_y(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS port number from 1-21
@@ -757,13 +760,13 @@ double gps_get_gyro_rate_y(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double gyro_z;
+ *     double gyro_z;
  *
- *   while (true) {
- *     gyro_z = gps_get_gyro_rate_z(GPS_PORT);
- *     printf("gyro_z: %f\n", gyro_z);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         gyro_z = gps_get_gyro_rate_z(GPS_PORT);
+ *         printf("gyro_z: %f\n", gyro_z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -777,7 +780,7 @@ double gps_get_gyro_rate_z(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS's port number from 1-21
@@ -790,13 +793,13 @@ double gps_get_gyro_rate_z(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   gps_accel_s_t accel;
+ *     gps_accel_s_t accel;
  *
- *   while (true) {
- *     accel = gps_get_accel(GPS_PORT);
- *     printf("X: %f, Y: %f, Z: %f\n", accel.x, accel.y, accel.z);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         accel = gps_get_accel(GPS_PORT);
+ *         printf("X: %f, Y: %f, Z: %f\n", accel.x, accel.y, accel.z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -810,7 +813,7 @@ gps_accel_s_t gps_get_accel(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS's port number from 1-21
@@ -822,13 +825,13 @@ gps_accel_s_t gps_get_accel(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double accel_x;
+ *     double accel_x;
  *
- *   while (true) {
- *     accel_x = gps_get_accel_x(GPS_PORT);
- *     printf("accel_x: %f\n", accel_x);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         accel_x = gps_get_accel_x(GPS_PORT);
+ *         printf("accel_x: %f\n", accel_x);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -842,7 +845,7 @@ double gps_get_accel_x(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS's port number from 1-21
@@ -854,13 +857,13 @@ double gps_get_accel_x(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double accel_y;
+ *     double accel_y;
  *
- *   while (true) {
- *     accel_y = gps_get_accel_y(GPS_PORT);
- *     printf("accel_y: %f\n", accel_y);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         accel_y = gps_get_accel_y(GPS_PORT);
+ *         printf("accel_y: %f\n", accel_y);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -874,7 +877,7 @@ double gps_get_accel_y(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a GPS.
- * - `EAGAIN`: The sensor is still calibrating.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 GPS's port number from 1-21
@@ -886,13 +889,13 @@ double gps_get_accel_y(uint8_t port);
  * #define GPS_PORT 1
  *
  * void opcontrol() {
- *   double accel_z;
+ *     double accel_z;
  *
- *   while (true) {
- *     accel_z = gps_get_accel_z(GPS_PORT);
- *     printf("accel_z: %f\n", accel_z);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         accel_z = gps_get_accel_z(GPS_PORT);
+ *         printf("accel_z: %f\n", accel_z);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */

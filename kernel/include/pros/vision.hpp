@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -45,6 +45,7 @@ class Vision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
@@ -54,7 +55,8 @@ class Vision : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(1); // Creates a vision sensor on port one, with the zero point set to top left
+	 *     pros::Vision vision_sensor(
+	 *         1); // Creates a vision sensor on port one, with the zero point set to top left
 	 * }
 	 * \endcode
 	 */
@@ -70,6 +72,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -77,8 +80,8 @@ class Vision : public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(1);
-	 *   vision_sensor.clear_led();
+	 *     pros::Vision vision_sensor(1);
+	 *     vision_sensor.clear_led();
 	 * }
 	 * \endcode
 	 */
@@ -114,18 +117,18 @@ class Vision : public Device {
 	 * #define EXAMPLE_SIG 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   // values acquired from the vision utility
-	 *   vision_signature_s_t RED_SIG =
-	 *     pros::Vision::signature_from_utility(EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
-	 *   vision_sensor.set_signature(EXAMPLE_SIG, &RED_SIG);
-	 *   while (true) {
-	 *     vision_object_s_t rtn = vision_sensor.get_by_sig(0, EXAMPLE_SIG);
-	 *     // Gets the largest object of the EXAMPLE_SIG signature
-	 *     printf("sig: %d", rtn.signature);
-	 *     // Prints "sig: 1"
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     // values acquired from the vision utility
+	 *     pros::vision_signature_s_t RED_SIG = pros::Vision::signature_from_utility(
+	 *         EXAMPLE_SIG, 8973, 11143, 10058, -2119, -1053, -1586, 5.4, 0);
+	 *     vision_sensor.set_signature(EXAMPLE_SIG, &RED_SIG);
+	 *     while (true) {
+	 *         pros::vision_object_s_t rtn = vision_sensor.get_by_sig(0, EXAMPLE_SIG);
+	 *         // Gets the largest object of the EXAMPLE_SIG signature
+	 *         printf("sig: %d", rtn.signature);
+	 *         // Prints "sig: 1"
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -156,7 +159,8 @@ class Vision : public Device {
 	 * \param sig_id5
 	 *        The fifth signature id [1-7] to add to the color code
 	 *
-	 * \return A `vision_color_code_t` object containing the color code information.
+	 * \return A `vision_color_code_t` object containing the color code information,
+	 * or `VISION_OBJECT_ERR_SIG` if the signature ids were invalid.
 	 *
 	 * \b Example
 	 * \code
@@ -165,8 +169,8 @@ class Vision : public Device {
 	 * #define OTHER_SIG 2
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_color_code_t code1 = vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_color_code_t code1 = vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG);
 	 * }
 	 * \endcode
 	 */
@@ -182,7 +186,8 @@ class Vision : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Vision> vision_all = pros::Vision::get_all_devices();  // All vision sensors that are connected
+	 *     std::vector<pros::Vision> vision_all =
+	 *         pros::Vision::get_all_devices(); // All vision sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -195,7 +200,8 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
-	 * - `EDOM`: `size_id` is greater than the number of available objects.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
 	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param size_id
@@ -203,20 +209,20 @@ class Vision : public Device {
 	 *        (0 is the largest item, 1 is the second largest, etc.)
 	 *
 	 * \return The `vision_object_s_t` object corresponding to the given size id, or
-	 * `PROS_ERR` if an error occurred.
+	 * an object with the signature `VISION_OBJECT_ERR_SIG` if an error occurred.
 	 *
 	 * \b Example
 	 * \code
 	 * #define VISION_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   while (true) {
-	 *     vision_object_s_t rtn = vision_sensor.get_by_size(0);
-	 *     // Gets the largest object
-	 *     printf("sig: %d", rtn.signature);
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     while (true) {
+	 *         pros::vision_object_s_t rtn = vision_sensor.get_by_size(0);
+	 *         // Gets the largest object
+	 *         printf("sig: %d", rtn.signature);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -229,19 +235,20 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
-	 * - `EDOM`: `size_id` is greater than the number of available objects.
-	 * - `EINVAL`: `sig_id` is outside the range [1-8].
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
+	 * - `EINVAL`: `sig_id` is outside the range [1-7].
 	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param size_id
 	 *        The object to read from a list roughly ordered by object size
 	 *        (0 is the largest item, 1 is the second largest, etc.)
 	 * \param sig_id
-	 *        The `vision_signature_s_t` signature for which an object will be
-	 *        returned.
+	 *        The signature ID [1-7] for which an object will be returned.
 	 *
 	 * \return The `vision_object_s_t` object corresponding to the given signature
-	 * and `size_id`, or `PROS_ERR` if an error occurred.
+	 * and `size_id`, or an object with the signature `VISION_OBJECT_ERR_SIG` if an
+	 * error occurred.
 	 *
 	 * \b Example
 	 * \code
@@ -249,14 +256,14 @@ class Vision : public Device {
 	 * #define EXAMPLE_SIG 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   while (true) {
-	 *     vision_object_s_t rtn = vision_sensor.get_by_sig(0, EXAMPLE_SIG);
-	 *     // Gets the largest object of the EXAMPLE_SIG signature
-	 *     printf("sig: %d", rtn.signature);
-	 *     // Prints "sig: 1"
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     while (true) {
+	 *         pros::vision_object_s_t rtn = vision_sensor.get_by_sig(0, EXAMPLE_SIG);
+	 *         // Gets the largest object of the EXAMPLE_SIG signature
+	 *         printf("sig: %d", rtn.signature);
+	 *         // Prints "sig: 1"
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -269,6 +276,8 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
 	 * - `EAGAIN`: Reading the Vision Sensor failed for an unknown reason.
 	 *
 	 * \param size_id
@@ -278,7 +287,8 @@ class Vision : public Device {
 	 *        The `vision_color_code_t` for which an object will be returned
 	 *
 	 * \return The `vision_object_s_t` object corresponding to the given color code
-	 * and `size_id`, or `PROS_ERR` if an error occurred.
+	 * and `size_id`, or an object with the signature `VISION_OBJECT_ERR_SIG` if an
+	 * error occurred.
 	 *
 	 * \b Example
 	 * \code
@@ -287,14 +297,14 @@ class Vision : public Device {
 	 * #define OTHER_SIG 2
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_color_code_t code1 = vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG);
-	 *   while (true) {
-	 *     vision_object_s_t rtn = vision_sensor.get_by_code(0, code1);
-	 *     // Gets the largest object
-	 *     printf("sig: %d", rtn.signature);
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_color_code_t code1 = vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG);
+	 *     while (true) {
+	 *         pros::vision_object_s_t rtn = vision_sensor.get_by_code(0, code1);
+	 *         // Gets the largest object
+	 *         printf("sig: %d", rtn.signature);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -307,6 +317,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The current exposure parameter from [0,150],
 	 * `PROS_ERR` if an error occurred.
@@ -316,9 +327,10 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   if (vision_sensor.get_exposure() < 50)
-	 *     vision_sensor.set_exposure(50);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     if (vision_sensor.get_exposure() < 50) {
+	 *         vision_sensor.set_exposure(50);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -331,6 +343,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The number of objects detected on the specified vision sensor.
 	 * Returns `PROS_ERR` if the port was invalid or an error occurred.
@@ -340,11 +353,11 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   while (true) {
-	 *     printf("Number of Objects Detected: %d\n", vision_sensor.get_object_count());
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     while (true) {
+	 *         printf("Number of Objects Detected: %ld\n", vision_sensor.get_object_count());
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -357,11 +370,15 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EINVAL`: `signature_id` is outside the range [1-7].
+	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param signature_id
 	 *        The signature id to read
 	 *
 	 * \return A `vision_signature_s_t` containing information about the signature.
+	 * Its `id` is `VISION_OBJECT_ERR_SIG` if an error occurred.
 	 *
 	 * \b Example
 	 * \code
@@ -369,9 +386,9 @@ class Vision : public Device {
 	 * #define EXAMPLE_SIG 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
-	 *   vision_sensor.print_signature(sig);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
+	 *     vision_sensor.print_signature(sig);
 	 * }
 	 * \endcode
 	 */
@@ -384,18 +401,21 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return The current RGB white balance setting of the sensor.
+	 * \return The current RGB white balance setting of the sensor, or `PROS_ERR` if
+	 * an error occurred.
 	 *
 	 * \b Example
 	 * \code
 	 * #define VISION_PORT 1
-	 * #define VISION_WHITE 0xff
+	 * #define VISION_WHITE 0xffffff
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   if (vision_sensor.get_white_balance() != VISION_WHITE)
-	 *     vision_sensor.set_white_balance(VISION_WHITE);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     if (vision_sensor.get_white_balance() != VISION_WHITE) {
+	 *         vision_sensor.set_white_balance(VISION_WHITE);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -408,7 +428,8 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
-	 * - `EDOM`: `size_id` is greater than the number of available objects.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects.
 	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param size_id
@@ -421,9 +442,10 @@ class Vision : public Device {
 	 *
 	 * \return The number of object signatures copied. This number will be less than
 	 * `object_count` if there are fewer objects detected by the vision sensor.
-	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
-	 * than `size_id` were found. All objects in `object_arr` that were not found are
-	 * given `VISION_OBJECT_ERR_SIG` as their signature.
+	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+	 * `size_id` objects were found. If reading an object fails, the number copied
+	 * before the failure is returned. All objects in `object_arr` that were not found
+	 * are given `VISION_OBJECT_ERR_SIG` as their signature.
 	 *
 	 * \b Example
 	 * \code
@@ -431,14 +453,14 @@ class Vision : public Device {
 	 * #define NUM_VISION_OBJECTS 4
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
-	 *   while (true) {
-	 *     vision_sensor.read_by_size(0, NUM_VISION_OBJECTS, object_arr);
-	 *     printf("sig: %d", object_arr[0].signature);
-	 *     // Prints the signature of the largest object found
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+	 *     while (true) {
+	 *         vision_sensor.read_by_size(0, NUM_VISION_OBJECTS, object_arr);
+	 *         printf("sig: %d", object_arr[0].signature);
+	 *         // Prints the signature of the largest object found
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -452,8 +474,10 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
-	 * - `EDOM`: `size_id` is greater than the number of available objects.
-	 * - `EINVAL`: `sig_id` is outside the range [1-8].
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects,
+	 *   or fewer than `object_count` matching objects were found.
+	 * - `EINVAL`: `sig_id` is outside the range [1-7].
 	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param object_count
@@ -462,16 +486,16 @@ class Vision : public Device {
 	 *        The object to read from a list roughly ordered by object size
 	 *        (0 is the largest item, 1 is the second largest, etc.)
 	 * \param sig_id
-	 *        The `vision_signature_s_t` signature for which an object will be
-	 *        returned.
+	 *        The signature ID [1-7] for which objects will be returned.
 	 * \param[out] object_arr
 	 *             A pointer to copy the objects into
 	 *
 	 * \return The number of object signatures copied. This number will be less than
 	 * `object_count` if there are fewer objects detected by the vision sensor.
-	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
-	 * than `size_id` were found. All objects in `object_arr` that were not found are
-	 * given `VISION_OBJECT_ERR_SIG` as their signature.
+	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+	 * `size_id` objects were found. If reading an object fails, the number copied
+	 * before the failure is returned. All objects in `object_arr` that were not found
+	 * are given `VISION_OBJECT_ERR_SIG` as their signature.
 	 *
 	 * \b Example
 	 * \code
@@ -480,14 +504,14 @@ class Vision : public Device {
 	 * #define NUM_VISION_OBJECTS 4
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
-	 *   while (true) {
-	 *     vision_sensor.read_by_sig(0, EXAMPLE_SIG, NUM_VISION_OBJECTS, object_arr);
-	 *     printf("sig: %d", object_arr[0].signature);
-	 *     // Prints "sig: 1"
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+	 *     while (true) {
+	 *         vision_sensor.read_by_sig(0, EXAMPLE_SIG, NUM_VISION_OBJECTS, object_arr);
+	 *         printf("sig: %d", object_arr[0].signature);
+	 *         // Prints "sig: 1"
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -500,8 +524,10 @@ class Vision : public Device {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
-	 * - `EDOM`: `size_id` is greater than the number of available objects.
+	 * - `EDOM`: `size_id` is greater than or equal to the number of available objects,
+	 *   or fewer than `object_count` matching objects were found.
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EAGAIN`: Reading the vision sensor failed for an unknown reason.
 	 *
 	 * \param object_count
@@ -516,9 +542,10 @@ class Vision : public Device {
 	 *
 	 * \return The number of object signatures copied. This number will be less than
 	 * `object_count` if there are fewer objects detected by the vision sensor.
-	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or fewer objects
-	 * than `size_id` were found. All objects in `object_arr` that were not found are
-	 * given `VISION_OBJECT_ERR_SIG` as their signature.
+	 * Returns `PROS_ERR` if the port was invalid, an error occurred, or no more than
+	 * `size_id` objects were found. If reading an object fails, the number copied
+	 * before the failure is returned. All objects in `object_arr` that were not found
+	 * are given `VISION_OBJECT_ERR_SIG` as their signature.
 	 *
 	 * \b Example
 	 * \code
@@ -528,15 +555,16 @@ class Vision : public Device {
 	 * #define NUM_VISION_OBJECTS 4
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_object_s_t object_arr[NUM_VISION_OBJECTS];
-	 *   vision_color_code_t code1 = vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
-	 *   while (true) {
-	 *     vision_sensor.read_by_code(0, code1, NUM_VISION_OBJECTS, object_arr);
-	 *     printf("sig: %d", object_arr[0].signature);
-	 *     // Prints the signature of the largest object found
-	 *     delay(2);
-	 *   }
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_object_s_t object_arr[NUM_VISION_OBJECTS];
+	 *     pros::vision_color_code_t code1 =
+	 *         vision_sensor.create_color_code(EXAMPLE_SIG, OTHER_SIG, 0, 0, 0);
+	 *     while (true) {
+	 *         vision_sensor.read_by_code(0, code1, NUM_VISION_OBJECTS, object_arr);
+	 *         printf("sig: %d", object_arr[0].signature);
+	 *         // Prints the signature of the largest object found
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -557,9 +585,9 @@ class Vision : public Device {
 	 * #define EXAMPLE_SIG 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
-	 *   pros::Vision::print_signature(sig);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
+	 *     pros::Vision::print_signature(sig);
 	 * }
 	 * \endcode
 	 */
@@ -572,6 +600,8 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EINVAL`: `enable` was not 0 or 1.
 	 *
 	 * \param enable
 	 *        Pass 0 to disable, 1 to enable
@@ -584,8 +614,8 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_auto_white_balance(true);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     vision_sensor.set_auto_white_balance(true);
 	 * }
 	 * \endcode
 	 */
@@ -598,6 +628,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param exposure
 	 *        The new exposure setting from [0,150].
@@ -610,9 +641,10 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   if (vision_sensor.get_exposure() < 50)
-	 *     vision_sensor.set_exposure(50);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     if (vision_sensor.get_exposure() < 50) {
+	 *         vision_sensor.set_exposure(50);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -625,6 +657,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param rgb
 	 *        An RGB code to set the LED to
@@ -637,8 +670,8 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_led(pros::c::COLOR_BLANCHED_ALMOND);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     vision_sensor.set_led(pros::c::COLOR_BLANCHED_ALMOND);
 	 * }
 	 * \endcode
 	 */
@@ -654,7 +687,8 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
-	 * - `EINVAL`: `sig_id` is outside the range [1-8].
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EINVAL`: `signature_id` is outside the range [1-7].
 	 *
 	 * \param signature_id
 	 *        The signature id to store into
@@ -669,10 +703,10 @@ class Vision : public Device {
 	 * #define EXAMPLE_SIG 1
 	 *
 	 * void opcontrol() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
-	 *   sig.range = 10.0;
-	 *   vision_sensor.set_signature(EXAMPLE_SIG, &sig);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     pros::vision_signature_s_t sig = vision_sensor.get_signature(EXAMPLE_SIG);
+	 *     sig.range = 10.0;
+	 *     vision_sensor.set_signature(EXAMPLE_SIG, &sig);
 	 * }
 	 * \endcode
 	 */
@@ -685,6 +719,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param rgb
 	 *        The new RGB white balance setting of the sensor
@@ -695,11 +730,11 @@ class Vision : public Device {
 	 * \b Example
 	 * \code
 	 * #define VISION_PORT 1
-	 * #define VISION_WHITE 0xff
+	 * #define VISION_WHITE 0xffffff
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_white_balance(VISION_WHITE);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     vision_sensor.set_white_balance(VISION_WHITE);
 	 * }
 	 * \endcode
 	 */
@@ -716,6 +751,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param zero_point
 	 *        One of `vision_zero_e_t` to set the (0,0) coordinate for the FOV
@@ -728,8 +764,8 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_zero_point(E_VISION_ZERO_CENTER);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     vision_sensor.set_zero_point(pros::E_VISION_ZERO_CENTER);
 	 * }
 	 * \endcode
 	 */
@@ -742,6 +778,7 @@ class Vision : public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param enable
 	 *        Disable Wi-Fi on the Vision sensor if 0, enable otherwise (e.g. 1)
@@ -754,8 +791,8 @@ class Vision : public Device {
 	 * #define VISION_PORT 1
 	 *
 	 * void initialize() {
-	 *   pros::Vision vision_sensor(VISION_PORT);
-	 *   vision_sensor.set_wifi_mode(0);
+	 *     pros::Vision vision_sensor(VISION_PORT);
+	 *     vision_sensor.set_wifi_mode(0);
 	 * }
 	 * \endcode
 	 */
@@ -777,7 +814,7 @@ class Vision : public Device {
 	 *
 	 * - `ENODEV`: No vision sensor is plugged into the brain.
 	 *
-	 * \return A vision object corresponding to a port that a vision sensor is connected to the brain.
+	 * \return A vision object corresponding to a port that a vision sensor is connected to.
 	 * If no vision sensor is plugged in, it returns a vision sensor on port `PROS_ERR_BYTE`.
 	 */
 	static Vision get_vision();
@@ -790,13 +827,16 @@ namespace literals {
 /**
  * Constructs a Vision sensor from a literal ending in `_vis`.
  *
+ * \param m
+ *        The V5 port number from 1-21
+ *
  * \return A `pros::Vision` for the corresponding port.
  *
  * \b Example
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *   pros::Vision vision = 2_vis; // Makes a Vision sensor object on port 2
+ *     pros::Vision vision = 2_vis; // Makes a Vision sensor object on port 2
  * }
  * \endcode
  */

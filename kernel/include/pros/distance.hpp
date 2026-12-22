@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -39,12 +39,6 @@ class Distance : public Device {
 	/**
 	 * Creates a Distance Sensor object for the given port.
 	 *
-	 * This function uses the following values of `errno` when an error state is
-	 * reached:
-	 *
-	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
-	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
-	 *
 	 * \param port
 	 *        The V5 port number from 1-21
 	 *
@@ -53,7 +47,7 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
+	 *     pros::Distance distance(DISTANCE_PORT);
 	 * }
 	 * \endcode
 	 */
@@ -68,6 +62,8 @@ class Distance : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EAGAIN`: The sensor is not ready.
 	 *
 	 * \return The distance value or `PROS_ERR` if the operation failed, setting
 	 * `errno`. Will return `9999` if the sensor can not detect an object.
@@ -77,11 +73,11 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
-	 *   while (true) {
-	 *     printf("Distance: %d\n", distance.get());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance distance(DISTANCE_PORT);
+	 *     while (true) {
+	 *         printf("Distance: %d\n", distance.get());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -97,6 +93,8 @@ class Distance : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EAGAIN`: The sensor is not ready.
 	 *
 	 * \return The distance value or `PROS_ERR` if the operation failed, setting
 	 * `errno`. Will return `9999` if the sensor can not detect an object.
@@ -106,11 +104,11 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
-	 *   while (true) {
-	 *     printf("Distance: %d\n", distance.get_distance());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance distance(DISTANCE_PORT);
+	 *     while (true) {
+	 *         printf("Distance: %d\n", distance.get_distance());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -124,7 +122,8 @@ class Distance : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Distance> distance_all = pros::Distance::get_all_devices();  // All distance sensors that are connected
+	 *     std::vector<pros::Distance> distance_all =
+	 *         pros::Distance::get_all_devices(); // All distance sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -142,6 +141,8 @@ class Distance : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EAGAIN`: The sensor is not ready.
 	 *
 	 * \return The confidence value or `PROS_ERR` if the operation failed, setting
 	 * `errno`.
@@ -151,11 +152,11 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
-	 *   while (true) {
-	 *     printf("Distance confidence: %d\n", distance.get_confidence());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance distance(DISTANCE_PORT);
+	 *     while (true) {
+	 *         printf("Distance confidence: %d\n", distance.get_confidence());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -173,6 +174,8 @@ class Distance : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EAGAIN`: The sensor is not ready.
 	 *
 	 * \return The size value or `PROS_ERR` if the operation failed, setting
 	 * `errno`. Will return `-1` if the sensor is not able to determine object size.
@@ -182,11 +185,11 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
-	 *   while (true) {
-	 *     printf("Distance object size: %d\n", distance.get_object_size());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance distance(DISTANCE_PORT);
+	 *     while (true) {
+	 *         printf("Distance object size: %d\n", distance.get_object_size());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -200,6 +203,8 @@ class Distance : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a Distance Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EAGAIN`: The sensor is not ready.
 	 *
 	 * \return The velocity value or `PROS_ERR` if the operation failed, setting
 	 * `errno`.
@@ -209,11 +214,11 @@ class Distance : public Device {
 	 * #define DISTANCE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Distance distance(DISTANCE_PORT);
-	 *   while (true) {
-	 *     printf("Distance object velocity: %f\n", distance.get_object_velocity());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance distance(DISTANCE_PORT);
+	 *     while (true) {
+	 *         printf("Distance object velocity: %f\n", distance.get_object_velocity());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -225,6 +230,10 @@ class Distance : public Device {
 	 * Prints in the following format (all on one line, with no new line):
 	 *
 	 * `Distance [port: (port number), distance: (distance), confidence: (confidence), object size: (object size), object velocity: (object velocity)]`
+	 *
+	 * \param os The stream to print to
+	 * \param distance The Distance Sensor to print
+	 * \return The stream `os`
 	 */
 	friend std::ostream& operator<<(std::ostream& os, pros::Distance& distance);
 
@@ -236,13 +245,14 @@ namespace literals {
 /**
  * Constructs a Distance sensor object from a literal ending in `_dist` via calling the constructor.
  *
+ * \param d The V5 port number from 1-21
  * \return A `pros::Distance` for the corresponding port.
  *
  * \b Example
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *   pros::Distance dist = 2_dist; // Makes a dist object on port 2
+ *     pros::Distance dist = 2_dist; // Makes a dist object on port 2
  * }
  * \endcode
  */

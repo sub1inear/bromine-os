@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -72,14 +72,13 @@ namespace c {
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   // Displays the value of E_ADI_ANALOG_IN
- *   printf("Port Type: %d\n", ext_adi_port_get_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     // Displays the value of E_ADI_ANALOG_IN
+ *     printf("Port Type: %d\n", ext_adi_port_get_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -97,20 +96,19 @@ adi_port_config_e_t ext_adi_port_get_config(uint8_t smart_port, uint8_t adi_port
  * \param smart_port
  *        The smart port number that the ADI Expander is in
  * \param adi_port
- *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') for which to return
- *        the configuration
+ *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') for which the value
+ *        will be returned
  *
  * \return The value stored for the given port
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
- *   printf("Port Value: %d\n", ext_adi_port_get_value(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     printf("Port Value: %d\n", ext_adi_port_get_value(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
  * }
  * \endcode
  */
@@ -137,12 +135,11 @@ int32_t ext_adi_port_get_value(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
  * }
  * \endcode
  */
@@ -173,13 +170,12 @@ int32_t ext_adi_port_set_config(uint8_t smart_port, uint8_t adi_port, adi_port_c
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void initialize() {
- *   ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
- *   ext_adi_port_set_value(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, HIGH);
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
+ *     ext_adi_port_set_value(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, HIGH);
  * }
  * \endcode
  */
@@ -192,8 +188,8 @@ int32_t ext_adi_port_set_value(uint8_t smart_port, uint8_t adi_port, int32_t val
  * This method assumes that the true sensor value is not actively changing at
  * this time and computes an average from approximately 500 samples, 1 ms apart,
  * for a 0.5 s period of calibration. The average value thus calculated is
- * returned and stored for later calls to the adi_analog_read_calibrated() and
- * adi_analog_read_calibrated_HR() functions. These functions will return
+ * returned and stored for later calls to the ext_adi_analog_read_calibrated() and
+ * ext_adi_analog_read_calibrated_HR() functions. These functions will return
  * the difference between this value and the current sensor value when called.
  *
  * Do not use this function when the sensor value might be unstable
@@ -204,6 +200,7 @@ int32_t ext_adi_port_set_value(uint8_t smart_port, uint8_t adi_port, int32_t val
  *
  * - `ENXIO`: Either the ADI port value or the smart port value is not within its
  *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+ * - `EADDRINUSE`: The port is not configured as an analog input.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -214,15 +211,15 @@ int32_t ext_adi_port_set_value(uint8_t smart_port, uint8_t adi_port, int32_t val
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   ext_adi_analog_calibrate(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT);
- *   printf("Calibrated Reading: %d\n",
- *     ext_adi_analog_read_calibrated(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
- *   // All readings from then on will be calibrated
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     ext_adi_analog_calibrate(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT);
+ *     printf("Calibrated Reading: %d\n",
+ *            ext_adi_analog_read_calibrated(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *     // All readings from then on will be calibrated
  * }
  * \endcode
  */
@@ -231,8 +228,8 @@ int32_t ext_adi_analog_calibrate(uint8_t smart_port, uint8_t adi_port);
 /**
  * Gets the 12-bit value of the specified port.
  *
- * The value returned is undefined if the analog pin has been switched to a
- * different mode.
+ * `PROS_ERR` is returned if the analog pin has been switched to a different
+ * mode.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -252,15 +249,15 @@ int32_t ext_adi_analog_calibrate(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Reading: %d\n", ext_adi_analog_read(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n", ext_adi_analog_read(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -269,9 +266,9 @@ int32_t ext_adi_analog_read(uint8_t smart_port, uint8_t adi_port);
 /**
  * Gets the 12 bit calibrated value of an analog input port.
  *
- * The adi_analog_calibrate() function must be run first. This function is
+ * The ext_adi_analog_calibrate() function must be run first. This function is
  * inappropriate for sensor values intended for integration, as round-off error
- * can accumulate causing drift over time. Use adi_analog_read_calibrated_HR()
+ * can accumulate causing drift over time. Use ext_adi_analog_read_calibrated_HR()
  * instead.
  *
  * This function uses the following values of `errno` when an error state is
@@ -292,15 +289,17 @@ int32_t ext_adi_analog_read(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Reading: %d\n", ext_adi_analog_read_calibrated(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
+ *     ext_adi_analog_calibrate(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT);
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n",
+ *                ext_adi_analog_read_calibrated(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -309,7 +308,7 @@ int32_t ext_adi_analog_read_calibrated(uint8_t smart_port, uint8_t adi_port);
 /**
  * Gets the 16 bit calibrated value of an analog input port.
  *
- * The adi_analog_calibrate() function must be run first. This is intended for
+ * The ext_adi_analog_calibrate() function must be run first. This is intended for
  * integrated sensor values such as gyros and accelerometers to reduce drift due
  * to round-off, and should not be used on a sensor such as a line tracker
  * or potentiometer.
@@ -333,21 +332,21 @@ int32_t ext_adi_analog_read_calibrated(uint8_t smart_port, uint8_t adi_port);
  *        returned
  *
  * \return The difference of the sensor value from its calibrated default from
- * -16384 to 16384
+ * -65520 to 65520
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, E_ADI_ANALOG_IN);
  *     ext_adi_analog_calibrate(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT);
- *
- *     printf("Sensor Reading: %d\n", ext_adi_analog_read_calibrated_HR(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     while (true) {
+ *         printf("Sensor Reading: %d\n",
+ *                ext_adi_analog_read_calibrated_HR(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -356,10 +355,8 @@ int32_t ext_adi_analog_read_calibrated_HR(uint8_t smart_port, uint8_t adi_port);
 /**
  * Gets the digital value (1 or 0) of a port configured as a digital input.
  *
- * If the port is configured as some other mode, the digital value which
- * reflects the current state of the port is returned, which may or may not
- * differ from the currently set value. The return value is undefined for ports
- * configured as any mode other than a Digital Input.
+ * If the port is configured as some other mode, `PROS_ERR` is returned and
+ * `errno` is set.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -377,16 +374,15 @@ int32_t ext_adi_analog_read_calibrated_HR(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Sensor Value: %d\n",
- *       ext_adi_digital_read(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT));
- *     delay(5);
- *   }
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_IN);
+ *     while (true) {
+ *         printf("Sensor Value: %d\n", ext_adi_digital_read(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -420,17 +416,17 @@ int32_t ext_adi_digital_read(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if (ext_adi_digital_get_new_press(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT)) {
- *       // Toggle pneumatics or other state operations
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_IN);
+ *     while (true) {
+ *         if (ext_adi_digital_get_new_press(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT)) {
+ *             // Toggle pneumatics or other state operations
+ *         }
+ *         delay(5);
  *     }
- *     delay(5);
- *   }
  * }
  * \endcode
  */
@@ -439,7 +435,8 @@ int32_t ext_adi_digital_get_new_press(uint8_t smart_port, uint8_t adi_port);
 /**
  * Sets the digital value (1 or 0) of a port configured as a digital output.
  *
- * If the port is configured as some other mode, behavior is undefined.
+ * If the port is configured as some other mode, `PROS_ERR` is returned and
+ * `errno` is set.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -451,7 +448,7 @@ int32_t ext_adi_digital_get_new_press(uint8_t smart_port, uint8_t adi_port);
  * \param smart_port
  *        The smart port number that the ADI Expander is in
  * \param adi_port
- *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+ *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to set
  * \param value
  *        An expression evaluating to "true" or "false" to set the output to
  *        HIGH or LOW respectively, or the constants HIGH or LOW themselves
@@ -461,18 +458,18 @@ int32_t ext_adi_digital_get_new_press(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define DIGITAL_SENSOR_PORT 1
  *
  * void opcontrol() {
- *   bool state = LOW;
- *   while (true) {
- *     state != state;
- *     ext_adi_digital_write(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, state);
+ *     bool state = LOW;
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, E_ADI_DIGITAL_OUT);
+ *     while (true) {
+ *         state = !state;
+ *         ext_adi_digital_write(ADI_EXPANDER_PORT, DIGITAL_SENSOR_PORT, state);
  *
- *     delay(5); // toggle the sensor value every 50ms
- *   }
+ *         delay(50); // toggle the sensor value every 50ms
+ *     }
  * }
  * \endcode
  */
@@ -486,25 +483,25 @@ int32_t ext_adi_digital_write(uint8_t smart_port, uint8_t adi_port, bool value);
  *
  * - `ENXIO`: Either the ADI port value or the smart port value is not within its
  *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
+ * - `EINVAL`: The mode is not one of the values listed below.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
  * \param adi_port
  *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
  * \param mode
- *        One of INPUT, INPUT_ANALOG, INPUT_FLOATING, OUTPUT, or OUTPUT_OD
+ *        One of INPUT, INPUT_ANALOG, OUTPUT, or OUTPUT_ANALOG
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define ANALOG_SENSOR_PORT 1
  *
  * void initialize() {
- *   ext_adi_pin_mode(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, INPUT_ANALOG);
+ *     ext_adi_pin_mode(ADI_EXPANDER_PORT, ANALOG_SENSOR_PORT, INPUT_ANALOG);
  * }
  * \endcode
  */
@@ -523,7 +520,7 @@ int32_t ext_adi_pin_mode(uint8_t smart_port, uint8_t adi_port, uint8_t mode);
  * \param smart_port
  *        The smart port number that the ADI Expander is in
  * \param adi_port
- *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to configure
+ *        The ADI port number (from 1-8, 'a'-'h', 'A'-'H') to set
  * \param speed
  *        The new signed speed; -127 is full reverse and 127 is full forward,
  *        with 0 being off
@@ -533,14 +530,14 @@ int32_t ext_adi_pin_mode(uint8_t smart_port, uint8_t adi_port, uint8_t mode);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 127); // Go full speed forward
- *   delay(1000);
- *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 127); // Go full speed forward
+ *     delay(1000);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
  * }
  * \endcode
  */
@@ -565,17 +562,16 @@ int32_t ext_adi_motor_set(uint8_t smart_port, uint8_t adi_port, int8_t speed);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_motor_set(ADI_EXPANDER_PORT,
- *     MOTOR_PORT, 127); // Go full speed forward
- *   printf("Commanded Motor Power: %d\n",
- *     ext_adi_motor_get(ADI_EXPANDER_PORT, MOTOR_PORT)); // Will display 127
- *   delay(1000);
- *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 127); // Go full speed forward
+ *     printf("Commanded Motor Power: %d\n",
+ *            ext_adi_motor_get(ADI_EXPANDER_PORT, MOTOR_PORT)); // Will display 127
+ *     delay(1000);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
  * }
  * \endcode
  */
@@ -601,15 +597,15 @@ int32_t ext_adi_motor_get(uint8_t smart_port, uint8_t adi_port);
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define MOTOR_PORT 1
  *
  * void opcontrol() {
- *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 127); // Go full speed forward
- *   delay(1000);
- *   ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
- *   ext_adi_motor_stop(ADI_EXPANDER_PORT, MOTOR_PORT); // use this instead
+ *     ext_adi_port_set_config(ADI_EXPANDER_PORT, MOTOR_PORT, E_ADI_LEGACY_PWM);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 127); // Go full speed forward
+ *     delay(1000);
+ *     ext_adi_motor_set(ADI_EXPANDER_PORT, MOTOR_PORT, 0); // Stop the motor
+ *     ext_adi_motor_stop(ADI_EXPANDER_PORT, MOTOR_PORT);   // use this instead
  * }
  * \endcode
  */
@@ -635,26 +631,23 @@ typedef int32_t ext_adi_encoder_t;
  * - `EADDRINUSE`: The port is not configured as an encoder.
  *
  * \param enc
- *        The adi_encoder_t object from adi_encoder_init() to read
+ *        The ext_adi_encoder_t object from ext_adi_encoder_init() to read
  *
  * \return The signed and cumulative number of counts since the last start or
  * reset
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define PORT_TOP 1
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT,
- *     PORT_TOP, PORT_BOTTOM, false);
- *   while (true) {
- *     printf("Encoder Value: %d\n",
- *       ext_adi_encoder_get(enc));
- *     delay(5);
- *   }
+ *     ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
+ *     while (true) {
+ *         printf("Encoder Value: %d\n", ext_adi_encoder_get(enc));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -667,8 +660,12 @@ int32_t ext_adi_encoder_get(ext_adi_encoder_t enc);
  * reached:
  *
  * - `ENXIO`: Either the ADI port value or the smart port value is not within its
- *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * - `EADDRINUSE`: The port is not configured as an encoder.
+ *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21), or the
+ *   two ADI ports are not next to each other.
+ * - `EINVAL`: The two ADI ports are the same, or the lower of them is not port
+ *   1, 3, 5, or 7 ('A', 'C', 'E', or 'G').
+ * - `EADDRINUSE`: The smart port is in use by a device other than an ADI
+ *   Expander.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -680,22 +677,21 @@ int32_t ext_adi_encoder_get(ext_adi_encoder_t enc);
  * \param reverse
  *        If "true", the sensor will count in the opposite direction
  *
- * \return An adi_encoder_t object to be stored and used for later calls to
+ * \return An ext_adi_encoder_t object to be stored and used for later calls to
  * encoder functions
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define PORT_TOP 1
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
- *   while (true) {
- *     printf("Encoder Value: %d\n", ext_adi_encoder_get(enc));
- *     delay(5);
- *   }
+ *     ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
+ *     while (true) {
+ *         printf("Encoder Value: %d\n", ext_adi_encoder_get(enc));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -715,22 +711,21 @@ ext_adi_encoder_t ext_adi_encoder_init(uint8_t smart_port, uint8_t adi_port_top,
  * - `EADDRINUSE`: The port is not configured as an encoder.
  *
  * \param enc
- *        The adi_encoder_t object from adi_encoder_init() to reset
+ *        The ext_adi_encoder_t object from ext_adi_encoder_init() to reset
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define PORT_TOP 1
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
- *   delay(1000);// Move the encoder around in this time
- *   ext_adi_encoder_reset(enc); // The encoder is now zero again
+ *     ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
+ *     delay(1000);                // Move the encoder around in this time
+ *     ext_adi_encoder_reset(enc); // The encoder is now zero again
  * }
  * \endcode
  */
@@ -747,22 +742,21 @@ int32_t ext_adi_encoder_reset(ext_adi_encoder_t enc);
  * - `EADDRINUSE`: The port is not configured as an encoder.
  *
  * \param enc
- *        The adi_encoder_t object from adi_encoder_init() to stop
+ *        The ext_adi_encoder_t object from ext_adi_encoder_init() to stop
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define ADI_EXPANDER_PORT 20
  * #define PORT_TOP 1
  * #define PORT_BOTTOM 2
  *
  * void opcontrol() {
- *   ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
- *   // Use the encoder
- *   ext_adi_encoder_shutdown(enc);
+ *     ext_adi_encoder_t enc = ext_adi_encoder_init(ADI_EXPANDER_PORT, PORT_TOP, PORT_BOTTOM, false);
+ *     // Use the encoder
+ *     ext_adi_encoder_shutdown(enc);
  * }
  * \endcode
  */
@@ -790,25 +784,24 @@ typedef int32_t ext_adi_ultrasonic_t;
  * - `EADDRINUSE`: The port is not configured as an ultrasonic.
  *
  * \param ult
- *        The adi_ultrasonic_t object from adi_ultrasonic_init() to read
+ *        The ext_adi_ultrasonic_t object from ext_adi_ultrasonic_init() to read
  *
  * \return The distance to the nearest object in m^-4 (10000 indicates 1 meter),
  * measured from the sensor's mounting points.
  *
  * \b Example
  * \code
- *
  * #define PORT_PING 1
  * #define PORT_ECHO 2
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
- *   while (true) {
- *     // Print the distance read by the ultrasonic
- *     printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
+ *     ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
+ *     while (true) {
+ *         // Print the distance read by the ultrasonic
+ *         printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -821,8 +814,12 @@ int32_t ext_adi_ultrasonic_get(ext_adi_ultrasonic_t ult);
  * reached:
  *
  * - `ENXIO`: Either the ADI port value or the smart port value is not within its
- *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * - `EADDRINUSE`: The port is not configured as an ultrasonic.
+ *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21), or the
+ *   two ADI ports are not next to each other.
+ * - `EINVAL`: The two ADI ports are the same, or the ping port is not port 1, 3,
+ *   5, or 7 ('A', 'C', 'E', or 'G') with the echo port directly above it.
+ * - `EADDRINUSE`: The smart port is in use by a device other than an ADI
+ *   Expander.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -831,25 +828,24 @@ int32_t ext_adi_ultrasonic_get(ext_adi_ultrasonic_t ult);
  *        1, 3, 5, or 7 ('A', 'C', 'E', 'G').
  * \param adi_port_echo
  *        The port connected to the yellow INPUT cable. This should be in the
- *        next highest port following port_ping.
+ *        next highest port following adi_port_ping.
  *
- * \return An adi_ultrasonic_t object to be stored and used for later calls to
+ * \return An ext_adi_ultrasonic_t object to be stored and used for later calls to
  * ultrasonic functions
  *
  * \b Example
  * \code
- *
  * #define PORT_PING 1
  * #define PORT_ECHO 2
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
- *   while (true) {
- *     // Print the distance read by the ultrasonic
- *     printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
+ *     ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
+ *     while (true) {
+ *         // Print the distance read by the ultrasonic
+ *         printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -866,26 +862,25 @@ ext_adi_ultrasonic_t ext_adi_ultrasonic_init(uint8_t smart_port, uint8_t adi_por
  * - `EADDRINUSE`: The port is not configured as an ultrasonic.
  *
  * \param ult
- *        The adi_ultrasonic_t object from adi_ultrasonic_init() to stop
+ *        The ext_adi_ultrasonic_t object from ext_adi_ultrasonic_init() to stop
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define PORT_PING 1
  * #define PORT_ECHO 2
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
- *   while (true) {
- *     // Print the distance read by the ultrasonic
- *     printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
- *     delay(5);
- *   }
- *   ext_adi_ultrasonic_shutdown(ult);
+ *     ext_adi_ultrasonic_t ult = ext_adi_ultrasonic_init(ADI_EXPANDER_PORT, PORT_PING, PORT_ECHO);
+ *     for (int i = 0; i < 100; i++) {
+ *         // Print the distance read by the ultrasonic
+ *         printf("Distance: %d\n", ext_adi_ultrasonic_get(ult));
+ *         delay(5);
+ *     }
+ *     ext_adi_ultrasonic_shutdown(ult);
  * }
  * \endcode
  */
@@ -896,7 +891,7 @@ int32_t ext_adi_ultrasonic_shutdown(ext_adi_ultrasonic_t ult);
  *
  * This merely contains the port number for the gyroscope.
  *
- * (Might Be useless with the wire expander.)
+ * (Might be useless with the wire expander.)
  */
 typedef int32_t ext_adi_gyro_t;
 
@@ -916,24 +911,23 @@ typedef int32_t ext_adi_gyro_t;
  * - `EADDRINUSE`: The port is not configured as a gyro.
  *
  * \param gyro
- *        The adi_gyro_t object for which the angle will be returned
+ *        The ext_adi_gyro_t object for which the angle will be returned
  *
- * \return The gyro angle in degrees.
+ * \return The gyro angle in tenths of a degree.
  *
  * \b Example
  * \code
- *
  * #define GYRO_PORT 1
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
- *     delay(5);
- *   }
+ *     ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -952,7 +946,8 @@ double ext_adi_gyro_get(ext_adi_gyro_t gyro);
  *
  * - `ENXIO`: Either the ADI port value or the smart port value is not within its
  *   valid range (ADI port: 1-8, 'a'-'h', or 'A'-'H'; smart port: 1-21).
- * - `EADDRINUSE`: The port is not configured as a gyro.
+ * - `EADDRINUSE`: The smart port is in use by a device other than an ADI
+ *   Expander.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -962,23 +957,22 @@ double ext_adi_gyro_get(ext_adi_gyro_t gyro);
  *        A scalar value that will be multiplied by the gyro heading value
  *        supplied by the ADI
  *
- * \return An adi_gyro_t object containing the given port, or `PROS_ERR` if the
+ * \return An ext_adi_gyro_t object containing the given port, or `PROS_ERR` if the
  * initialization failed.
  *
  * \b Example
  * \code
- *
  * #define GYRO_PORT 1
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
- *     delay(5);
- *   }
+ *     ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -995,33 +989,32 @@ ext_adi_gyro_t ext_adi_gyro_init(uint8_t smart_port, uint8_t adi_port, double mu
  * - `EADDRINUSE`: The port is not configured as a gyro.
  *
  * \param gyro
- *        The adi_gyro_t object for which the angle will be returned
+ *        The ext_adi_gyro_t object to reset
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define GYRO_PORT 1
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
- *   uint32_t now = millis();
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
+ *     ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
  *
- *     if (millis() - now > 2000) {
- *       // Reset the gyro every 2 seconds
- *       ext_adi_gyro_reset(gyro);
- *       now = millis();
+ *         if (millis() - now > 2000) {
+ *             // Reset the gyro every 2 seconds
+ *             ext_adi_gyro_reset(gyro);
+ *             now = millis();
+ *         }
+ *
+ *         delay(5);
  *     }
- *
- *     delay(5);
- *   }
  * }
  * \endcode
  */
@@ -1038,33 +1031,32 @@ int32_t ext_adi_gyro_reset(ext_adi_gyro_t gyro);
  * - `EADDRINUSE`: The port is not configured as a gyro.
  *
  * \param gyro
- *        The adi_gyro_t object to be shut down
+ *        The ext_adi_gyro_t object to be shut down
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
  * \b Example
  * \code
- *
  * #define GYRO_PORT 1
  * #define GYRO_MULTIPLIER 1 // Standard behavior
  * #define ADI_EXPANDER_PORT 20
  *
  * void opcontrol() {
- *   ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
- *   uint32_t now = millis();
- *   while (true) {
- *     // Print the gyro's heading
- *     printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
+ *     ext_adi_gyro_t gyro = ext_adi_gyro_init(ADI_EXPANDER_PORT, GYRO_PORT, GYRO_MULTIPLIER);
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         // Print the gyro's heading
+ *         printf("Heading: %lf\n", ext_adi_gyro_get(gyro));
  *
- *     if (millis() - now > 2000) {
- *       ext_adi_gyro_shutdown(gyro);
- *       // Shut down the gyro after two seconds
- *       break;
+ *         if (millis() - now > 2000) {
+ *             ext_adi_gyro_shutdown(gyro);
+ *             // Shut down the gyro after two seconds
+ *             break;
+ *         }
+ *
+ *         delay(5);
  *     }
- *
- *     delay(5);
- *   }
  * }
  * \endcode
  */
@@ -1084,7 +1076,8 @@ typedef int32_t ext_adi_potentiometer_t;
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EADDRINUSE`: The port is not configured as a potentiometer.
+ * - `EADDRINUSE`: The smart port is in use by a device other than an ADI
+ *   Expander.
  *
  * \param smart_port
  *        The smart port number that the ADI Expander is in
@@ -1093,16 +1086,16 @@ typedef int32_t ext_adi_potentiometer_t;
  * \param potentiometer_type
  *        An adi_potentiometer_type_e_t enum value specifying the potentiometer version type
  *
- * \return An adi_potentiometer_t object containing the given port, or `PROS_ERR` if the
+ * \return An ext_adi_potentiometer_t object containing the given port, or `PROS_ERR` if the
  * initialization failed.
  */
 ext_adi_potentiometer_t ext_adi_potentiometer_init(uint8_t smart_port, uint8_t adi_port, adi_potentiometer_type_e_t potentiometer_type); 
 
 /**
- * Gets the current potentiometer angle in tenths of a degree.
+ * Gets the current potentiometer angle in degrees.
  *
  * The original potentiometer rotates 250 degrees thus returning an angle between 0-250 degrees.
- * Potentiometer V2 rotates 333 degrees thus returning an angle between 0-333 degrees.
+ * Potentiometer V2 rotates 330 degrees thus returning an angle between 0-330 degrees.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
@@ -1111,7 +1104,7 @@ ext_adi_potentiometer_t ext_adi_potentiometer_init(uint8_t smart_port, uint8_t a
  * - `EADDRINUSE`: The port is not configured as a potentiometer.
  *
  * \param potentiometer
- *        The adi_potentiometer_t object for which the angle will be returned
+ *        The ext_adi_potentiometer_t object for which the angle will be returned
  *
  * \return The potentiometer angle in degrees.
  */
@@ -1132,8 +1125,8 @@ typedef int32_t ext_adi_led_t;
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of ADI Ports.
- * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
- * - `EADDRINUSE`: The port is not configured for ADI output.
+ * - `EADDRINUSE`: The smart port is in use by a device other than an ADI
+ *   Expander.
  *
  * \param smart_port
  *        The smart port with the adi expander (1-21)
@@ -1149,16 +1142,16 @@ typedef int32_t ext_adi_led_t;
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with a single color of red
- *   uint32_t buffer[1] = {0xFF0000};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with a single color of red
+ *     uint32_t buffer[1] = {0xFF0000};
  *
- *   while (true) {
- *    // Set the led to colors in the buffer
- *    ext_adi_led_set(led, buffer, 1);
- *    delay(5);
- *   }
+ *     while (true) {
+ *         // Set the led to colors in the buffer
+ *         ext_adi_led_set(led, buffer, 1);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1174,7 +1167,7 @@ ext_adi_led_t ext_adi_led_init(uint8_t smart_port, uint8_t adi_port);
  * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
  * - `EADDRINUSE`: The port is not configured for ADI output.
  *
- * \param led port of type adi_led_t
+ * \param led port of type ext_adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
  * \param buffer_length length of buffer to clear
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
@@ -1185,20 +1178,20 @@ ext_adi_led_t ext_adi_led_init(uint8_t smart_port, uint8_t adi_port);
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with a single color of red
- *   uint32_t buffer[1] = {0xFF0000};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with a single color of red
+ *     uint32_t buffer[1] = {0xFF0000};
  *
- *   while (true) {
- *     // Set the led to colors in the buffer
- *     ext_adi_led_set(led, buffer, 1);
- *     delay(5);
+ *     while (true) {
+ *         // Set the led to colors in the buffer
+ *         ext_adi_led_set(led, buffer, 1);
+ *         delay(5);
  *
- *     // Clear the led
- *     ext_adi_led_clear_all(led, buffer, 1);
- *     delay(5);
- *   }
+ *         // Clear the led
+ *         ext_adi_led_clear_all(led, buffer, 1);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1214,9 +1207,9 @@ int32_t ext_adi_led_clear_all(ext_adi_led_t led, uint32_t* buffer, uint32_t buff
  * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
  * - `EADDRINUSE`: The port is not configured for ADI output.
  *
- * \param led port of type adi_led_t
+ * \param led port of type ext_adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
- * \param buffer_length length of buffer to clear
+ * \param buffer_length length of buffer to set
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
  * \b Example:
@@ -1225,16 +1218,16 @@ int32_t ext_adi_led_clear_all(ext_adi_led_t led, uint32_t* buffer, uint32_t buff
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with a single color of red
- *   uint32_t buffer[1] = {0xFF0000};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with a single color of red
+ *     uint32_t buffer[1] = {0xFF0000};
  *
- *   while (true) {
- *     // Set the led to colors in the buffer
- *     ext_adi_led_set(led, buffer, 1);
- *     delay(5);
- *   }
+ *     while (true) {
+ *         // Set the led to colors in the buffer
+ *         ext_adi_led_set(led, buffer, 1);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1250,9 +1243,9 @@ int32_t ext_adi_led_set(ext_adi_led_t led, uint32_t* buffer, uint32_t buffer_len
  * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
  * - `EADDRINUSE`: The port is not configured for ADI output.
  *
- * \param led port of type adi_led_t
+ * \param led port of type ext_adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
- * \param buffer_length length of buffer to clear
+ * \param buffer_length length of buffer to set
  * \param color color to set all the led strip value to
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
@@ -1262,16 +1255,16 @@ int32_t ext_adi_led_set(ext_adi_led_t led, uint32_t* buffer, uint32_t buffer_len
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with a single color of red
- *   uint32_t buffer[1] = {0xFF0000};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with a single color of red
+ *     uint32_t buffer[1] = {0xFF0000};
  *
- *   while (true) {
- *     // Set the entire led strip to red
- *     ext_adi_led_set_all(led, buffer, 1, 0xFF0000);
- *     delay(5);
- *   }
+ *     while (true) {
+ *         // Set the entire led strip to red
+ *         ext_adi_led_set_all(led, buffer, 1, 0xFF0000);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1287,11 +1280,11 @@ int32_t ext_adi_led_set_all(ext_adi_led_t led, uint32_t* buffer, uint32_t buffer
  * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
  * - `EADDRINUSE`: The port is not configured for ADI output.
  *
- * \param led port of type adi_led_t
+ * \param led port of type ext_adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
  * \param buffer_length length of the input buffer
- * \param color color to clear all the led strip to
- * \param pixel_position position of the pixel to clear (0 indexed)
+ * \param color color to set the pixel to
+ * \param pixel_position position of the pixel to set (0 indexed)
  * \return `PROS_SUCCESS` if successful, `PROS_ERR` if not.
  *
  * \b Example:
@@ -1300,16 +1293,16 @@ int32_t ext_adi_led_set_all(ext_adi_led_t led, uint32_t* buffer, uint32_t buffer
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with multiple colors
- *   uint32_t buffer[3] = {0xFF0000, 0x00FF00, 0x0000FF};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with multiple colors
+ *     uint32_t buffer[3] = {0xFF0000, 0x00FF00, 0x0000FF};
  *
- *   while (true) {
- *     // Set the first pixel to red
- *     ext_adi_led_set_pixel(led, buffer, 3, 0xFF0000, 0);
- *     delay(5);
- *   }
+ *     while (true) {
+ *         // Set the first pixel to red
+ *         ext_adi_led_set_pixel(led, buffer, 3, 0xFF0000, 0);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */
@@ -1325,7 +1318,7 @@ int32_t ext_adi_led_set_pixel(ext_adi_led_t led, uint32_t* buffer, uint32_t buff
  * - `EINVAL`: A given value is not correct, or the buffer is `NULL`.
  * - `EADDRINUSE`: The port is not configured for ADI output.
  *
- * \param led port of type adi_led_t
+ * \param led port of type ext_adi_led_t
  * \param buffer array of colors in format 0xRRGGBB, recommended that individual RGB value not to exceed 0x80 due to current draw
  * \param buffer_length length of the input buffer
  * \param pixel_position position of the pixel to clear (0 indexed)
@@ -1337,20 +1330,20 @@ int32_t ext_adi_led_set_pixel(ext_adi_led_t led, uint32_t* buffer, uint32_t buff
  * #define ADI_PORT 'A'
  *
  * void opcontrol() {
- *   // Initialize a led on smart port 1 and adi port A
- *   ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
- *   // Initialize a buffer with multiple colors
- *   uint32_t buffer[3] = {0xFF0000, 0x00FF00, 0x0000FF};
+ *     // Initialize a led on smart port 1 and adi port A
+ *     ext_adi_led_t led = ext_adi_led_init(SMART_PORT, ADI_PORT);
+ *     // Initialize a buffer with multiple colors
+ *     uint32_t buffer[3] = {0xFF0000, 0x00FF00, 0x0000FF};
  *
- *   while (true) {
- *     // Set the first pixel to red
- *     ext_adi_led_set_pixel(led, buffer, 3, 0xFF0000, 0);
- *     delay(5);
+ *     while (true) {
+ *         // Set the first pixel to red
+ *         ext_adi_led_set_pixel(led, buffer, 3, 0xFF0000, 0);
+ *         delay(5);
  *
- *     // Clear the first pixel
- *     ext_adi_led_clear_pixel(led, buffer, 3, 0);
- *     delay(5);
- *   }
+ *         // Clear the first pixel
+ *         ext_adi_led_clear_pixel(led, buffer, 3, 0);
+ *         delay(5);
+ *     }
  * }
  * \endcode
  */

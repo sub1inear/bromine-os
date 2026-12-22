@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -46,27 +46,32 @@ class Motor : public AbstractMotor, public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors.
 	 *        A reversed motor will reverse the input or output movement functions and movement related
 	 *        telemetry in order to produce consistent behavior with non-reversed motors
 	 *
-	 * \param gearset = pros::v5::MotorGears::green
+	 * \param gearset = pros::v5::MotorGears::invalid
 	 *        Optional parameter for the gearset for the motor.
 	 *        Does not explicitly set the gearset if not specified or if the gearset is invalid
 	 *
-	 * \param encoder_units = pros::v5::MotorUnits::degrees
+	 * \param encoder_units = pros::v5::MotorUnits::invalid
 	 *        Optional parameter for the encoder units of the motor
-	 *        Does not explicitly set the gearset if not specified or if the gearset is invalid
+	 *        Does not explicitly set the encoder units if not specified or if the encoder units are invalid
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   Motor first_motor(1); // Creates a motor on port 1 without altering gearset or encoder units
-	 *   Motor reversed_motor(-2); // Creates a reversed motor on port 1 port 1 without altering gearset or encoder units
-	 *   Motor blue_motor(3, pros::v5::MotorGears::blue); // Creates a motor on port 3 with blue gear set
-	 *   Motor rotations_motor(4, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations); // port 4 w/ rotations
+	 *     pros::Motor first_motor(
+	 *         1); // Creates a motor on port 1 without altering gearset or encoder units
+	 *     pros::Motor reversed_motor(
+	 *         -2); // Creates a reversed motor on port 2 without altering gearset or encoder units
+	 *     pros::Motor blue_motor(
+	 *         3, pros::v5::MotorGears::blue); // Creates a motor on port 3 with blue gear set
+	 *     pros::Motor rotations_motor(4, pros::v5::MotorGears::green,
+	 *                                 pros::v5::MotorUnits::rotations); // port 4 w/ rotations
 	 * }
 	 * \endcode
 	 */
@@ -90,6 +95,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param voltage
 	 *        The new motor voltage from -127 to 127
@@ -100,12 +106,12 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -125,6 +131,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The absolute position to move to in the motor's encoder units
@@ -137,21 +144,21 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
-	 *     // Continue running this loop as long as the motor is not within +-5 units of its goal
-	 *     pros::delay(2);
-	 *   }
-	 *   motor.move_absolute(100, 100); // This does not cause a movement
-	 *   while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
-	 *     pros::delay(2);
-	 *   }
-	 *   motor.tare_position();
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
+	 *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+	 *         pros::delay(2);
+	 *     }
+	 *     motor.move_absolute(100, 100); // This does not cause a movement
+	 *     while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
+	 *         pros::delay(2);
+	 *     }
+	 *     motor.tare_position();
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -161,7 +168,7 @@ class Motor : public AbstractMotor, public Device {
 	 * Sets the relative target position for the motor to move to.
 	 *
 	 * This movement is relative to the current position of the motor as given in
-	 * pros::Motor::motor_get_position(). Providing 10.0 as the position parameter
+	 * pros::Motor::get_position(). Providing 10.0 as the position parameter
 	 * would result in the motor moving clockwise 10 units (counter clockwise if reversed),
 	 * no matter what the current position is.
 	 *
@@ -172,6 +179,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The relative position to move to in the motor's encoder units
@@ -184,16 +192,16 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_relative(100, 100); // Moves 100 units forward
-	 *   while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
-	 *     // Continue running this loop as long as the motor is not within +-5 units of its goal
-	 *     pros::delay(2);
-	 *   }
-	 *   motor.move_relative(100, 100); // Also moves 100 units forward
-	 *   while (!((motor.get_position() < 205) && (motor.get_position() > 195))) {
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     motor.move_relative(100, 100); // Moves 100 units forward
+	 *     while (!((motor.get_position() < 105) && (motor.get_position() > 95))) {
+	 *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+	 *         pros::delay(2);
+	 *     }
+	 *     motor.move_relative(100, 100); // Also moves 100 units forward
+	 *     while (!((motor.get_position() < 205) && (motor.get_position() > 195))) {
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -205,16 +213,17 @@ class Motor : public AbstractMotor, public Device {
 	 * This velocity corresponds to different actual speeds depending on the
 	 * gearset used for the motor. This results in a range of +-100 for
 	 * E_MOTOR_GEARSET_36, +-200 for E_MOTOR_GEARSET_18, and +-600 for
-	 * E_MOTOR_GEARSET_6. The velocity is held with PID to ensure consistent
+	 * E_MOTOR_GEARSET_06. The velocity is held with PID to ensure consistent
 	 * speed, as opposed to setting the motor's voltage.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param velocity
-	 *        The new motor velocity from -+-100, +-200, or +-600 depending on the
+	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
 	 *        motor's gearset
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -223,10 +232,10 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_velocity(100);
-	 *   pros::delay(1000); // Move at 100 RPM for 1 second
-	 *   motor.move_velocity(0);
+	 *     pros::Motor motor(1);
+	 *     motor.move_velocity(100);
+	 *     pros::delay(1000); // Move at 100 RPM for 1 second
+	 *     motor.move_velocity(0);
 	 * }
 	 * \endcode
 	 */
@@ -239,6 +248,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param voltage
 	 *        The new voltage value from -12000 to 12000
@@ -249,9 +259,10 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   motor.move_voltage(12000);
-	 *   pros::delay(1000); // Move at max voltage for 1 second
-	 *   motor.move_voltage(0);
+	 *     pros::Motor motor(1);
+	 *     motor.move_voltage(12000);
+	 *     pros::delay(1000); // Move at max voltage for 1 second
+	 *     motor.move_voltage(0);
 	 * }
 	 * \endcode
 	 */
@@ -261,39 +272,41 @@ class Motor : public AbstractMotor, public Device {
 	 * Stops the motor using the currently configured brake mode.
 	 *
 	 * This function sets motor velocity to zero, which will cause it to act
-	 * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+	 * according to the set brake mode. If brake mode is set to `pros::MotorBrake::hold`,
 	 * this function may behave differently than calling `move_absolute(0)`
-	 * or `motor_move_relative(0)`.
+	 * or `move_relative(0)`.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
-	 *  void autonomous() {
-	 *  Motor motor(1);
-	 *   motor.move_voltage(12000);
-	 *   pros::delay(1000); // Move at max voltage for 1 second
-	 *   motor.brake();
+	 * void autonomous() {
+	 *     pros::Motor motor(1);
+	 *     motor.move_voltage(12000);
+	 *     pros::delay(1000); // Move at max voltage for 1 second
+	 *     motor.brake();
 	 * }
 	 * \endcode
 	 */
 	std::int32_t brake(void) const;
 
 	/**
-	 * Changes the output velocity for a profiled movement (motor_move_absolute or
-	 * motor_move_relative). This will have no effect if the motor is not following
+	 * Changes the output velocity for a profiled movement (move_absolute or
+	 * move_relative). This will have no effect if the motor is not following
 	 * a profiled movement.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param velocity
 	 *        The new motor velocity from +-100, +-200, or +-600 depending on the
@@ -305,10 +318,10 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100);
-	 *   pros::delay(100);
-	 *   motor.modify_profiled_velocity(0); // Stop the motor early
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100);
+	 *     pros::delay(100);
+	 *     motor.modify_profiled_velocity(0); // Stop the motor early
 	 * }
 	 * \endcode
 	 */
@@ -331,10 +344,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The target position in its encoder units or `PROS_ERR_F` if the
@@ -343,10 +357,10 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100);
-	 *   std::cout << "Motor Target: " << motor.get_target_position();
-	 *   // Prints 100
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100);
+	 *     std::cout << "Motor Target: " << motor.get_target_position();
+	 *     // Prints 100
 	 * }
 	 * \endcode
 	 */
@@ -363,10 +377,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The commanded motor velocity from +-100, +-200, or +-600, or
@@ -375,14 +390,14 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Velocity: " << motor.get_target_velocity();
-	 *     // Prints the value of E_CONTROLLER_ANALOG_LEFT_Y
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move_velocity(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Velocity: " << motor.get_target_velocity();
+	 *         // Prints the value of E_CONTROLLER_ANALOG_LEFT_Y
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -399,10 +414,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's actual velocity in RPM or `PROS_ERR_F` if the operation
@@ -411,12 +427,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   while (true) {
-	 *     motor.move(pros::c::controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     printf("Actual velocity: %lf\n", motor.get_actual_velocity());
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     while (true) {
+	 *         motor.move(pros::c::controller_get_analog(pros::E_CONTROLLER_MASTER,
+	 *                                                   pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         printf("Actual velocity: %lf\n", motor.get_actual_velocity());
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -433,10 +450,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's current in mA or `PROS_ERR` if the operation failed,
@@ -445,13 +463,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Current Draw: " << motor.get_current_draw();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Current Draw: " << motor.get_current_draw();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -468,10 +486,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` for moving in the positive direction, `-1` for moving in the
@@ -480,13 +499,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Direction: " << motor.get_direction();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Direction: " << motor.get_direction();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -507,10 +526,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's efficiency in percent or `PROS_ERR_F` if the operation
@@ -519,13 +539,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Efficiency: " << motor.get_efficiency();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Efficiency: " << motor.get_efficiency();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -544,10 +564,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return A bitfield containing the motor's faults.
@@ -555,12 +576,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << motor.get_faults();pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Faults: " << motor.get_faults();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -579,10 +601,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return A bitfield containing the motor's flags.
@@ -590,13 +613,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << motor.get_faults();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Flags: " << motor.get_flags();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -613,10 +636,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's absolute position in its encoder units or `PROS_ERR_F`
@@ -625,13 +649,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << motor.get_position();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << motor.get_position();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -648,10 +672,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's power draw in Watts or `PROS_ERR_F` if the operation
@@ -660,20 +685,20 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Power: " << motor.get_power();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Power: " << motor.get_power();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	double get_power(const std::uint8_t index = 0) const;
 
 	/**
-	 * Gets the raw encoder count of the motor at a given timestamp.
+	 * Gets the raw encoder count of the motor and its timestamp.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
 	 * This parameter can be ignored by most users but exists to give a shared base class
@@ -683,31 +708,32 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
-	 * \param timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
+	 * \return The raw encoder count at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::uint32_t now = pros::millis();
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << motor.get_raw_position(&now);
-	 *     pros::delay(2);
-	 *   }
+	 *     std::uint32_t now = pros::millis();
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << motor.get_raw_position(&now);
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -724,10 +750,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's temperature in degrees Celsius or `PROS_ERR_F` if the
@@ -736,13 +763,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Temperature: " << motor.get_temperature();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Temperature: " << motor.get_temperature();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -759,10 +786,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's torque in Nm or `PROS_ERR_F` if the operation failed,
@@ -771,13 +799,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Torque: " << motor.get_torque();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Torque: " << motor.get_torque();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -794,25 +822,26 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * \return The motor's voltage in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Voltage: " << motor.get_voltage();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Voltage: " << motor.get_voltage();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -829,10 +858,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the motor's current limit is being exceeded and `0` if the
@@ -842,13 +872,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its current limit?: " << motor.is_over_current();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its current limit?: " << motor.is_over_current();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -865,10 +895,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the temperature limit is exceeded and `0` if the temperature is
@@ -877,13 +908,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -906,21 +937,22 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorBrake, according to what was set for the
-	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * motor, or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -937,10 +969,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The motor's current limit in mA or `PROS_ERR` if the operation failed,
@@ -949,11 +982,11 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   while (true) {
-	 *     std::cout << "Motor Current Limit: " << motor.get_current_limit();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     while (true) {
+	 *         std::cout << "Motor Current Limit: " << motor.get_current_limit();
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -970,20 +1003,21 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorUnits according to what is set for the
-	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * motor or pros::MotorUnits::invalid if the operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units());
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1000,10 +1034,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return One of MotorGears according to what is set for the motor,
@@ -1012,8 +1047,8 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing());
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1033,17 +1068,21 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
+	 *
+	 * \return The motor's voltage limit in mV or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   std::cout << "Motor Voltage Limit: " << motor.get_voltage_limit();
+	 *     pros::Motor motor(1);
+	 *     std::cout << "Motor Voltage Limit: " << motor.get_voltage_limit();
 	 * }
 	 * \endcode
 	 */
@@ -1062,7 +1101,7 @@ class Motor : public AbstractMotor, public Device {
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the motor has been reversed and `0` if the motor was not
@@ -1071,9 +1110,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   std::cout << "Is the motor reversed? " << motor.is_reversed();
-	 *   // Prints "0"
+	 *     pros::Motor motor(1);
+	 *     std::cout << "Is the motor reversed? " << motor.is_reversed();
+	 *     // Prints "0"
 	 * }
 	 * \endcode
 	 */
@@ -1090,6 +1129,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
@@ -1102,15 +1142,15 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Type: " << static_cast<int>(motor.get_type());
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Type: " << static_cast<int>(motor.get_type());
 	 * }
 	 * \endcode
 	 */
 	MotorType get_type(const std::uint8_t index = 0) const;
 
 	/**
-	 * Sets one of Motor_Brake to the motor.
+	 * Sets one of MotorBrake to the motor.
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
 	 * This parameter can be ignored by most users but exists to give a shared base class
 	 * for motors and motor groups.
@@ -1119,13 +1159,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1134,9 +1175,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1151,13 +1192,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param mode
 	 *        The MotorBrake to set for the motor
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1166,9 +1208,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -1184,13 +1226,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1199,15 +1242,15 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 * motor.set_current_limit(1000);
-	 * while (true) {
-	 *   motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
-	 *   pros::delay(2);
-	 *   }
+	 *     motor.set_current_limit(1000);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor will reduce its output at 1000 mA instead of the default 2500 mA
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1221,6 +1264,8 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param units
 	 *        The new motor encoder units
@@ -1234,9 +1279,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_encoder_units(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
+	 *     pros::Motor motor(1);
+	 *     motor.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
@@ -1253,13 +1298,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
-	 * * \param units
+	 * \param units
 	 *        The new motor encoder units
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1268,15 +1314,15 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_encoder_units(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
+	 *     pros::Motor motor(1);
+	 *     motor.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_encoder_units(const pros::motor_encoder_units_e_t units, const std::uint8_t index = 0) const;
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
@@ -1287,10 +1333,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 * \param gearset
 	 *        The new motor gearset
@@ -1301,16 +1348,16 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_gearing(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
+	 *     pros::Motor motor(1);
+	 *     motor.set_gearing(pros::E_MOTOR_GEARSET_06);
+	 *     std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing(const MotorGears gearset, const std::uint8_t index = 0) const;
 
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 
 	 * \note This is one of many Motor functions that takes in an optional index parameter.
@@ -1321,13 +1368,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1336,9 +1384,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_gearing(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
+	 *     pros::Motor motor(1);
+	 *     motor.set_gearing(pros::E_MOTOR_GEARSET_06);
+	 *     std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -1362,7 +1410,7 @@ class Motor : public AbstractMotor, public Device {
 	 *        True reverses the motor, false is default direction
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1371,24 +1419,26 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_reversed(true);
-	 *   std::cout << "Is this motor reversed? " << motor.is_reversed();
+	 *     pros::Motor motor(1);
+	 *     motor.set_reversed(true);
+	 *     std::cout << "Is this motor reversed? " << motor.is_reversed();
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_reversed(const bool reverse, const std::uint8_t index = 0);
 
 	/**
-	 * Sets the voltage limit for the motor in Volts.
+	 * Sets the voltage limit for the motor in millivolts.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param limit
-	 *        The new voltage limit in Volts
+	 *        The new voltage limit in millivolts
 	 *
 	 * \param index
 	 *        Optional parameter. By default index is 0, and will return an error for a non-zero index
@@ -1399,15 +1449,15 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 *   motor.set_voltage_limit(10000);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // The motor will not output more than 10 V
-	 *     pros::delay(2);
-	 *   }
+	 *     motor.set_voltage_limit(10000);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor will not output more than 10 V
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1427,13 +1477,14 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1442,12 +1493,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::delay(1000);
 	 *
-	 *   motor.set_zero_position(80);
-	 *   motor.move_absolute(100, 100); // Moves 20 units forward
+	 *     motor.set_zero_position(80);
+	 *     motor.move_absolute(100, 100); // Moves 20 units forward
 	 * }
 	 * \endcode
 	 *
@@ -1465,10 +1517,11 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 * - `EOVERFLOW`: The index is non 0.
 	 *
 	 * \param index
-	 *        Optional parameter. The zero-indexed index of the motor to get the target position of.
+	 *        Optional parameter. The zero-indexed index of the motor.
 	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
@@ -1477,12 +1530,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::delay(1000);
 	 *
-	 *   motor.tare_position();
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.tare_position();
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
 	 * }
 	 * \endcode
 	 */
@@ -1504,16 +1558,22 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Motor> motor_all = pros::Motor::get_all_devices();  // All motors that are connected
+	 *     std::vector<pros::Motor> motor_all =
+	 *         pros::Motor::get_all_devices(); // All motors that are connected
 	 * }
 	 * \endcode
 	 */
 	static std::vector<Motor> get_all_devices();
 
 	/**
-	 * gets the port number of the motor
+	 * Gets the port number of the motor
+	 *
+	 * \param index
+	 *        Optional parameter. The zero-indexed index of the motor.
+	 *        By default index is 0, and will return an error for a non-zero index
 	 *
 	 * \return The signed port of the motor. (negative if the motor is reversed)
+	 * or `PROS_ERR_BYTE` if the index is non 0, setting `errno` to `EOVERFLOW`
 	 *
 	 */
 	std::int8_t get_port(const std::uint8_t index = 0) const;
@@ -1530,6 +1590,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the target position in its encoder units or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
@@ -1537,10 +1598,10 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100);
-	 *   std::cout << "Motor Target: " << motor.get_target_position_all()[0];
-	 *   // Prints 100
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100);
+	 *     std::cout << "Motor Target: " << motor.get_target_position_all()[0];
+	 *     // Prints 100
 	 * }
 	 * \endcode
 	 */
@@ -1553,6 +1614,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the commanded motor velocity from +-100,
 	 * +-200, or +-600, or `PROS_ERR` if the operation failed, setting `errno`.
@@ -1560,26 +1622,27 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Velocity: " << motor.get_target_velocity_all()[0];
-	 *     // Prints the value of E_CONTROLLER_ANALOG_LEFT_Y
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move_velocity(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Velocity: " << motor.get_target_velocity_all()[0];
+	 *         // Prints the value of E_CONTROLLER_ANALOG_LEFT_Y
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::vector<std::int32_t> get_target_velocity_all(void) const;
 
 	/**
-	 * Gets a vector containing the actual velocity commanded of the motor
+	 * Gets a vector containing the actual velocity of the motor
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's actual velocity in RPM or `PROS_ERR_F`
 	 * if the operation failed, setting `errno`.
@@ -1587,14 +1650,14 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move_velocity(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Velocity: " << motor.get_actual_velocity_all()[0];
-	 *     // Prints the value of E_CONTROLLER_ANALOG_LEFT_Y
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move_velocity(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Velocity: " << motor.get_actual_velocity_all()[0];
+	 *         // Prints the actual velocity of the motor
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1607,6 +1670,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's current in mA or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -1614,13 +1678,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Current Draw: " << motor.get_current_draw_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Current Draw: " << motor.get_current_draw_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1633,6 +1697,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing 1 for moving in the positive direction, -1 for moving in the
 	 * negative direction, and `PROS_ERR` if the operation failed, setting `errno`.
@@ -1640,13 +1705,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Direction: " << motor.get_direction_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Direction: " << motor.get_direction_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1663,20 +1728,21 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing The motor's efficiency in percent or `PROS_ERR_F` if the operation
+	 * \return A vector containing the motor's efficiency in percent or `PROS_ERR_F` if the operation
 	 * failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Efficiency: " << motor.get_efficiency();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Efficiency: " << motor.get_efficiency_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1691,19 +1757,20 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A bitfield containing the motor's faults.
+	 * \return A vector containing a bitfield of the motor's faults.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << motor.get_faults_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Faults: " << motor.get_faults_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1718,19 +1785,20 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A bitfield containing the motor's flags.
+	 * \return A vector containing a bitfield of the motor's flags.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Faults: " << motor.get_faults_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Flags: " << motor.get_flags_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1743,6 +1811,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 
 	 *
 	 * \return A vector containing the motor's absolute position in its encoder units or `PROS_ERR_F`
@@ -1751,13 +1820,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << motor.get_position_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << motor.get_position_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1770,6 +1839,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's power draw in Watts or `PROS_ERR_F` if the operation
 	 * failed, setting `errno`.
@@ -1777,45 +1847,46 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Power: " << motor.get_power_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Power: " << motor.get_power_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::vector<double> get_power_all(void) const;
 
 	/**
-	 * Gets a vector of the raw encoder count of the motor at a given timestamp.
+	 * Gets a vector of the raw encoder count of the motor and its timestamp.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \param timestamp
-	 *            A pointer to a time in milliseconds for which the encoder count
-	 *            will be returned. If NULL, the timestamp at which the encoder
-	 *            count was read will not be supplied
+	 * \param[out] timestamp
+	 *            A pointer to a variable which receives the time in milliseconds at
+	 *            which the encoder count was read. If NULL, the timestamp at which
+	 *            the encoder count was read will not be supplied
 	 *
-	 * \return A vector containing the raw encoder count at the given timestamp or `PROS_ERR` if the
+	 * \return A vector containing the raw encoder count at the reported timestamp or `PROS_ERR` if the
 	 * operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::uint32_t now = pros::millis();
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Position: " << motor.get_raw_position(&now);
-	 *     pros::delay(2);
-	 *   }
+	 *     std::uint32_t now = pros::millis();
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Position: " << motor.get_raw_position_all(&now)[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1828,6 +1899,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's temperature in degrees Celsius
 	 * or `PROS_ERR_F` if the operation failed, setting `errno`.
@@ -1835,13 +1907,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Temperature: " << motor.get_temperature_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Temperature: " << motor.get_temperature_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1854,6 +1926,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's torque in Nm or `PROS_ERR_F` if the operation failed,
 	 * setting `errno`.
@@ -1861,13 +1934,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Torque: " << motor.get_torque();
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Torque: " << motor.get_torque_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1880,20 +1953,21 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector of the motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+	 * \return A vector of the motor's voltage in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Motor Voltage: " << motor.get_voltage_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Motor Voltage: " << motor.get_voltage_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1906,6 +1980,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing 1 if the motor's current limit is being exceeded and 0 if the
 	 * current limit is not exceeded, or `PROS_ERR` if the operation failed, setting
@@ -1914,13 +1989,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its current limit?: " << motor.is_over_current_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its current limit?: " << motor.is_over_current_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1933,6 +2008,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing 1 if the temperature limit is exceeded and 0 if the temperature is
 	 * below the limit, or `PROS_ERR` if the operation failed, setting `errno`.
@@ -1940,13 +2016,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         std::cout << "Is the motor over its temperature limit?: " << motor.is_over_temp_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -1959,16 +2035,17 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return One of Motor_Brake, according to what was set for the
-	 * motor, or `E_MOTOR_BRAKE_INVALID` if the operation failed, setting `errno`.
+	 * \return A vector containing one of MotorBrake, according to what was set for the
+	 * motor, or `pros::MotorBrake::invalid` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -1983,6 +2060,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing the motor's current limit in mA or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -1990,11 +2068,11 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   while (true) {
-	 *     std::cout << "Motor Current Limit: " << motor.get_current_limit_all()[0];
-	 *     pros::delay(2);
-	 *   }
+	 *     pros::Motor motor(1);
+	 *     while (true) {
+	 *         std::cout << "Motor Current Limit: " << motor.get_current_limit_all()[0];
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -2007,15 +2085,16 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing One of Motor_Units according to what is set for the
-	 * motor or E_MOTOR_ENCODER_INVALID if the operation failed.
+	 * \return A vector containing one of MotorUnits according to what is set for the
+	 * motor or pros::MotorUnits::invalid if the operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units_all()[0]);
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Encoder Units: " << static_cast<int>(motor.get_encoder_units_all()[0]);
 	 * }
 	 * \endcode
 	 */
@@ -2028,22 +2107,23 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing one of Motor_Gears according to what is set for the motor,
-	 * or pros::Motor_Gears::invalid if the operation failed.
+	 * \return A vector containing one of MotorGears according to what is set for the motor,
+	 * or pros::MotorGears::invalid if the operation failed.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing_all()[0]);
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Gearing: " << static_cast<int>(motor.get_gearing_all()[0]);
 	 * }
 	 * \endcode
 	 */
 	std::vector<MotorGears> get_gearing_all(void) const;
 
 	/**
-	 * Gets returns a vector with all the port numbers in the motor group.
+	 * Returns a vector with the port number of the motor.
 	 *
 	 * \return A vector containing the signed port of the motor. (negative if the motor is reversed)
 	 */
@@ -2059,15 +2139,16 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return A vector containing the motor's voltage limit in V or `PROS_ERR` if the operation failed,
+	 * \return A vector containing the motor's voltage limit in mV or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   std::cout << "Motor Voltage Limit: " << motor.get_voltage_limit_all()[0];
+	 *     pros::Motor motor(1);
+	 *     std::cout << "Motor Voltage Limit: " << motor.get_voltage_limit_all()[0];
 	 * }
 	 * \endcode
 	 */
@@ -2082,9 +2163,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   std::cout << "Is the motor reversed? " << motor.is_reversed_all()[0];
-	 *   // Prints "0"
+	 *     pros::Motor motor(1);
+	 *     std::cout << "Is the motor reversed? " << motor.is_reversed_all()[0];
+	 *     // Prints "0"
 	 * }
 	 * \endcode
 	 */
@@ -2097,6 +2178,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A vector containing one of MotorType according to the type of the motor,
 	 * or pros::MotorType::invalid if the operation failed.
@@ -2104,23 +2186,24 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1, pros::MotorGears::blue, pros::MotorUnits::counts);
-	 *   std::cout << "Motor Type: " << static_cast<int>(motor.get_type_all()[0]);
+	 *     pros::Motor motor(1, pros::MotorGears::blue, pros::MotorUnits::counts);
+	 *     std::cout << "Motor Type: " << static_cast<int>(motor.get_type_all()[0]);
 	 * }
 	 * \endcode
 	 */
 	std::vector<MotorType> get_type_all(void) const;
 
 	/**
-	 * Sets one of Motor_Brake to the motor.
+	 * Sets one of MotorBrake to the motor.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param mode
-	 *        The Motor_Brake to set for the motor
+	 *        The MotorBrake to set for the motor
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2128,24 +2211,25 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_brake_mode_all(const MotorBrake mode) const;
 
 	/**
-	 * Sets one of Motor_Brake to the motor.
+	 * Sets one of MotorBrake to the motor.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param mode
-	 *        The Motor_Brake to set for the motor
+	 *        The MotorBrake to set for the motor
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2153,9 +2237,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	 *   std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
+	 *     pros::Motor motor(1);
+	 *     motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+	 *     std::cout << "Brake Mode: " << static_cast<int>(motor.get_brake_mode());
 	 * }
 	 * \endcode
 	 */
@@ -2168,6 +2252,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param limit
 	 *        The new current limit in mA
@@ -2178,59 +2263,29 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 * motor.set_current_limit_all(1000);
-	 * while (true) {
-	 *   motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *   // The motor will reduce its output at 1000 mA instead of the default 2500 mA
-	 *   pros::delay(2);
-	 *   }
+	 *     motor.set_current_limit_all(1000);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor will reduce its output at 1000 mA instead of the default 2500 mA
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_current_limit_all(const std::int32_t limit) const;
 
 	/**
-	 * Sets one of Motor_Units for the motor encoder. Works with the C
-	 * enum and the C++ enum class.
-	 *
-	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * This parameter can be ignored by most users but exists to give a shared base class
-	 * for motors and motor groups.
-	 *
-	 * This function uses the following values of `errno` when an error state is
-	 * reached:
-	 *
-	 * - `ENODEV`: The port cannot be configured as a motor.
-	 * - `EOVERFLOW`: The index is non 0.
-	 *
-	 * * \param units
-	 *        The new motor encoder units
-	 *
-	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
-	 * failed, setting `errno`.
-	 *
-	 * \b Example
-	 * \code
-	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
-	 * }
-	 * \endcode
-	 */
-	std::int32_t set_encoder_units_all(const MotorUnits units) const;
-
-	/**
-	 * Sets one of Motor_Units for the motor encoder. Works with the C
+	 * Sets one of MotorUnits for the motor encoder. Works with the C
 	 * enum and the C++ enum class.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param units
 	 *        The new motor encoder units
@@ -2241,22 +2296,50 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_encoder_units_all(E_MOTOR_ENCODER_DEGREES);
-	 *   std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
+	 *     pros::Motor motor(1);
+	 *     motor.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
+	 * }
+	 * \endcode
+	 */
+	std::int32_t set_encoder_units_all(const MotorUnits units) const;
+
+	/**
+	 * Sets one of MotorUnits for the motor encoder. Works with the C
+	 * enum and the C++ enum class.
+	 *
+	 * This function uses the following values of `errno` when an error state is
+	 * reached:
+	 *
+	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
+	 *
+	 * \param units
+	 *        The new motor encoder units
+	 *
+	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
+	 * failed, setting `errno`.
+	 *
+	 * \b Example
+	 * \code
+	 * void initialize() {
+	 *     pros::Motor motor(1);
+	 *     motor.set_encoder_units_all(pros::E_MOTOR_ENCODER_DEGREES);
+	 *     std::cout << "Encoder Units: " << static_cast<int>(motor.get_encoder_units());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_encoder_units_all(const pros::motor_encoder_units_e_t units) const;
 
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
@@ -2267,22 +2350,23 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
+	 *     pros::Motor motor(1);
+	 *     motor.set_gearing_all(pros::E_MOTOR_GEARSET_06);
+	 *     std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_gearing_all(const MotorGears gearset) const;
 
 	/**
-	 * Sets one of the gear cartridge (red, green, blue) for the motor. Usable with
+	 * Sets one of the gear cartridges (red, green, blue) for the motor. Usable with
 	 * the C++ enum class and the C enum.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param gearset
 	 *        The new motor gearset
@@ -2293,9 +2377,9 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_gearing_all(E_MOTOR_GEARSET_06);
-	 *   std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
+	 *     pros::Motor motor(1);
+	 *     motor.set_gearing_all(pros::E_MOTOR_GEARSET_06);
+	 *     std::cout << "Gearset: " << static_cast<int>(motor.get_gearing());
 	 * }
 	 * \endcode
 	 */
@@ -2314,29 +2398,25 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Motor motor (1);
-	 *   motor.set_reversed_all(true);
-	 *   std::cout << "Is this motor reversed? " << motor.is_reversed();
+	 *     pros::Motor motor(1);
+	 *     motor.set_reversed_all(true);
+	 *     std::cout << "Is this motor reversed? " << motor.is_reversed();
 	 * }
 	 * \endcode
 	 */
 	std::int32_t set_reversed_all(const bool reverse);
 
 	/**
-	 * Sets the voltage limit for the motor in Volts.
-	 *
-	 * \note This is one of many Motor functions that takes in an optional index parameter.
-	 * This parameter can be ignored by most users but exists to give a shared base class
-	 * for motors and motor groups.
+	 * Sets the voltage limit for the motor in millivolts.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
-	 * - `EOVERFLOW`: The index is non 0.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param limit
-	 *        The new voltage limit in Volts
+	 *        The new voltage limit in millivolts
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2344,15 +2424,15 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   pros::Controller master (E_CONTROLLER_MASTER);
+	 *     pros::Motor motor(1);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
 	 *
-	 *   motor.set_voltage_limit_all(10000);
-	 *   while (true) {
-	 *     motor.move(master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     // The motor will not output more than 10 V
-	 *     pros::delay(2);
-	 *   }
+	 *     motor.set_voltage_limit_all(10000);
+	 *     while (true) {
+	 *         motor.move(master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         // The motor will not output more than 10 V
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -2368,6 +2448,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param position
 	 *        The new reference position in its encoder units
@@ -2378,12 +2459,13 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::delay(1000);
 	 *
-	 *   motor.set_zero_position_all(80);
-	 *   motor.move_absolute(100, 100); // Moves 20 units forward
+	 *     motor.set_zero_position_all(80);
+	 *     motor.move_absolute(100, 100); // Moves 20 units forward
 	 * }
 	 * \endcode
 	 *
@@ -2397,6 +2479,7 @@ class Motor : public AbstractMotor, public Device {
 	 * reached:
 	 *
 	 * - `ENODEV`: The port cannot be configured as a motor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -2404,16 +2487,19 @@ class Motor : public AbstractMotor, public Device {
 	 * \b Example
 	 * \code
 	 * void autonomous() {
-	 *   pros::Motor motor (1);
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
-	 *   motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::Motor motor(1);
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.move_absolute(100, 100); // This does not cause a movement
+	 *     pros::delay(1000);
 	 *
-	 *   motor.tare_position_all();
-	 *   motor.move_absolute(100, 100); // Moves 100 units forward
+	 *     motor.tare_position_all();
+	 *     motor.move_absolute(100, 100); // Moves 100 units forward
 	 * }
 	 * \endcode
 	 */
 	std::int32_t tare_position_all(void) const;
+
+	///@}
 
 	///@}
 
@@ -2433,7 +2519,7 @@ namespace literals {
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *   pros::Motor motor = 2_mtr; // Makes a Motor object on port 2
+ *     pros::Motor motor = 2_mtr; // Makes a Motor object on port 2
  * }
  * \endcode
  */
@@ -2447,7 +2533,7 @@ const pros::Motor operator""_mtr(const unsigned long long int m);
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *   pros::Motor motor = 2_rmtr; // Makes a reversed Motor object on port 2
+ *     pros::Motor motor = 2_rmtr; // Makes a reversed Motor object on port 2
  * }
  * \endcode
  */

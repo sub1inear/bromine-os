@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -78,13 +78,7 @@ class AIVision : public Device {
 	using Object = aivision_object_s_t;
 
 	/**
-	 * Create a AI Vision Sensor object on the given port.
-	 *
-	 * This function uses the following values of `errno` when an error state is
-	 * reached:
-	 *
-	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
-	 * - `ENODEV`: The port cannot be configured as an AI vision sensor.
+	 * Create an AI Vision Sensor object on the given port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
@@ -92,7 +86,7 @@ class AIVision : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::AIVision ai_sensor(2); // Creates a vision sensor on port two
+	 *     pros::AIVision ai_sensor(2); // Creates a vision sensor on port two
 	 * }
 	 * \endcode
 	 */
@@ -101,14 +95,15 @@ class AIVision : public Device {
 	AIVision(const Device& device) : AIVision(device.get_port()){};
 
 	/**
-	 * Gets all vision sensors.
+	 * Gets all AI vision sensors.
 	 *
 	 * \return A vector of AIVision sensor objects.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<AIVision> aivision_all = pros::AIVision::get_all_devices();  // All AI vision sensors that are connected
+	 *     std::vector<pros::AIVision> aivision_all =
+	 *         pros::AIVision::get_all_devices(); // All AI vision sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -117,24 +112,26 @@ class AIVision : public Device {
 	/**
 	 * Check if the detected type is the same as the given type.
 	 *
+	 * \param object The detected object
+	 * \param type The type to compare against
 	 * \return `true` if the type is the same, `false` otherwise.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(1);
-	 *   pros::AIVision::Object object = aivision.get_object(0);
-	 *   if (AIVision::is_type(object, AivisionDetectType::color)) {
-	 *     printf("is color\n");
-	 *   } else if (AIVision::is_type(object, AivisionDetectType::object)) {
-	 *     printf("is object\n");
-	 *   } else if (AIVision::is_type(object, AivisionDetectType::code)) {
-	 *     printf("is code\n");
-	 *   } else if (AIVision::is_type(object, AivisionDetectType::tag)) {
-	 *     printf("is tag\n");
-	 *   } else {
-	 *     printf("unknown\n");
-	 *   }
+	 *     pros::AIVision aivision(1);
+	 *     pros::AIVision::Object object = aivision.get_object(0);
+	 *     if (pros::AIVision::is_type(object, pros::AivisionDetectType::color)) {
+	 *         printf("is color\n");
+	 *     } else if (pros::AIVision::is_type(object, pros::AivisionDetectType::object)) {
+	 *         printf("is object\n");
+	 *     } else if (pros::AIVision::is_type(object, pros::AivisionDetectType::code)) {
+	 *         printf("is code\n");
+	 *     } else if (pros::AIVision::is_type(object, pros::AivisionDetectType::tag)) {
+	 *         printf("is tag\n");
+	 *     } else {
+	 *         printf("unknown\n");
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -148,6 +145,7 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -156,8 +154,8 @@ class AIVision : public Device {
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   aivision.reset();
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     aivision.reset();
 	 * }
 	 * \endcode
 	 */
@@ -172,6 +170,7 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The bitfield if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -180,9 +179,9 @@ class AIVision : public Device {
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   int32_t enabled_types = aivision.get_enabled_detection_types();
-	 *   printf("is tag: %d\n", enabled_types & static_cast<int32_t>(AivisionModeType::tags));
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     int32_t enabled_types = aivision.get_enabled_detection_types();
+	 *     printf("is tag: %d\n", enabled_types & static_cast<int32_t>(pros::AivisionModeType::tags));
 	 * }
 	 * \endcode
 	 */
@@ -200,15 +199,15 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   // start or continue looking for AI model objects
-	 *   // enable aivision to look for tags
-	 *   aivision.enable_detection_types(AivisionModeType::tags);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     // enable aivision to look for tags
+	 *     aivision.enable_detection_types(pros::AivisionModeType::tags);
 	 * }
 	 * \endcode
 	 *
@@ -230,15 +229,16 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   // start or continue looking for AI model objects
-	 *   // enable aivision to look for tags and objects
-	 *   aivision.enable_detection_types(AivisionModeType::tags, AivisionModeType::objects);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     // start or continue looking for AI model objects
+	 *     // enable aivision to look for tags and objects
+	 *     aivision.enable_detection_types(pros::AivisionModeType::tags, pros::AivisionModeType::objects);
 	 * }
 	 * \endcode
 	 *
@@ -264,15 +264,15 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   // stop looking for AI model objects (competition elements, for example)
-	 *   // disable aivision to look for tags
-	 *   aivision.disable_detection_types(AivisionModeType::tags);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     // disable aivision to look for tags
+	 *     aivision.disable_detection_types(pros::AivisionModeType::tags);
 	 * }
 	 * \endcode
 	 *
@@ -293,15 +293,16 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   // stop looking for AI model objects (competition elements, for example)
-	 *   // disable aivision to look for tags and objects
-	 *   aivision.disable_detection_types(AivisionModeType::tags, AivisionModeType::objects);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     // stop looking for AI model objects (competition elements, for example)
+	 *     // disable aivision to look for tags and objects
+	 *     aivision.disable_detection_types(pros::AivisionModeType::tags, pros::AivisionModeType::objects);
 	 * }
 	 * \endcode
 	 *
@@ -326,18 +327,19 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void initialize() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   // set the only tag family to look for to 21H7
-	 *   aivision.set_tag_family(AivisionTagFamily::tag_21H7);
-	 *   // add 16H5 to the list of enabled tag families
-	 *   aivision.set_tag_family(AivisionTagFamily::tag_16H5);
-	 *   // set the only tag family to look for to 25H9
-	 *   aivision.set_tag_family(AivisionTagFamily::tag_25H9, true);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     // set the only tag family to look for to 21H7
+	 *     aivision.set_tag_family(pros::AivisionTagFamily::tag_21H7, true);
+	 *     // add 16H5 to the list of enabled tag families
+	 *     aivision.set_tag_family(pros::AivisionTagFamily::tag_16H5);
+	 *     // set the only tag family to look for to 25H9
+	 *     aivision.set_tag_family(pros::AivisionTagFamily::tag_25H9, true);
 	 * }
 	 * \endcode
 	 *
@@ -358,14 +360,15 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   AIVision::Color color = {1, 207, 19, 25, 10.00, 0.20};
-	 *   aivision.set_color(color);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     pros::AIVision::Color color = {1, 207, 19, 25, 10.00, 0.20};
+	 *     aivision.set_color(color);
 	 * }
 	 * \endcode
 	 *
@@ -385,21 +388,21 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   AIVision::Code color = aivision.get_color(0);
-	 *   printf("id: %d, red: %d, green: %d, blue: %d, hue_range: %f, saturation_range: %f\n",
-	 *          color.id, color.red, color.green, color.blue, color.hue_range, color.saturation_range);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     pros::AIVision::Color color = aivision.get_color(1);
+	 *     printf("id: %d, red: %d, green: %d, blue: %d, hue_range: %f, saturation_range: %f\n", color.id,
+	 *            color.red, color.green, color.blue, color.hue_range, color.saturation_range);
 	 * }
 	 * \endcode
 	 *
 	 * \param id The id of color from 1-7
-	 * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
-	 * failed, setting `errno`.
+	 * \return The color, or a struct with an invalid ID if the operation failed, setting `errno`.
 	 */
 	AIVision::Color get_color(uint32_t id);
 
@@ -413,14 +416,15 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   AIVision::Code code = {1, 2, 1, 2, 0, 0, 0};
-	 *   aivision.set_code(code);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     pros::AIVision::Code code = {1, 2, 1, 2, 0, 0, 0};
+	 *     aivision.set_code(code);
 	 * }
 	 * \endcode
 	 *
@@ -438,15 +442,16 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   AIVision::Code code = aivision.get_code(0);
-	 *   printf("id: %d, length: %d, c1: %d, c2: %d, c3: %d, c4: %d, c5: %d\n",
-	 *          code.id, code.length, code.c1, code.c2, code.c3, code.c4, code.c5);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     pros::AIVision::Code code = aivision.get_code(1);
+	 *     printf("id: %d, length: %d, c1: %d, c2: %d, c3: %d, c4: %d, c5: %d\n", code.id, code.length,
+	 *            code.c1, code.c2, code.c3, code.c4, code.c5);
 	 * }
 	 * \endcode
 	 *
@@ -463,6 +468,7 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -481,16 +487,17 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   char* class_name = new char[21];
-	 *   aivision.get_class_name(0, class_name);
-	 *   printf("%s\n", class_name);
-	 *   delete[] class_name;
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     char *class_name = new char[21]();
+	 *     aivision.get_class_name(0, class_name);
+	 *     printf("%s\n", class_name);
+	 *     delete[] class_name;
 	 * }
 	 * \endcode
 	 *
@@ -505,27 +512,26 @@ class AIVision : public Device {
 	 * Get a class name that the AI vision sensor has stored.
 	 * The AI Vision sensor may not correctly report classnames for the first several hundred milliseconds
 	 * of being plugged in.
-	 * By passing in `-1` for the id, the function will return the number of class names the AI vision sensor reports.
-	 * For other values of id, the function return value is undefined.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   auto name = aivision.get_class_name(1);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     auto name = aivision.get_class_name(1);
 	 *
-	 *   if(name.has_value()) {
-	 *     printf("Class name: %s\n", name.value().c_str());
-	 *   } else {
-	 *     printf("Error: %ld\n", errno);
-	 *   }
+	 *     if (name.has_value()) {
+	 *         printf("Class name: %s\n", name.value().c_str());
+	 *     } else {
+	 *         printf("Error: %d\n", errno);
+	 *     }
 	 * }
 	 * \endcode
 	 *
@@ -543,14 +549,15 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   int32_t object_count = aivision.get_object_count();
-	 *   printf("%d\n", object_count);
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     int32_t object_count = aivision.get_object_count();
+	 *     printf("%d\n", object_count);
 	 * }
 	 * \endcode
 	 *
@@ -568,17 +575,18 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   int32_t object_count = aivision.get_object_count();
-	 *   for (int i = 0; i < object_count; i++) {
-	 *     pros::AIVision::Object object = aivision.get_object(i);
-	 *     printf("Object %d: %d\n", i, object.type);
-	 *   }
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     int32_t object_count = aivision.get_object_count();
+	 *     for (int i = 0; i < object_count; i++) {
+	 *         pros::AIVision::Object object = aivision.get_object(i);
+	 *         printf("Object %d: %d\n", i, object.type);
+	 *     }
 	 * }
 	 * \endcode
 	 *
@@ -596,16 +604,17 @@ class AIVision : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a vision sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \b Example
 	 * \code
 	 * #define AIVISION_PORT 1
 	 * void opcontrol() {
-	 *   pros::AIVision aivision(AIVISION_PORT);
-	 *   auto objects = aivision.get_all_objects();
-	 *   for (const auto& object : objects) {
-	 *     printf("Object %d: %d\n", object.id, object.type);
-	 *   }
+	 *     pros::AIVision aivision(AIVISION_PORT);
+	 *     auto objects = aivision.get_all_objects();
+	 *     for (const auto &object : objects) {
+	 *         printf("Object %d: %d\n", object.id, object.type);
+	 *     }
 	 * }
 	 * \endcode
 	 *

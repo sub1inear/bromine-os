@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -45,7 +45,6 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
 	 *
 	 * \param port
 	 *        The port of the radio for the intended link.
@@ -75,29 +74,31 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
 	 *
 	 * \return If a radio is connected to a port and it's connected to a link.
 	 *
 	 * \b Example
 	 * \code
-	 * pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 * if (link.connected()) {
-	 *   // do something
+	 * void opcontrol() {
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     if (link.connected()) {
+	 *         // do something
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	bool connected();
 
 	/**
-	 * Returns the bytes of data number of without protocol available to be read.
+	 * Returns the bytes of data available to be read.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
 	 *
 	 * \return `PROS_ERR` if port is not a link/radio, else the bytes available to be
 	 * read by the user.
@@ -105,8 +106,8 @@ class Link : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   printf("Bytes available to read: %d", link.raw_receivable_size());
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     printf("Bytes available to read: %lu", link.raw_receivable_size());
 	 * }
 	 * \endcode
 	 */
@@ -120,7 +121,7 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
 	 *
 	 * \return `PROS_ERR` if port is not a link/radio,
 	 * else the bytes available to be transmitted by the user.
@@ -128,8 +129,8 @@ class Link : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   printf("Bytes available to transmit: %d", link.raw_transmittable_size());
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     printf("Bytes available to transmit: %lu", link.raw_transmittable_size());
 	 * }
 	 * \endcode
 	 */
@@ -143,7 +144,8 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
+	 * - `ENXIO`: No link is connected via the radio.
 	 * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
 	 *   there is no room in the FIFO buffer (queue) to transmit the data.
 	 * - `EINVAL`: The data given is `NULL`.
@@ -151,7 +153,7 @@ class Link : public Device {
 	 * \param data
 	 *        Buffer with data to send
 	 * \param data_size
-	 *        Buffer with data to send
+	 *        Bytes of data to send
 	 *
 	 * \return `PROS_ERR` if port is not a link, and the successfully transmitted
 	 * data size if it succeeded.
@@ -159,9 +161,9 @@ class Link : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   std::uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
-	 *   link.transmit_raw(data, 4);
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     std::uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
+	 *     link.transmit_raw(data, 4);
 	 * }
 	 * \endcode
 	 */
@@ -175,9 +177,10 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
-	 * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
-	 *   FIFO buffer or destination buffer.
+	 * - `EADDRINUSE`: The port is not configured as a link.
+	 * - `ENXIO`: No link is connected via the radio.
+	 * - `EINVAL`: The destination given is `NULL`.
+	 * - `EBUSY`: Fewer than `data_size` bytes are available to be read.
 	 *
 	 * \param dest
 	 *        Destination buffer to read data to
@@ -190,9 +193,9 @@ class Link : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   std::uint8_t data[4];
-	 *   link.receive_raw(data, 4);
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     std::uint8_t data[4];
+	 *     link.receive_raw(data, 4);
 	 * }
 	 * \endcode
 	 */
@@ -206,7 +209,8 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
+	 * - `ENXIO`: No link is connected via the radio.
 	 * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
 	 *   there is no room in the FIFO buffer (queue) to transmit the data.
 	 * - `EINVAL`: The data given is `NULL`.
@@ -214,17 +218,17 @@ class Link : public Device {
 	 * \param data
 	 *        Buffer with data to send
 	 * \param data_size
-	 *        Bytes of data to be read to the destination buffer
+	 *        Bytes of data to send
 	 *
 	 * \return `PROS_ERR` if port is not a link, and the successfully transmitted
-	 * data size if it succeeded.
+	 * data size, including the 4 bytes of protocol, if it succeeded.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   std::uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
-	 *   link.transmit(data, 4);
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     std::uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
+	 *     link.transmit(data, 4);
 	 * }
 	 * \endcode
 	 */
@@ -238,9 +242,11 @@ class Link : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
-	 * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
-	 *   FIFO buffer or destination buffer.
+	 * - `EADDRINUSE`: The port is not configured as a link.
+	 * - `ENXIO`: No link is connected via the radio.
+	 * - `EINVAL`: The destination given is `NULL`.
+	 * - `EBUSY`: Fewer than `data_size` bytes, plus the 4 bytes of protocol, are
+	 *   available to be read.
 	 * - `EBADMSG`: Protocol error related to start byte, data size, or checksum.
 	 *
 	 * \param dest
@@ -254,31 +260,32 @@ class Link : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   std::uint8_t data[4];
-	 *   link.receive(data, 4);
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     std::uint8_t data[4];
+	 *     link.receive(data, 4);
 	 * }
 	 * \endcode
 	 */
 	std::uint32_t receive(void* dest, std::uint16_t data_size);
 
 	/**
-	 * Clear the receive buffer of the link, and discarding the data.
+	 * Clear the receive buffer of the link, discarding the data.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a radio.
-	 * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+	 * - `EADDRINUSE`: The port is not configured as a link.
 	 *
-	 * \return `PROS_ERR` if port is not a link, `1` if the operation succeeded.
+	 * \return `PROS_ERR` if port is not a link, and the number of bytes cleared
+	 * if it succeeded.
 	 *
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Link link(1, "my_link", pros::E_LINK_TX);
-	 *   link.clear_receive_buf();
+	 *     pros::Link link(1, "my_link", pros::E_LINK_TX);
+	 *     link.clear_receive_buf();
 	 * }
 	 * \endcode
 	 */

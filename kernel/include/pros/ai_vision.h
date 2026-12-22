@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -64,7 +64,7 @@ typedef enum aivision_detected_type {
 /**
  * \enum aivision_mode_type_e_t
  * This enumeration defines what kinds of objects the ai vision sensor will scan for:
- * tags (april tags), colors (user defined colors), and objects (game elements), and all (all objects)
+ * tags (april tags), colors (user defined colors), objects (game elements), and all (all objects)
  */
 
 typedef enum aivision_mode_type {
@@ -193,6 +193,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  *
@@ -203,7 +204,7 @@ namespace c {
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
- *   aivision_reset(AIVISION_PORT);
+ *     aivision_reset(AIVISION_PORT);
  * }
  * \endcode
  */
@@ -218,6 +219,7 @@ int32_t aivision_reset(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \return The bitfield if the operation was successful or `PROS_ERR` if the operation
@@ -227,7 +229,7 @@ int32_t aivision_reset(uint8_t port);
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
- *   aivision_get_enabled_detection_types(AIVISION_PORT);
+ *     aivision_get_enabled_detection_types(AIVISION_PORT);
  * }
  * \endcode
  */
@@ -241,10 +243,18 @@ int32_t aivision_get_enabled_detection_types(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \b Example
  * `aivision_set_enabled_detection_types(1, 0b010, 0b101)` would disable the detection of tags and objects,
  * and leave the setting of colors alone.
+ * \code
+ * #define AIVISION_PORT 1
+ * void initialize() {
+ *     // disable tags and objects, leave colors alone
+ *     aivision_set_enabled_detection_types(AIVISION_PORT, 0b010, 0b101);
+ * }
+ * \endcode
  *
  * \param port The V5 port number from 1-21
  * \param bits The bits to set
@@ -264,13 +274,14 @@ int32_t aivision_set_enabled_detection_types(uint8_t port, uint8_t bits, uint8_t
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \b Example
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
- *   // start or continue looking for AI model objects
- *   aivision_enable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
+ *     // start or continue looking for AI model objects
+ *     aivision_enable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
  * }
  * \endcode
  *
@@ -290,13 +301,14 @@ int32_t aivision_enable_detection_types(uint8_t port, uint8_t types_mask);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \b Example
  * \code
  * #define AIVISION_PORT 1
  * void initialize() {
- *   // stop looking for AI model objects (competition elements, for example)
- *   aivision_disable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
+ *     // stop looking for AI model objects (competition elements, for example)
+ *     aivision_disable_detection_types(AIVISION_PORT, E_AIVISION_MODE_OBJECTS);
  * }
  * \endcode
  *
@@ -308,7 +320,7 @@ int32_t aivision_enable_detection_types(uint8_t port, uint8_t types_mask);
 int32_t aivision_disable_detection_types(uint8_t port, uint8_t types_mask);
 
 /**
- * Sets the april tag family to detect. Use this function will override the enabled apriltag
+ * Sets the april tag family to detect. Using this function will override the enabled apriltag
  * detection family.
  *
  * This function uses the following values of `errno` when an error state is
@@ -316,6 +328,7 @@ int32_t aivision_disable_detection_types(uint8_t port, uint8_t types_mask);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param family The tag family to configure the AI Vision sensor to detect
@@ -325,7 +338,7 @@ int32_t aivision_disable_detection_types(uint8_t port, uint8_t types_mask);
 int32_t aivision_set_tag_family_override(uint8_t port, aivision_tag_family_e_t family);
 
 /**
- * Sets the april tag family to detect. Use this function will allow multiple apriltags
+ * Sets the april tag family to detect. Using this function will allow multiple apriltags
  * to be detected.
  *
  * This function uses the following values of `errno` when an error state is
@@ -333,6 +346,7 @@ int32_t aivision_set_tag_family_override(uint8_t port, aivision_tag_family_e_t f
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param family The tag family to configure the AI Vision sensor to detect
@@ -351,6 +365,7 @@ int32_t aivision_set_tag_family(uint8_t port, aivision_tag_family_e_t family);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param color The color to configure the AI Vision sensor to detect
@@ -369,11 +384,11 @@ int32_t aivision_set_color(uint8_t port, const aivision_color_s_t* color);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param id The id of color from 1-7
- * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
- * failed, setting `errno`.
+ * \return The color, or a struct with an invalid ID if the operation failed, setting `errno`.
  */
 aivision_color_s_t aivision_get_color(uint8_t port, uint32_t id);
 
@@ -389,6 +404,7 @@ aivision_color_s_t aivision_get_color(uint8_t port, uint32_t id);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param id The id of the class name from 0-(`AIVISION_MAX_CLASSNAME_COUNT` - 1)
@@ -406,6 +422,7 @@ int32_t aivision_get_class_name(uint8_t port, int32_t id, uint8_t* class_name);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param enabled If the overlay is enabled or disabled
@@ -422,6 +439,7 @@ int32_t aivision_set_usb_bounding_box_overlay(uint8_t port, bool enabled);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \return `PROS_SUCCESS` if the operation was successful or `PROS_ERR` if the operation
@@ -437,6 +455,7 @@ int32_t aivision_start_awb(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param id The id from 1-5
@@ -454,6 +473,7 @@ aivision_code_s_t aivision_get_code(uint8_t port, uint32_t id);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param wcode The code to set
@@ -470,6 +490,7 @@ int32_t aivision_set_code(uint8_t port, const aivision_code_s_t* wcode);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \return The number of objects if the operation was successful or `PROS_ERR` if the
@@ -486,6 +507,7 @@ int32_t aivision_get_object_count(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \param object_index The object index
@@ -502,6 +524,7 @@ aivision_object_s_t aivision_get_object(uint8_t port, uint32_t object_index);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a vision sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port The V5 port number from 1-21
  * \return The temperature if the operation was successful or `PROS_ERR_F` if the

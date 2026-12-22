@@ -6,7 +6,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -68,7 +68,7 @@ class Device {
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Device device(DEVICE_PORT);
+	 *     pros::Device device(DEVICE_PORT);
 	 * }
 	 * \endcode
 	 */
@@ -84,11 +84,11 @@ class Device {
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Device device(DEVICE_PORT);
-	 *   while (true) {
-	 *     printf("device plugged type: {port: %d}\n", device.get_port());
-	 *     delay(20);
-	 *   }
+	 *     pros::Device device(DEVICE_PORT);
+	 *     while (true) {
+	 *         printf("device plugged type: {port: %d}\n", device.get_port());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -104,11 +104,11 @@ class Device {
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Device device(DEVICE_PORT);
-	 *   while (true) {
-	 *     printf("device plugged type: {is_installed: %d}\n", device.is_installed());
-	 *     delay(20);
-	 *   }
+	 *     pros::Distance device(DEVICE_PORT);
+	 *     while (true) {
+	 *         printf("device plugged type: {is_installed: %d}\n", device.is_installed());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -120,6 +120,7 @@ class Device {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports.
 	 * - `EACCES`: Mutex of port cannot be taken (access denied).
 	 *
 	 * \return The device type as an enum.
@@ -129,12 +130,12 @@ class Device {
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Device device(DEVICE_PORT);
-	 *   while (true) {
-	 *     DeviceType dt = device.get_plugged_type();
-	 *     printf("device plugged type: {plugged type: %d}\n", dt);
-	 *     delay(20);
-	 *   }
+	 *     pros::Device device(DEVICE_PORT);
+	 *     while (true) {
+	 *         pros::DeviceType dt = device.get_plugged_type();
+	 *         printf("device plugged type: {plugged type: %d}\n", static_cast<int>(dt));
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -147,6 +148,7 @@ class Device {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
+	 * - `ENXIO`: The given value is not within the range of V5 ports.
 	 * - `EACCES`: Mutex of port cannot be taken (access denied).
 	 *
 	 * \param port The V5 port number from 1-21
@@ -158,11 +160,11 @@ class Device {
 	 * #define DEVICE_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   while (true) {
-	 *     DeviceType dt = pros::Device::get_plugged_type(DEVICE_PORT);
-	 *     printf("device plugged type: {plugged type: %d}\n", dt);
-	 *     delay(20);
-	 *   }
+	 *     while (true) {
+	 *         pros::DeviceType dt = pros::Device::get_plugged_type(DEVICE_PORT);
+	 *         printf("device plugged type: {plugged type: %d}\n", static_cast<int>(dt));
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -178,7 +180,8 @@ class Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Device> motor_devices = pros::Device::get_all_devices(pros::DeviceType::motor);  // All Device objects are motors
+	 *     std::vector<pros::Device> motor_devices =
+	 *         pros::Device::get_all_devices(pros::DeviceType::motor); // All Device objects are motors
 	 * }
 	 * \endcode
 	 */

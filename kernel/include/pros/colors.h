@@ -1,12 +1,12 @@
 /**
  * \file pros/colors.h
  *
- * Contains macro definitions of colors (as `uint32_t`)
+ * Contains macro and enum definitions of colors (as `uint32_t`)
  *
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License v. 2.0. If a copy of the MPL was not distributed with this
@@ -17,7 +17,6 @@
 
 /**
  * \ingroup c-colors
- * \note These functions can be used for dynamic device instantiation.
  */
 
 /**
@@ -39,7 +38,7 @@ namespace c {
 #endif
 
 /**
- * \enum color_e_t
+ * \enum color_e
  * @brief
  * Enum of possible colors
  *

@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -58,6 +58,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -70,10 +71,10 @@ namespace c {
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -83,7 +84,7 @@ int32_t motor_move(int8_t port, int32_t voltage);
  * Stops the motor using the currently configured brake mode.
  *
  * This function sets motor velocity to zero, which will cause it to act
- * according to the set brake mode. If brake mode is set to `MOTOR_BRAKE_HOLD`,
+ * according to the set brake mode. If brake mode is set to `E_MOTOR_BRAKE_HOLD`,
  * this function may behave differently than calling `motor_move_absolute(port, 0)`
  * or `motor_move_relative(port, 0)`.
  *
@@ -92,6 +93,7 @@ int32_t motor_move(int8_t port, int32_t voltage);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -102,9 +104,9 @@ int32_t motor_move(int8_t port, int32_t voltage);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move(1, 127);
- *   delay(1000);
- *   motor_brake(1);
+ *     motor_move(1, 127);
+ *     delay(1000);
+ *     motor_brake(1);
  * }
  * \endcode
  */
@@ -126,6 +128,7 @@ int32_t motor_brake(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -140,21 +143,21 @@ int32_t motor_brake(int8_t port);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
- *     // Continue running this loop as long as the motor is not within +-5 units of its goal
- *     delay(2);
- *   }
- *   motor_move_absolute(1, 100, 100); // This will not cause a movement
- *   while(!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
- *     delay(2);
- *   }
+ *     motor_move_absolute(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+ *         delay(2);
+ *     }
+ *     motor_move_absolute(1, 100, 100); // This will not cause a movement
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  *
- *   motor_tare_position(1);
- *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
- *     delay(2);
- *   }
+ *     motor_tare_position(1);
+ *     motor_move_absolute(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -179,6 +182,7 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -193,16 +197,16 @@ int32_t motor_move_absolute(int8_t port, double position, const int32_t velocity
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_relative(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
- *     // Continue running this loop as long as the motor is not within +-5 units of its goal
- *     delay(2);
- *   }
+ *     motor_move_relative(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+ *         delay(2);
+ *     }
  *
- *   motor_move_relative(1, 100, 100); // Also moves 100 units forward
- *   while (!((motor_get_position(1) < 205) && (motor_get_position(1) > 195))) {
- *     delay(2);
- *   }
+ *     motor_move_relative(1, 100, 100); // Also moves 100 units forward
+ *     while (!((motor_get_position(1) < 205) && (motor_get_position(1) > 195))) {
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -213,7 +217,7 @@ int32_t motor_move_relative(int8_t port, double position, const int32_t velocity
  *
  * This velocity corresponds to different actual speeds depending on the gearset
  * used for the motor. This results in a range of +-100 for `E_MOTOR_GEARSET_36`,
- * +-200 for `E_MOTOR_GEARSET_18`, and +-600 for `E_MOTOR_GEARSET_6`. The velocity
+ * +-200 for `E_MOTOR_GEARSET_18`, and +-600 for `E_MOTOR_GEARSET_06`. The velocity
  * is held with PID to ensure consistent speed, as opposed to setting the
  * motor's voltage.
  *
@@ -224,6 +228,7 @@ int32_t motor_move_relative(int8_t port, double position, const int32_t velocity
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -237,9 +242,9 @@ int32_t motor_move_relative(int8_t port, double position, const int32_t velocity
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_velocity(1, 100);
- *   delay(1000); // Move at 100 RPM for 1 second
- *   motor_move_velocity(1, 0);
+ *     motor_move_velocity(1, 100);
+ *     delay(1000); // Move at 100 RPM for 1 second
+ *     motor_move_velocity(1, 0);
  * }
  * \endcode
  */
@@ -258,6 +263,7 @@ int32_t motor_move_velocity(int8_t port, const int32_t velocity);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -270,9 +276,9 @@ int32_t motor_move_velocity(int8_t port, const int32_t velocity);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_voltage(1, 12000);
- *   delay(1000); // Move at max voltage for 1 second
- *   motor_move_voltage(1, 0);
+ *     motor_move_voltage(1, 12000);
+ *     delay(1000); // Move at max voltage for 1 second
+ *     motor_move_voltage(1, 0);
  * }
  * \endcode
  */
@@ -290,6 +296,7 @@ int32_t motor_move_voltage(int8_t port, const int32_t voltage);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -303,9 +310,9 @@ int32_t motor_move_voltage(int8_t port, const int32_t voltage);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_absolute(1, 100, 100);
- *   delay(100);
- *   motor_modify_profiled_velocity(1, 0); // Stop the motor early
+ *     motor_move_absolute(1, 100, 100);
+ *     delay(100);
+ *     motor_modify_profiled_velocity(1, 0); // Stop the motor early
  * }
  * \endcode
  */
@@ -321,6 +328,7 @@ int32_t motor_modify_profiled_velocity(int8_t port, const int32_t velocity);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -331,9 +339,9 @@ int32_t motor_modify_profiled_velocity(int8_t port, const int32_t velocity);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_absolute(1, 100, 100);
- *   printf("Motor Target: %f\n", motor_get_target_position(1));
- *   // Prints 100
+ *     motor_move_absolute(1, 100, 100);
+ *     printf("Motor Target: %f\n", motor_get_target_position(1));
+ *     // Prints 100
  * }
  * \endcode
  */
@@ -349,6 +357,7 @@ double motor_get_target_position(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -359,11 +368,12 @@ double motor_get_target_position(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move_velocity(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Commanded Velocity: %d\n", motor_get_target_velocity(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move_velocity(1,
+ *                             controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Commanded Velocity: %d\n", motor_get_target_velocity(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -385,6 +395,7 @@ int32_t motor_get_target_velocity(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -395,11 +406,11 @@ int32_t motor_get_target_velocity(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Actual velocity: %lf\n", motor_get_actual_velocity(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Actual velocity: %lf\n", motor_get_actual_velocity(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -413,6 +424,7 @@ double motor_get_actual_velocity(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -423,11 +435,11 @@ double motor_get_actual_velocity(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Current Draw: %d\n", motor_get_current_draw(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Current Draw: %d\n", motor_get_current_draw(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -443,6 +455,7 @@ int32_t motor_get_current_draw(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -453,11 +466,11 @@ int32_t motor_get_current_draw(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Direction: %d\n", motor_get_direction(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Direction: %d\n", motor_get_direction(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -475,6 +488,7 @@ int32_t motor_get_direction(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -485,11 +499,11 @@ int32_t motor_get_direction(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Efficiency: %f\n", motor_get_efficiency(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Efficiency: %f\n", motor_get_efficiency(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -503,6 +517,7 @@ double motor_get_efficiency(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -513,11 +528,11 @@ double motor_get_efficiency(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Current Limit Hit?: %d\n", motor_is_over_current(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Current Limit Hit?: %d\n", motor_is_over_current(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -531,6 +546,7 @@ int32_t motor_is_over_current(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -541,11 +557,11 @@ int32_t motor_is_over_current(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Temp Limit: %d\n", motor_is_over_temp(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Temp Limit: %d\n", motor_is_over_temp(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -603,20 +619,22 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1-21
  *
- * \return A bitfield containing the motor's faults.
+ * \return A bitfield containing the motor's faults, or `PROS_ERR` if the
+ * operation failed, setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Faults: %d\n", motor_get_faults(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Faults: %d\n", motor_get_faults(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -668,27 +686,29 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return A bitfield containing the motor's flags.
+ * \return A bitfield containing the motor's flags, or `PROS_ERR` if the
+ * operation failed, setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Flags: %d\n", motor_get_flags(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Flags: %d\n", motor_get_flags(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
 uint32_t motor_get_flags(int8_t port);
 
 /**
- * Gets the raw encoder count of the motor at a given timestamp.
+ * Gets the raw encoder count of the motor and its timestamp.
  *
  * \note A negative port value negates the return value.
  *
@@ -697,26 +717,27 @@ uint32_t motor_get_flags(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
- * \param[in] timestamp
- *            A pointer to a time in milliseconds for which the encoder count
- *            will be returned. If `NULL`, the timestamp at which the encoder
- *            count was read will not be supplied
+ * \param[out] timestamp
+ *            A pointer to a variable which receives the time in milliseconds at
+ *            which the encoder count was read. If `NULL`, the timestamp at which
+ *            the encoder count was read will not be supplied
  *
- * \return The raw encoder count at the given timestamp or `PROS_ERR` if the
+ * \return The raw encoder count at the reported timestamp or `PROS_ERR` if the
  * operation failed.
  *
  * \b Example
  * \code
  * void opcontrol() {
- *   uint32_t now = millis();
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Encoder Count: %d\n", motor_get_raw_position(1, &now));
- *     delay(2);
- *   }
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Encoder Count: %d\n", motor_get_raw_position(1, &now));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -732,6 +753,7 @@ int32_t motor_get_raw_position(int8_t port, uint32_t* const timestamp);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -742,11 +764,11 @@ int32_t motor_get_raw_position(int8_t port, uint32_t* const timestamp);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Position: %lf\n", motor_get_position(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Position: %lf\n", motor_get_position(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -760,6 +782,7 @@ double motor_get_position(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -770,12 +793,12 @@ double motor_get_position(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   uint32_t now = millis();
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Power: %lf\n", motor_get_power(1));
- *     delay(2);
- *   }
+ *     uint32_t now = millis();
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Power: %lf\n", motor_get_power(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -789,6 +812,7 @@ double motor_get_power(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -799,11 +823,11 @@ double motor_get_power(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Temperature: %lf\n", motor_get_temperature(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Temperature: %lf\n", motor_get_temperature(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -817,6 +841,7 @@ double motor_get_temperature(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -827,11 +852,11 @@ double motor_get_temperature(int8_t port);
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Torque: %lf\n", motor_get_torque(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Torque: %lf\n", motor_get_torque(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -845,21 +870,22 @@ double motor_get_torque(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's voltage in mV or `PROS_ERR_F` if the operation failed,
+ * \return The motor's voltage in mV or `PROS_ERR` if the operation failed,
  * setting `errno`.
  *
  * \b Example
  * \code
  * void opcontrol() {
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     printf("Motor Voltage: %d\n", motor_get_voltage(1));
- *     delay(2);
- *   }
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         printf("Motor Voltage: %d\n", motor_get_voltage(1));
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -995,7 +1021,7 @@ typedef struct motor_pid_full_s {
 	uint8_t kf;
 	/// The proportional constant
 	uint8_t kp;
-	/// The integral constants
+	/// The integral constant
 	uint8_t ki;
 	/// The derivative constant
 	uint8_t kd;
@@ -1022,7 +1048,7 @@ typedef struct motor_pid_s {
 	uint8_t kf;
 	/// The proportional constant
 	uint8_t kp;
-	/// The integral constants
+	/// The integral constant
 	uint8_t ki;
 	/// The derivative constant
 	uint8_t kd;
@@ -1042,6 +1068,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1054,21 +1081,21 @@ namespace c {
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     // Continue running this loop as long as the motor is not within +-5 units of its goal
- *     delay(2);
- *   }
- *   motor_move_absolute(1, 100, 100); // This does not cause a movement
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     delay(2);
- *   }
+ *     motor_move_absolute(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+ *         delay(2);
+ *     }
+ *     motor_move_absolute(1, 100, 100); // This does not cause a movement
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  *
- *   motor_set_zero_position(1, 80);
- *   motor_move_absolute(1, 100, 100); // Moves 20 units forward
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     delay(2);
- *   }
+ *     motor_set_zero_position(1, 80);
+ *     motor_move_absolute(1, 100, 100); // Moves 20 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -1082,6 +1109,7 @@ int32_t motor_set_zero_position(int8_t port, const double position);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1092,21 +1120,21 @@ int32_t motor_set_zero_position(int8_t port, const double position);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     // Continue running this loop as long as the motor is not within +-5 units of its goal
- *     delay(2);
- *   }
- *   motor_move_absolute(1, 100, 100); // This does not cause a movement
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     delay(2);
- *   }
+ *     motor_move_absolute(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         // Continue running this loop as long as the motor is not within +-5 units of its goal
+ *         delay(2);
+ *     }
+ *     motor_move_absolute(1, 100, 100); // This does not cause a movement
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  *
- *   motor_tare_position(1);
- *   motor_move_absolute(1, 100, 100); // Moves 100 units forward
- *   while (!((motor_get_position(1) - 100 < 105) && (motor_get_position(1) - 100 > 95))) {
- *     delay(2);
- *   }
+ *     motor_tare_position(1);
+ *     motor_move_absolute(1, 100, 100); // Moves 100 units forward
+ *     while (!((motor_get_position(1) < 105) && (motor_get_position(1) > 95))) {
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -1120,6 +1148,7 @@ int32_t motor_tare_position(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1132,8 +1161,8 @@ int32_t motor_tare_position(int8_t port);
  * \b Example
  * \code
  * void initialize() {
- *   motor_set_brake_mode(1, E_MOTOR_BRAKE_HOLD);
- *   printf("Brake Mode: %d\n", motor_get_brake_mode(1));
+ *     motor_set_brake_mode(1, E_MOTOR_BRAKE_HOLD);
+ *     printf("Brake Mode: %d\n", motor_get_brake_mode(1));
  * }
  * \endcode
  */
@@ -1147,6 +1176,7 @@ int32_t motor_set_brake_mode(int8_t port, const motor_brake_mode_e_t mode);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1159,12 +1189,12 @@ int32_t motor_set_brake_mode(int8_t port, const motor_brake_mode_e_t mode);
  * \b Example
  * \code
  * void opcontrol() {
- *   motor_set_current_limit(1, 1000);
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     // The motor will reduce its output at 1000 mA instead of the default 2500 mA
- *     delay(2);
- *   }
+ *     motor_set_current_limit(1, 1000);
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         // The motor will reduce its output at 1000 mA instead of the default 2500 mA
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -1178,6 +1208,7 @@ int32_t motor_set_current_limit(int8_t port, const int32_t limit);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1190,8 +1221,8 @@ int32_t motor_set_current_limit(int8_t port, const int32_t limit);
  * \b Example
  * \code
  * void initialize() {
- *   motor_set_encoder_units(1, E_MOTOR_ENCODER_DEGREES);
- *   printf("Encoder Units: %d\n", motor_get_encoder_units(1));
+ *     motor_set_encoder_units(1, E_MOTOR_ENCODER_DEGREES);
+ *     printf("Encoder Units: %d\n", motor_get_encoder_units(1));
  * }
  * \endcode
  */
@@ -1205,6 +1236,7 @@ int32_t motor_set_encoder_units(int8_t port, const motor_encoder_units_e_t units
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1217,26 +1249,27 @@ int32_t motor_set_encoder_units(int8_t port, const motor_encoder_units_e_t units
  * \b Example
  * \code
  * void initialize() {
- *   motor_set_gearing(1, E_MOTOR_GEARSET_06);
- *   printf("Brake Mode: %d\n", motor_get_gearing(1));
+ *     motor_set_gearing(1, E_MOTOR_GEARSET_06);
+ *     printf("Gearset: %d\n", motor_get_gearing(1));
  * }
  * \endcode
  */
 int32_t motor_set_gearing(int8_t port, const motor_gearset_e_t gearset);
 
 /**
- * Sets the voltage limit for the motor in Volts.
+ * Sets the voltage limit for the motor in millivolts.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  * \param limit
- *        The new voltage limit in Volts
+ *        The new voltage limit in millivolts
  *
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
@@ -1244,12 +1277,12 @@ int32_t motor_set_gearing(int8_t port, const motor_gearset_e_t gearset);
  * \b Example
  * \code
  * void autonomous() {
- *   motor_set_voltage_limit(1, 10000);
- *   while (true) {
- *     motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
- *     // The motor will not output more than 10 V
- *     delay(2);
- *   }
+ *     motor_set_voltage_limit(1, 10000);
+ *     while (true) {
+ *         motor_move(1, controller_get_analog(E_CONTROLLER_MASTER, E_CONTROLLER_ANALOG_LEFT_Y));
+ *         // The motor will not output more than 10 V
+ *         delay(2);
+ *     }
  * }
  * \endcode
  */
@@ -1263,6 +1296,7 @@ int32_t motor_set_voltage_limit(int8_t port, const int32_t limit);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1273,8 +1307,8 @@ int32_t motor_set_voltage_limit(int8_t port, const int32_t limit);
  * \b Example
  * \code
  * void initialize() {
- *   motor_set_brake_mode(1, E_MOTOR_BRAKE_HOLD);
- *   printf("Brake Mode: %d\n", motor_get_brake_mode(1));
+ *     motor_set_brake_mode(1, E_MOTOR_BRAKE_HOLD);
+ *     printf("Brake Mode: %d\n", motor_get_brake_mode(1));
  * }
  * \endcode
  */
@@ -1290,6 +1324,7 @@ motor_brake_mode_e_t motor_get_brake_mode(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1300,8 +1335,8 @@ motor_brake_mode_e_t motor_get_brake_mode(int8_t port);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Motor Current Limit: %d\n", motor_get_current_limit(1));
- *   // Prints "Motor Current Limit: 2500"
+ *     printf("Motor Current Limit: %d\n", motor_get_current_limit(1));
+ *     // Prints "Motor Current Limit: 2500"
  * }
  * \endcode
  */
@@ -1315,6 +1350,7 @@ int32_t motor_get_current_limit(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1332,18 +1368,19 @@ motor_encoder_units_e_t motor_get_encoder_units(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
  * \return One of `motor_gearset_e_t` according to what is set for the motor,
- * or `E_GEARSET_INVALID` if the operation failed.
+ * or `E_MOTOR_GEARSET_INVALID` if the operation failed.
  *
  * \b Example
  * \code
  * void initialize() {
- *   printf("Motor Encoder Units: %d\n", motor_get_encoder_units(1));
- *   // Prints E_MOTOR_ENCODER_DEGREES by default
+ *     printf("Motor Gearset: %d\n", motor_get_gearing(1));
+ *     // Prints the gearset of the motor
  * }
  * \endcode
  */
@@ -1360,18 +1397,19 @@ motor_gearset_e_t motor_get_gearing(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
  *
- * \return The motor's voltage limit in V or `PROS_ERR` if the operation failed,
+ * \return The motor's voltage limit in mV or `PROS_ERR` if the operation failed,
  * setting `errno`.
  *
  * \b Example
  * \code
  * void initialize() {
- *   printf("Motor Voltage Limit: %d\n", motor_get_voltage_limit(1));
- *   // Prints 0 by default, indicating no limit
+ *     printf("Motor Voltage Limit: %d\n", motor_get_voltage_limit(1));
+ *     // Prints 0 by default, indicating no limit
  * }
  * \endcode
  */
@@ -1385,6 +1423,7 @@ int32_t motor_get_voltage_limit(int8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a motor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 port number from 1 to 21, or from -21 to -1 for reversed motors
@@ -1395,8 +1434,8 @@ int32_t motor_get_voltage_limit(int8_t port);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Motor Type: %d\n", motor_get_type(1));
- *   // Prints the type of the motor
+ *     printf("Motor Type: %d\n", motor_get_type(1));
+ *     // Prints the type of the motor
  * }
  * \endcode
  */

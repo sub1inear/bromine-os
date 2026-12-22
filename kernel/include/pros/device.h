@@ -8,7 +8,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -65,6 +65,8 @@ typedef enum v5_device_e {
 /**
  * Gets the type of device on given port.
  *
+ * \param port The V5 port number from 1-21
+ *
  * \return The device type as an enum.
  *
  * \b Example
@@ -72,11 +74,11 @@ typedef enum v5_device_e {
  * #define DEVICE_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     v5_device_e_t pt = get_plugged_type(DEVICE_PORT);
- *     printf("device plugged type: {plugged type: %d}\n", pt);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         v5_device_e_t pt = get_plugged_type(DEVICE_PORT);
+ *         printf("device plugged type: {plugged type: %d}\n", pt);
+ *         delay(20);
+ *     }
  * }
  * \endcode
 */

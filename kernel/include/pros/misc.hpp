@@ -8,7 +8,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  * All rights reserved.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -60,11 +60,11 @@ class Controller {
 	 *
 	 * \b Example
 	 * \code
-	 * void status_display_controller(){
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   if(!master.is_connected()) {
-	 *     pros::lcd::print(0, "Main controller is not connected!");
-	 *   }
+	 * void status_display_controller() {
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     if (!master.is_connected()) {
+	 *         pros::lcd::print(0, "Main controller is not connected!");
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -90,11 +90,11 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     pros::c::motor_move(1, master.get_analog(E_CONTROLLER_ANALOG_LEFT_Y));
-	 *     delay(2);
-	 *   }
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         pros::c::motor_move(1, master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -114,8 +114,8 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   printf("Battery Capacity: %d\n", master.get_battery_capacity());
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     printf("Battery Capacity: %d\n", master.get_battery_capacity());
 	 * }
 	 * \endcode
 	 */
@@ -135,8 +135,8 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void initialize() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   printf("Battery Level: %d\n", master.get_battery_level());
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     printf("Battery Level: %d\n", master.get_battery_level());
 	 * }
 	 * \endcode
 	 */
@@ -162,16 +162,15 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *       pros::c::motor_move(1, 100);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *             pros::c::motor_move(1, 100);
+	 *         } else {
+	 *             pros::c::motor_move(1, 0);
+	 *         }
+	 *         pros::delay(2);
 	 *     }
-	 *     else {
-	 *       pros::c::motor_move(1, 0);
-	 *     }
-	 *     delay(2);
-	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -191,6 +190,7 @@ class Controller {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
+	 * - `EINVAL`: The button is not a valid digital channel.
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
 	 *
@@ -204,14 +204,14 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *       // Toggle pneumatics or other similar actions
-	 *     }
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *             // Toggle pneumatics or other similar actions
+	 *         }
 	 *
-	 *     delay(2);
-	 *   }
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -231,6 +231,7 @@ class Controller {
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
+	 * - `EINVAL`: The button is not a valid digital channel.
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
 	 *
@@ -244,14 +245,14 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A)) {
-	 *       // Toggle pneumatics or other similar actions
-	 *     }
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (master.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_A)) {
+	 *             // Toggle pneumatics or other similar actions
+	 *         }
 	 *
-	 *     delay(2);
-	 *   }
+	 *         pros::delay(2);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -279,6 +280,7 @@ class Controller {
 	 *
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
+	 * - `EAGAIN`: Could not send the text to the controller.
 	 *
 	 * \param line
 	 *        The line number at which the text will be displayed [0-2]
@@ -295,16 +297,16 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   int count = 0;
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (!(count % 25)) {
-	 *       // Only print every 50ms, the controller text update rate is slow
-	 *       master.print(0, 0, "Counter: %d", count);
+	 *     int count = 0;
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (!(count % 25)) {
+	 *             // Only print every 50ms, the controller text update rate is slow
+	 *             master.print(0, 0, "Counter: %d", count);
+	 *         }
+	 *         count++;
+	 *         pros::delay(2);
 	 *     }
-	 *     count++;
-	 *     delay(2);
-	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -324,6 +326,7 @@ class Controller {
 	 *
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
+	 * - `EAGAIN`: Could not send the text to the controller.
 	 *
 	 * \param line
 	 *        The line number at which the text will be displayed [0-2]
@@ -338,16 +341,16 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   int count = 0;
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (!(count % 25)) {
-	 *       // Only print every 50ms, the controller text update rate is slow
-	 *       master.set_text(0, 0, "Example text");
+	 *     int count = 0;
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (!(count % 25)) {
+	 *             // Only print every 50ms, the controller text update rate is slow
+	 *             master.set_text(0, 0, "Example text");
+	 *         }
+	 *         count++;
+	 *         pros::delay(2);
 	 *     }
-	 *     count++;
-	 *     delay(2);
-	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -365,6 +368,7 @@ class Controller {
 	 *
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
+	 * - `EAGAIN`: Could not send the text to the controller.
 	 *
 	 * \param line
 	 *        The line number to clear [0-2]
@@ -375,10 +379,10 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   master.set_text(0, 0, "Example");
-	 *   delay(100);
-	 *   master.clear_line(0);
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     master.set_text(0, 0, "Example");
+	 *     pros::delay(100);
+	 *     master.clear_line(0);
 	 * }
 	 * \endcode
 	 */
@@ -395,6 +399,7 @@ class Controller {
 	 *
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
+	 * - `EAGAIN`: Could not send the text to the controller.
 	 *
 	 * \param rumble_pattern
 	 *        A string consisting of the characters `'.'`, `'-'`, and `' '`, where dots
@@ -407,16 +412,16 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   int count = 0;
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   while (true) {
-	 *     if (!(count % 25)) {
-	 *       // Only send every 50ms, the controller update rate is slow
-	 *       master.rumble(". - . -");
+	 *     int count = 0;
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     while (true) {
+	 *         if (!(count % 25)) {
+	 *             // Only send every 50ms, the controller update rate is slow
+	 *             master.rumble(". - . -");
+	 *         }
+	 *         count++;
+	 *         pros::delay(2);
 	 *     }
-	 *     count++;
-	 *     delay(2);
-	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -426,14 +431,14 @@ class Controller {
 	 * Clears all of the lines on the controller screen.
 	 *
 	 * \note Controller text setting is currently in beta, so continuous, fast
-	 * updates will not work well. On vexOS version 1.0.0 this function will
-	 * block for 110ms.
+	 * updates will not work well.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `EACCES`: Another resource is currently trying to access the controller
 	 *   port.
+	 * - `EAGAIN`: Could not send the text to the controller.
 	 *
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
@@ -441,10 +446,10 @@ class Controller {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   pros::Controller master(pros::E_CONTROLLER_MASTER);
-	 *   master.set_text(0, 0, "Example");
-	 *   delay(100);
-	 *   master.clear();
+	 *     pros::Controller master(pros::E_CONTROLLER_MASTER);
+	 *     master.set_text(0, 0, "Example");
+	 *     pros::delay(100);
+	 *     master.clear();
 	 * }
 	 * \endcode
 	 */
@@ -474,7 +479,7 @@ namespace battery {
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery Level: %.2f\n", pros::battery::get_capacity());
+ *     printf("Battery Level: %.2f\n", pros::battery::get_capacity());
  * }
  * \endcode
  */
@@ -493,7 +498,7 @@ double get_capacity(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery Current: %d\n", pros::battery::get_current());
+ *     printf("Battery Current: %d\n", pros::battery::get_current());
  * }
  * \endcode
  */
@@ -512,7 +517,7 @@ int32_t get_current(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery's Temperature: %.2f\n", pros::battery::get_temperature());
+ *     printf("Battery's Temperature: %.2f\n", pros::battery::get_temperature());
  * }
  * \endcode
  */
@@ -531,7 +536,7 @@ double get_temperature(void);
  * \b Example
  * \code
  * void initialize() {
- *   printf("Battery's Voltage: %d\n", pros::battery::get_voltage());
+ *     printf("Battery's Voltage: %d\n", pros::battery::get_voltage());
  * }
  * \endcode
  */
@@ -544,20 +549,23 @@ namespace competition {
  * Get the current status of the competition control.
  *
  * \return The competition control status as a mask of bits with
- * `COMPETITION_{ENABLED,AUTONOMOUS,CONNECTED}`.
+ * `COMPETITION_{DISABLED,AUTONOMOUS,CONNECTED,SYSTEM}`.
  *
  * \b Example
  * \code
- * void status_display_task(){
- *   if(!pros::competition::is_connected()) {
- *     pros::lcd::print(0, "V5 Brain is not connected!");
- *   }
- *   if(pros::competition::is_autonomous()) {
- *     pros::lcd::print(0, "V5 Brain is in autonomous mode!");
- *   }
- *   if(pros::competition::is_disabled()) {
- *     pros::lcd::print(0, "V5 Brain is disabled!");
- *   }
+ * void status_display_task() {
+ *     if (pros::competition::get_status() & COMPETITION_SYSTEM) {
+ *         pros::lcd::print(0, "V5 Brain is connected to a field controller!");
+ *     }
+ *     if (!pros::competition::is_connected()) {
+ *         pros::lcd::print(0, "V5 Brain is not connected!");
+ *     }
+ *     if (pros::competition::is_autonomous()) {
+ *         pros::lcd::print(0, "V5 Brain is in autonomous mode!");
+ *     }
+ *     if (pros::competition::is_disabled()) {
+ *         pros::lcd::print(0, "V5 Brain is disabled!");
+ *     }
  * }
  * \endcode
  */
@@ -578,7 +586,7 @@ namespace usd {
  * \b Example
  * \code
  * void opcontrol() {
- *   printf("%i", pros::usd::is_installed());
+ *     printf("%i", pros::usd::is_installed());
  * }
  * \endcode
  */
@@ -596,11 +604,12 @@ std::int32_t is_installed(void);
  * - `ENOENT`: Cannot find the path or file.
  * - `EINVAL`: The path name format is invalid.
  * - `EACCES`: Access denied or directory full.
- * - `EEXIST`: Access denied.
+ * - `EEXIST`: File already exists.
  * - `EROFS`: SD card is write protected.
  * - `ENXIO`: Drive number is invalid or not a FAT32 drive.
  * - `ENOBUFS`: Drive has no work area.
  * - `ENFILE`: Too many open files.
+ * - `ETIMEDOUT`: Timed out while accessing the drive.
  *
  * \note Use a path of `"/"` to list the files in the main directory NOT `"/usd/"`.
  * DO NOT PREPEND YOUR PATHS WITH `"/usd/"`.
@@ -610,15 +619,16 @@ std::int32_t is_installed(void);
  * \b Example
  * \code
  * void opcontrol() {
- *   char* test = (char*) malloc(128);
- *   pros::usd::list_files("/", test, 128);
- *   pros::delay(200);
- *   printf("%s\n", test); // Prints the file names in the root directory separated by newlines
- *   pros::delay(100);
- *   pros::usd::list_files("/test", test, 128);
- *   pros::delay(200);
- *   printf("%s\n", test); // Prints the names of files in the folder named test separated by newlines
- *   pros::delay(100);
+ *     char *test = (char *)malloc(128);
+ *     pros::usd::list_files("/", test, 128);
+ *     pros::delay(200);
+ *     printf("%s\n", test); // Prints the file names in the root directory separated by newlines
+ *     pros::delay(100);
+ *     pros::usd::list_files("/test", test, 128);
+ *     pros::delay(200);
+ *     printf("%s\n",
+ *            test); // Prints the names of files in the folder named test separated by newlines
+ *     pros::delay(100);
  * }
  * \endcode
  */

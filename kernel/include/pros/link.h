@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -79,7 +79,6 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
  *        The port of the radio for the intended link.
@@ -99,7 +98,7 @@ namespace c {
  * #define LINK_ID "ROBOT1"
  *
  * void initialize() {
- *   link_init(LINK_TRANSMITTER_PORT, LINK_ID, E_LINK_TRANSMITTER);
+ *     link_init(LINK_TRANSMITTER_PORT, LINK_ID, E_LINK_TRANSMITTER);
  * }
  * \endcode
  */
@@ -116,7 +115,6 @@ uint32_t link_init(uint8_t port, const char* link_id, link_type_e_t type);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
  *
  * \param port
  *        The port of the radio for the intended link.
@@ -136,8 +134,7 @@ uint32_t link_init(uint8_t port, const char* link_id, link_type_e_t type);
  * #define LINK_ID "ROBOT1"
  *
  * void initialize() {
- *   link_init(LINK_PORT, LINK_ID, E_LINK_TRANSMITTER);
- *   link_init_override(LINK_PORT, LINK_ID, E_LINK_TRANSMITTER);
+ *     link_init_override(LINK_PORT, LINK_ID, E_LINK_TRANSMITTER);
  * }
  * \endcode
  */
@@ -151,7 +148,7 @@ uint32_t link_init_override(uint8_t port, const char* link_id, link_type_e_t typ
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
  *
  * \param port
  *        The port of the radio for the intended link.
@@ -163,12 +160,12 @@ uint32_t link_init_override(uint8_t port, const char* link_id, link_type_e_t typ
  * #define LINK_TRANSMITTER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     if (link_connected(LINK_TRANSMITTER_PORT)) {
- *       screen_print(TEXT_MEDIUM, 1, "Link connected!");
+ *     while (true) {
+ *         if (link_connected(LINK_TRANSMITTER_PORT)) {
+ *             screen_print(TEXT_MEDIUM, 1, "Link connected!");
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -182,7 +179,7 @@ bool link_connected(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
  *
  * \param port
  *        The port of the radio for the intended link.
@@ -195,11 +192,11 @@ bool link_connected(uint8_t port);
  * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     uint32_t receiveable_size = link_raw_receivable_size(LINK_RECEIVER_PORT);
- *     screen_print(TEXT_MEDIUM, 1, "link_raw_receiveable_size: %d", receiveable_size);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         uint32_t receivable_size = link_raw_receivable_size(LINK_RECEIVER_PORT);
+ *         screen_print(TEXT_MEDIUM, 1, "link_raw_receivable_size: %lu", receivable_size);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -213,23 +210,24 @@ uint32_t link_raw_receivable_size(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
  *
  * \param port
  *        The port of the radio for the intended link.
  *
  * \return `PROS_ERR` if port is not a link/radio,
+ * else the bytes available to be transmitted by the user.
  *
  * \b Example
  * \code
  * #define LINK_TRANSMITTER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     uint32_t transmittable_size = link_raw_transmittable_size(LINK_TRANSMITTER_PORT);
- *     screen_print(TEXT_MEDIUM, 1, "link_raw_transmittable_size: %d", transmittable_size);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         uint32_t transmittable_size = link_raw_transmittable_size(LINK_TRANSMITTER_PORT);
+ *         screen_print(TEXT_MEDIUM, 1, "link_raw_transmittable_size: %lu", transmittable_size);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -243,7 +241,8 @@ uint32_t link_raw_transmittable_size(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
+ * - `ENXIO`: No link is connected via the radio.
  * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
  *   there is no room in the FIFO buffer (queue) to transmit the data.
  * - `EINVAL`: The data given is `NULL`.
@@ -253,7 +252,7 @@ uint32_t link_raw_transmittable_size(uint8_t port);
  * \param data
  *        Buffer with data to send
  * \param data_size
- *        Bytes of data to be read to the destination buffer
+ *        Bytes of data to send
  *
  * \return `PROS_ERR` if port is not a link, and the successfully transmitted
  * data size if it succeeded.
@@ -263,11 +262,11 @@ uint32_t link_raw_transmittable_size(uint8_t port);
  * #define LINK_TRANSMITTER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     char* data = "Hello!";
- *     link_transmit_raw(LINK_TRANSMITTER_PORT, (void*)data, sizeof(*data) * sizeof(data));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         char data[] = "Hello!";
+ *         link_transmit_raw(LINK_TRANSMITTER_PORT, (void *)data, sizeof(data));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -281,9 +280,10 @@ uint32_t link_transmit_raw(uint8_t port, void* data, uint16_t data_size);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
- * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
- *   FIFO buffer or destination buffer.
+ * - `EADDRINUSE`: The port is not configured as a link.
+ * - `ENXIO`: No link is connected via the radio.
+ * - `EINVAL`: The destination given is `NULL`.
+ * - `EBUSY`: Fewer than `data_size` bytes are available to be read.
  *
  * \param port
  *        The port of the radio for the intended link.
@@ -300,12 +300,12 @@ uint32_t link_transmit_raw(uint8_t port, void* data, uint16_t data_size);
  * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     char* result;
- *     char* expected = "Hello!";
- *     link_receive_raw(LINK_RECEIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         char expected[] = "Hello!";
+ *         char result[sizeof(expected)];
+ *         link_receive_raw(LINK_RECEIVER_PORT, (void *)result, sizeof(result));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -319,7 +319,8 @@ uint32_t link_receive_raw(uint8_t port, void* dest, uint16_t data_size);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
+ * - `ENXIO`: No link is connected via the radio.
  * - `EBUSY`: The transmitter buffer is still busy with a previous transmission, and
  *   there is no room in the FIFO buffer (queue) to transmit the data.
  * - `EINVAL`: The data given is `NULL`.
@@ -329,21 +330,21 @@ uint32_t link_receive_raw(uint8_t port, void* dest, uint16_t data_size);
  * \param data
  *        Buffer with data to send
  * \param data_size
- *        Bytes of data to be read to the destination buffer
+ *        Bytes of data to send
  *
  * \return `PROS_ERR` if port is not a link, and the successfully transmitted
- * data size if it succeeded.
+ * data size, including the 4 bytes of protocol, if it succeeded.
  *
  * \b Example
  * \code
  * #define LINK_TRANSMITTER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     char* data = "Hello!";
- *     link_transmit(LINK_TRANSMITTER_PORT, (void*)data, sizeof(*data) * sizeof(data));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         char data[] = "Hello!";
+ *         link_transmit(LINK_TRANSMITTER_PORT, (void *)data, sizeof(data));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -357,9 +358,11 @@ uint32_t link_transmit(uint8_t port, void* data, uint16_t data_size);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
- * - `EINVAL`: The destination given is `NULL`, or the size given is larger than the
- *   FIFO buffer or destination buffer.
+ * - `EADDRINUSE`: The port is not configured as a link.
+ * - `ENXIO`: No link is connected via the radio.
+ * - `EINVAL`: The destination given is `NULL`.
+ * - `EBUSY`: Fewer than `data_size` bytes, plus the 4 bytes of protocol, are
+ *   available to be read.
  * - `EBADMSG`: Protocol error related to start byte, data size, or checksum.
  *
  * \param port
@@ -370,51 +373,51 @@ uint32_t link_transmit(uint8_t port, void* data, uint16_t data_size);
  *        Bytes of data to be read to the destination buffer
  *
  * \return `PROS_ERR` if port is not a link or protocol error, and the successfully
- * transmitted data size if it succeeded.
+ * received data size if it succeeded.
  *
  * \b Example
  * \code
  * #define LINK_RECEIVER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     char* result;
- *     char* expected = "Hello!";
- *     link_receive(LINK_RECEIVER_PORT, (void*)result, sizeof(*expected) * sizeof(expected));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         char expected[] = "Hello!";
+ *         char result[sizeof(expected)];
+ *         link_receive(LINK_RECEIVER_PORT, (void *)result, sizeof(result));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
 uint32_t link_receive(uint8_t port, void* dest, uint16_t data_size);
 
 /**
- * Clear the receive buffer of the link, and discarding the data.
+ * Clear the receive buffer of the link, discarding the data.
  *
  * This function uses the following values of `errno` when an error state is
  * reached:
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a radio.
- * - `ENXIO`: The sensor is still calibrating, or no link is connected via the radio.
+ * - `EADDRINUSE`: The port is not configured as a link.
  *
  * \param port
  *        The port of the radio for the intended link.
  *
- * \return `PROS_ERR` if port is not a link, and the successfully received
- * data size if it succeeded.
+ * \return `PROS_ERR` if port is not a link, and the number of bytes cleared
+ * if it succeeded.
  *
  * \b Example
  * \code
  * #define LINK_TRANSMITTER_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     char* data = "Hello!";
- *     link_transmit(LINK_TRANSMITTER_PORT, (void*)data, sizeof(*data) * sizeof(data));
- *     link_clear_receive_buf(LINK_TRANSMITTER_PORT);
- *     delay(20);
- *   }
+ *     while (true) {
+ *         char data[] = "Hello!";
+ *         link_transmit(LINK_TRANSMITTER_PORT, (void *)data, sizeof(data));
+ *         link_clear_receive_buf(LINK_TRANSMITTER_PORT);
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */

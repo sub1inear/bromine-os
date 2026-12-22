@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -44,13 +44,6 @@ class Gps : public Device {
 	/**
 	 * Creates a GPS object for the given port.
 	 *
-	 * This function uses the following values of `errno` when an error state is
-	 * reached:
-	 *
-	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
-	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
-	 *
 	 * \param port
 	 *        The V5 port number from 1-21
 	 *
@@ -71,7 +64,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
@@ -100,7 +93,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
@@ -126,7 +119,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param port
 	 *        The V5 port number from 1-21
@@ -161,18 +154,18 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \param x_offset
-	 *        Cartesian 4-Quadrant X offset from center of turning (meters)
-	 * \param y_offset
-	 *        Cartesian 4-Quadrant Y offset from center of turning (meters)
 	 * \param x_initial
 	 *        Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
 	 * \param y_initial
 	 *        Initial 4-Quadrant Y Position, with (0,0) being at the center of the field (meters)
 	 * \param heading_initial
 	 *        Heading with 0 being north on the field, in degrees [0,360) going clockwise
+	 * \param x_offset
+	 *        Cartesian 4-Quadrant X offset from center of turning (meters)
+	 * \param y_offset
+	 *        Cartesian 4-Quadrant Y offset from center of turning (meters)
 	 * \return `1` if the operation was successful or `PROS_ERR` if the operation
 	 * failed, setting `errno`.
 	 *
@@ -181,12 +174,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT, 1.1, 1.2, 180, .4, .4);
-	 *   // this is equivalent to the above line
-	 *   gps.initialize_full(1.1, 1.2, 180, .4, .4);
-	 *   while (true) {
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT, 1.1, 1.2, 180, .4, .4);
+	 *     // this is equivalent to the above line
+	 *     gps.initialize_full(1.1, 1.2, 180, .4, .4);
+	 *     while (true) {
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -201,7 +194,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param x_offset
 	 *        Cartesian 4-Quadrant X offset from center of turning (meters)
@@ -215,12 +208,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT, 1.1, 1.2, 180, .4, .4);
-	 *   // this is equivalent to the above line
-	 *   gps.set_offset(.4, .4);
-	 *   while (true) {
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT, .4, .4);
+	 *     // this is equivalent to the above line
+	 *     gps.set_offset(.4, .4);
+	 *     while (true) {
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -234,7 +227,8 @@ class Gps : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Gps> gps_all = pros::Gps::get_all_devices();  // All GPS sensors that are connected
+	 *     std::vector<pros::Gps> gps_all =
+	 *         pros::Gps::get_all_devices(); // All GPS sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -248,7 +242,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A struct (`gps_position_s_t`) containing the X and Y values. If the
 	 * operation failed, all the structure's members are filled with `PROS_ERR_F` and
@@ -259,13 +253,13 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   gps_position_s_t pos;
-	 *   Gps gps(GPS_PORT);
-	 *   while (true) {
-	 *     pos = gps.get_offset();
-	 *     pros::screen::print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
-	 *     delay(20);
-	 *   }
+	 *     pros::gps_position_s_t pos;
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         pos = gps.get_offset();
+	 *         pros::screen::print(TEXT_MEDIUM, 1, "X Offset: %f, Y Offset: %f", pos.x, pos.y);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -279,7 +273,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param x_initial
 	 *        Initial 4-Quadrant X Position, with (0,0) being at the center of the field (meters)
@@ -295,13 +289,13 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   gps.set_position(1.3, 1.4, 180);
-	 *   while (true) {
-	 *     printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x,
-	 *            gps.get_position().y, gps.get_heading());
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     gps.set_position(1.3, 1.4, 180);
+	 *     while (true) {
+	 *         printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x, gps.get_position().y,
+	 *                gps.get_heading());
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -315,7 +309,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param rate
 	 *        Data rate in milliseconds (Minimum: 5 ms)
@@ -327,13 +321,13 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   gps.set_data_rate(10);
-	 *   while (true) {
-	 *     printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x,
-	 *            gps.get_position().y, gps.get_heading());
-	 *     delay(10);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     gps.set_data_rate(10);
+	 *     while (true) {
+	 *         printf("X: %f, Y: %f, Heading: %f\n", gps.get_position().x, gps.get_position().y,
+	 *                gps.get_heading());
+	 *         pros::delay(10);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -347,7 +341,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return Possible RMS (Root Mean Squared) error in meters for GPS position.
 	 * If the operation failed, returns `PROS_ERR_F` and `errno` is set.
@@ -357,10 +351,10 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   double error = gps.get_error();
-	 *   printf("Error: %f\n", error);
-	 *   pros::delay(20);
+	 *     pros::Gps gps(GPS_PORT);
+	 *     double error = gps.get_error();
+	 *     printf("Error: %f\n", error);
+	 *     pros::delay(20);
 	 * }
 	 * \endcode
 	 */
@@ -374,7 +368,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A struct (`gps_status_s_t`) containing values mentioned above.
 	 * If the operation failed, all the structure's members are filled with
@@ -385,14 +379,14 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   gps_status_s_t status;
-	 *   while (true) {
-	 *     status = gps.get_position_and_orientation();
-	 *     printf("X: %f, Y: %f, Roll: %f, Pitch: %f, Yaw: %f\n",
-	 *            status.x, status.y, status.roll, status.pitch, status.yaw);
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     pros::gps_status_s_t status;
+	 *     while (true) {
+	 *         status = gps.get_position_and_orientation();
+	 *         printf("X: %f, Y: %f, Roll: %f, Pitch: %f, Yaw: %f\n", status.x, status.y, status.roll,
+	 *                status.pitch, status.yaw);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -406,7 +400,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A struct (`gps_position_s_t`) containing values mentioned above.
 	 * If the operation failed, all the structure's members are filled with
@@ -417,27 +411,27 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   gps_position_s_t position;
-	 *   while (true) {
-	 *     position = gps.get_position();
-	 *     printf("X: %f, Y: %f\n", position.x, position.y);
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     pros::gps_position_s_t position;
+	 *     while (true) {
+	 *         position = gps.get_position();
+	 *         printf("X: %f, Y: %f\n", position.x, position.y);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	virtual pros::gps_position_s_t get_position() const;
 
 	/**
-	 * Gets the X position in meters of the robot relative to the starting position.
+	 * Gets the X position in meters of the robot on the field.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The X position in meters. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -447,26 +441,26 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double pos_x = gps.get_position_x();
-	 *     printf("X: %f\n", pos_x);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double pos_x = gps.get_position_x();
+	 *         printf("X: %f\n", pos_x);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	virtual double get_position_x() const;
 
 	/**
-	 * Gets the Y position in meters of the robot relative to the starting position.
+	 * Gets the Y position in meters of the robot on the field.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The Y position in meters. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -476,12 +470,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double pos_y = gps.get_position_y();
-	 *     printf("Y: %f\n", pos_y);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double pos_y = gps.get_position_y();
+	 *         printf("Y: %f\n", pos_y);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -495,7 +489,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return A struct (`gps_orientation_s_t`) containing values mentioned above.
 	 * If the operation failed, all the structure's members are filled with
@@ -506,14 +500,14 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   gps_orientation_s_t orientation;
-	 *   while (true) {
-	 *     orientation = gps.get_orientation();
-	 *     printf("pitch: %f, roll: %f, yaw: %f\n", orientation.pitch,
-	 *            orientation.roll, orientation.yaw);
-	 *     delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     pros::gps_orientation_s_t orientation;
+	 *     while (true) {
+	 *         orientation = gps.get_orientation();
+	 *         printf("pitch: %f, roll: %f, yaw: %f\n", orientation.pitch, orientation.roll,
+	 *                orientation.yaw);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -527,7 +521,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The pitch in [0,360) degree values. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -537,12 +531,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double pitch = gps.get_pitch();
-	 *     printf("pitch: %f\n", pitch);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double pitch = gps.get_pitch();
+	 *         printf("pitch: %f\n", pitch);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -556,7 +550,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The roll in [0,360) degree values. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -566,12 +560,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double roll = gps.get_roll();
-	 *     printf("roll: %f\n", roll);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double roll = gps.get_roll();
+	 *         printf("roll: %f\n", roll);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -585,7 +579,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The yaw in [0,360) degree values. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -595,12 +589,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double yaw = gps.get_yaw();
-	 *     printf("yaw: %f\n", yaw);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double yaw = gps.get_yaw();
+	 *         printf("yaw: %f\n", yaw);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -614,7 +608,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The heading in [0,360) degree values. If the operation failed,
 	 * returns `PROS_ERR_F` and `errno` is set.
@@ -624,12 +618,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double heading = gps.get_heading();
-	 *     printf("Heading: %f\n", heading);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double heading = gps.get_heading();
+	 *         printf("Heading: %f\n", heading);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -643,9 +637,9 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return The heading in [`DOUBLE_MIN`, `DOUBLE_MAX`] values. If the operation
+	 * \return The heading in [`-DBL_MAX`, `DBL_MAX`] values. If the operation
 	 * fails, returns `PROS_ERR_F` and `errno` is set.
 	 *
 	 * \b Example
@@ -653,28 +647,29 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double heading = gps.get_heading_raw();
-	 *     printf("Heading: %f\n", heading);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double heading = gps.get_heading_raw();
+	 *         printf("Heading: %f\n", heading);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
 	virtual double get_heading_raw() const;
 
 	/**
-	 * Get the GPS's raw gyroscope value in z-axis.
+	 * Get the GPS's raw gyroscope values.
 	 *
 	 * This function uses the following values of `errno` when an error state is
 	 * reached:
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return The raw gyroscope value in z-axis. If the operation fails, returns
+	 * \return A struct (`gps_gyro_s_t`) containing the raw gyroscope values. If
+	 * the operation failed, all the structure's members are filled with
 	 * `PROS_ERR_F` and `errno` is set.
 	 *
 	 * \b Example
@@ -682,12 +677,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     pros::gps_gyro_s_t gyro = gps.get_gyro_rate();
-	 *     printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         pros::gps_gyro_s_t gyro = gps.get_gyro_rate();
+	 *         printf("Gyro: %f %f %f\n", gyro.x, gyro.y, gyro.z);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -701,7 +696,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw gyroscope value in x-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -711,12 +706,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double gyro_x = gps.get_gyro_rate_x();
-	 *     printf("gyro_x: %f\n", gyro_x);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double gyro_x = gps.get_gyro_rate_x();
+	 *         printf("gyro_x: %f\n", gyro_x);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -730,7 +725,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw gyroscope value in y-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -740,12 +735,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double gyro_y = gps.get_gyro_rate_y();
-	 *     printf("gyro_y: %f\n", gyro_y);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double gyro_y = gps.get_gyro_rate_y();
+	 *         printf("gyro_y: %f\n", gyro_y);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -759,7 +754,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw gyroscope value in z-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -769,12 +764,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double gyro_z = gps.get_gyro_rate_z();
-	 *     printf("gyro_z: %f\n", gyro_z);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double gyro_z = gps.get_gyro_rate_z();
+	 *         printf("gyro_z: %f\n", gyro_z);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -788,7 +783,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw accelerometer values. If the operation failed, all the
 	 * structure's members are filled with `PROS_ERR_F` and `errno` is set.
@@ -803,7 +798,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw accelerometer value in x-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -813,12 +808,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double accel_x = gps.get_accel_x();
-	 *     printf("accel_x: %f\n", accel_x);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double accel_x = gps.get_accel_x();
+	 *         printf("accel_x: %f\n", accel_x);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -832,7 +827,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw accelerometer value in y-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -842,12 +837,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double accel_y = gps.get_accel_y();
-	 *     printf("accel_y: %f\n", accel_y);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double accel_y = gps.get_accel_y();
+	 *         printf("accel_y: %f\n", accel_y);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -861,7 +856,7 @@ class Gps : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as a GPS.
-	 * - `EAGAIN`: The sensor is still calibrating.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw accelerometer value in z-axis. If the operation fails, returns
 	 * `PROS_ERR_F` and `errno` is set.
@@ -871,12 +866,12 @@ class Gps : public Device {
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     double accel_z = gps.get_accel_z();
-	 *     printf("accel_z: %f\n", accel_z);
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         double accel_z = gps.get_accel_z();
+	 *         printf("accel_z: %f\n", accel_z);
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -887,18 +882,18 @@ class Gps : public Device {
 	 *
 	 * Prints in the following format:
 	 *
-	 * `Gps [port: gps._port, x: (x position), y: (y position), heading: (gps heading), rotation: (gps rotation)]`
+	 * `Gps [port: gps._port, x: (x position), y: (y position), heading: (gps heading)]`
 	 *
 	 * \b Example
 	 * \code
 	 * #define GPS_PORT 1
 	 *
 	 * void opcontrol() {
-	 *   Gps gps(GPS_PORT);
-	 *   while(true) {
-	 *     std::cout << gps << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Gps gps(GPS_PORT);
+	 *     while (true) {
+	 *         std::cout << gps << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -936,12 +931,12 @@ namespace literals {
  * using namespace pros::literals;
  *
  * void opcontrol() {
- *   pros::Gps gps = 1_gps;
- *   while (true) {
- *     pros::gps_position_s_t pos = gps.get_position();
- *     pros::screen::print(TEXT_MEDIUM, 1, "X Position: %f, Y Position: %f", pos.x, pos.y);
- *     delay(20);
- *   }
+ *     pros::Gps gps = 1_gps;
+ *     while (true) {
+ *         pros::gps_position_s_t pos = gps.get_position();
+ *         pros::screen::print(TEXT_MEDIUM, 1, "X Position: %f, Y Position: %f", pos.x, pos.y);
+ *         pros::delay(20);
+ *     }
  * }
  * \endcode
  */

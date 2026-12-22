@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -41,12 +41,6 @@ class Optical : public Device {
 	/**
 	 * Creates an Optical Sensor object for the given port.
 	 *
-	 * This function uses the following values of `errno` when an error state is
-	 * reached:
-	 *
-	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
-	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
-	 *
 	 * \param port
 	 *        The V5 port number from 1-21
 	 *
@@ -68,7 +62,8 @@ class Optical : public Device {
 	 * \b Example
 	 * \code
 	 * void opcontrol() {
-	 *   std::vector<Optical> optical_all = pros::Optical::get_all_devices();  // All optical sensors that are connected
+	 *     std::vector<pros::Optical> optical_all =
+	 *         pros::Optical::get_all_devices(); // All optical sensors that are connected
 	 * }
 	 * \endcode
 	 */
@@ -85,6 +80,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The hue value if the operation was successful or `PROS_ERR_F` if the
 	 * operation failed, setting `errno`.
@@ -92,8 +88,8 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   std::cout << "Hue: " << optical.get_hue() << std::endl;
+	 *     pros::Optical optical(1);
+	 *     std::cout << "Hue: " << optical.get_hue() << std::endl;
 	 * }
 	 * \endcode
 	 */
@@ -110,6 +106,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The saturation value if the operation was successful or `PROS_ERR_F` if
 	 * the operation failed, setting `errno`.
@@ -117,8 +114,8 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   std::cout << "Saturation: " << optical.get_saturation() << std::endl;
+	 *     pros::Optical optical(1);
+	 *     std::cout << "Saturation: " << optical.get_saturation() << std::endl;
 	 * }
 	 * \endcode
 	 */
@@ -135,6 +132,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The brightness value if the operation was successful or `PROS_ERR_F` if
 	 * the operation failed, setting `errno`.
@@ -142,8 +140,8 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   std::cout << "Brightness: " << optical.get_brightness() << std::endl;
+	 *     pros::Optical optical(1);
+	 *     std::cout << "Brightness: " << optical.get_brightness() << std::endl;
 	 * }
 	 * \endcode
 	 */
@@ -160,6 +158,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The proximity value if the operation was successful or `PROS_ERR` if
 	 * the operation failed, setting `errno`.
@@ -167,8 +166,8 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   std::cout << "Proximity: " << optical.get_proximity() << std::endl;
+	 *     pros::Optical optical(1);
+	 *     std::cout << "Proximity: " << optical.get_proximity() << std::endl;
 	 * }
 	 * \endcode
 	 */
@@ -184,14 +183,18 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return The error code encountered or `PROS_SUCCESS`.
+	 * \param value
+	 *        A value that ranges from 0 to 100
+	 * \return `1` if the operation is successful or `PROS_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code{.cpp}
 	 * void initialize() {
-	 *   pros::Optical optical(1);
-	 *   optical.set_led_pwm(100);
+	 *     pros::Optical optical(1);
+	 *     optical.set_led_pwm(100);
 	 * }
 	 * \endcode
 	 */
@@ -207,6 +210,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The LED PWM value if the operation was successful or `PROS_ERR` if
 	 * the operation failed, setting `errno`.
@@ -214,9 +218,9 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   optical.set_led_pwm(100);
-	 *   std::cout << "LED PWM: " << optical.get_led_pwm() << std::endl;
+	 *     pros::Optical optical(1);
+	 *     optical.set_led_pwm(100);
+	 *     std::cout << "LED PWM: " << optical.get_led_pwm() << std::endl;
 	 * }
 	 * \endcode
 	 */
@@ -230,22 +234,23 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The RGB value if the operation was successful or an `optical_rgb_s_t`
-	 * with all fields set to `PROS_ERR` if the operation failed, setting `errno`.
+	 * with all fields set to `PROS_ERR_F` if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   pros::c::optical_rgb_s_t rgb = optical.get_rgb();
-	 *   while(1) {
-	 *     std::cout << "Red: " << rgb.red << std::endl;
-	 *     std::cout << "Green: " << rgb.green << std::endl;
-	 *     std::cout << "Blue: " << rgb.blue << std::endl;
-	 *     std::cout << "Brightness: " << rgb.brightness << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Optical optical(1);
+	 *     while (1) {
+	 *         pros::c::optical_rgb_s_t rgb = optical.get_rgb();
+	 *         std::cout << "Red: " << rgb.red << std::endl;
+	 *         std::cout << "Green: " << rgb.green << std::endl;
+	 *         std::cout << "Blue: " << rgb.blue << std::endl;
+	 *         std::cout << "Brightness: " << rgb.brightness << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -259,6 +264,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The raw RGB value if the operation was successful or an `optical_raw_s_t`
 	 * with all fields set to `PROS_ERR` if the operation failed, setting `errno`.
@@ -266,15 +272,15 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   pros::c::optical_raw_s_t raw = optical.get_raw();
-	 *   while (1) {
-	 *     std::cout << "Red: " << raw.red << std::endl;
-	 *     std::cout << "Green: " << raw.green << std::endl;
-	 *     std::cout << "Blue: " << raw.blue << std::endl;
-	 *     std::cout << "Clear: " << raw.clear << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Optical optical(1);
+	 *     while (1) {
+	 *         pros::c::optical_raw_s_t raw = optical.get_raw();
+	 *         std::cout << "Red: " << raw.red << std::endl;
+	 *         std::cout << "Green: " << raw.green << std::endl;
+	 *         std::cout << "Blue: " << raw.blue << std::endl;
+	 *         std::cout << "Clear: " << raw.clear << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -283,7 +289,7 @@ class Optical : public Device {
 	/**
 	 * Get the most recent gesture data from the sensor.
 	 *
-	 * Gestures will be cleared after 500mS.
+	 * Gestures will be cleared after 500ms.
 	 *
 	 * The gesture values are:
 	 *
@@ -298,18 +304,20 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
-	 * \return The gesture value if the operation was successful or `PROS_ERR` if
-	 * the operation failed, setting `errno`.
+	 * \return The gesture value if the operation was successful or `OPT_GESTURE_ERR`
+	 * if the operation failed, setting `errno`.
 	 *
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   while(1) {
-	 *     std::cout << "Gesture: " << optical.get_gesture() << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Optical optical(1);
+	 *     optical.enable_gesture();
+	 *     while (1) {
+	 *         std::cout << "Gesture: " << optical.get_gesture() << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -323,27 +331,30 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return The gesture value if the operation was successful or an `optical_gesture_s_t`
-	 * with all fields set to `PROS_ERR` if the operation failed, setting `errno`.
+	 * with the data, type and padding fields set to `OPT_GESTURE_ERR`, `count` set to
+	 * `OPT_COUNT_ERR` and `time` set to `OPT_TIME_ERR` if the operation failed,
+	 * setting `errno`.
 	 *
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   optical.enable_gesture();
-	 *   while(1) {
-	 *     pros::c::optical_gesture_s_t gesture = optical.get_gesture_raw();
-	 *     std::cout << "Gesture raw data: " << std::endl;
-	 *     std::cout << "Up data: " << gesture.udata << std::endl;
-	 *     std::cout << "Down data: " << gesture.ddata << std::endl;
-	 *     std::cout << "Left data: " << gesture.ldata << std::endl;
-	 *     std::cout << "Right data: " << gesture.rdata << std::endl;
-	 *     std::cout << "Type: " << gesture.type << std::endl;
-	 *     std::cout << "Count: " << gesture.count << std::endl;
-	 *     std::cout << "Time: " << gesture.time << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Optical optical(1);
+	 *     optical.enable_gesture();
+	 *     while (1) {
+	 *         pros::c::optical_gesture_s_t gesture = optical.get_gesture_raw();
+	 *         std::cout << "Gesture raw data: " << std::endl;
+	 *         std::cout << "Up data: " << static_cast<int>(gesture.udata) << std::endl;
+	 *         std::cout << "Down data: " << static_cast<int>(gesture.ddata) << std::endl;
+	 *         std::cout << "Left data: " << static_cast<int>(gesture.ldata) << std::endl;
+	 *         std::cout << "Right data: " << static_cast<int>(gesture.rdata) << std::endl;
+	 *         std::cout << "Type: " << static_cast<int>(gesture.type) << std::endl;
+	 *         std::cout << "Count: " << gesture.count << std::endl;
+	 *         std::cout << "Time: " << gesture.time << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -357,6 +368,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the operation is successful or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -364,20 +376,20 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   optical.enable_gesture();
-	 *   while(1) {
-	 *     pros::c::optical_gesture_s_t gesture = optical.get_gesture_raw();
-	 *     std::cout << "Gesture raw data: " << std::endl;
-	 *     std::cout << "Up data: " << gesture.udata << std::endl;
-	 *     std::cout << "Down data: " << gesture.ddata << std::endl;
-	 *     std::cout << "Left data: " << gesture.ldata << std::endl;
-	 *     std::cout << "Right data: " << gesture.rdata << std::endl;
-	 *     std::cout << "Type: " << gesture.type << std::endl;
-	 *     std::cout << "Count: " << gesture.count << std::endl;
-	 *     std::cout << "Time: " << gesture.time << std::endl;
-	 *     pros::delay(20);
-	 *   }
+	 *     pros::Optical optical(1);
+	 *     optical.enable_gesture();
+	 *     while (1) {
+	 *         pros::c::optical_gesture_s_t gesture = optical.get_gesture_raw();
+	 *         std::cout << "Gesture raw data: " << std::endl;
+	 *         std::cout << "Up data: " << static_cast<int>(gesture.udata) << std::endl;
+	 *         std::cout << "Down data: " << static_cast<int>(gesture.ddata) << std::endl;
+	 *         std::cout << "Left data: " << static_cast<int>(gesture.ldata) << std::endl;
+	 *         std::cout << "Right data: " << static_cast<int>(gesture.rdata) << std::endl;
+	 *         std::cout << "Type: " << static_cast<int>(gesture.type) << std::endl;
+	 *         std::cout << "Count: " << gesture.count << std::endl;
+	 *         std::cout << "Time: " << gesture.time << std::endl;
+	 *         pros::delay(20);
+	 *     }
 	 * }
 	 * \endcode
 	 */
@@ -391,6 +403,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return `1` if the operation is successful or `PROS_ERR` if the operation failed,
 	 * setting `errno`.
@@ -398,15 +411,15 @@ class Optical : public Device {
 	 * \b Example
 	 * \code{.cpp}
 	 * void opcontrol() {
-	 *   pros::Optical optical(1);
-	 *   optical.enable_gesture();
-	 *   while(1) {
-	 *     if(optical.get_gesture() != 0) {
-	 *       std::cout << "Gesture detected!"<< std::endl;
-	 *       optical.disable_gesture();
+	 *     pros::Optical optical(1);
+	 *     optical.enable_gesture();
+	 *     while (1) {
+	 *         if (optical.get_gesture() != 0) {
+	 *             std::cout << "Gesture detected!" << std::endl;
+	 *             optical.disable_gesture();
+	 *         }
+	 *         pros::delay(20);
 	 *     }
-	 *     pros::delay(20);
-	 *   }
 	 * }
 	 * \endcode
 	 */
@@ -420,6 +433,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \return Integration time in milliseconds if the operation is successful
 	 * or `PROS_ERR_F` if the operation failed, setting `errno`.
@@ -436,6 +450,7 @@ class Optical : public Device {
 	 *
 	 * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
 	 * - `ENODEV`: The port cannot be configured as an Optical Sensor.
+	 * - `EADDRINUSE`: Another type of device is plugged into the port.
 	 *
 	 * \param time
 	 *        The desired integration time in milliseconds
@@ -451,10 +466,18 @@ class Optical : public Device {
 	 *
 	 * `Optical [port: (port number), hue: (hue), saturation: (saturation), brightness: (brightness), proximity: (proximity), rgb: {red, green, blue}]`
 	 *
+	 * \param os
+	 *        The stream to print to
+	 * \param optical
+	 *        The Optical sensor to print
+	 * \return The stream
+	 *
 	 * \b Example
 	 * \code{.cpp}
-	 * pros::Optical optical(1);
-	 * std::cout << optical << std::endl;
+	 * void initialize() {
+	 *     pros::Optical optical(1);
+	 *     std::cout << optical << std::endl;
+	 * }
 	 * \endcode
 	 */
 	friend std::ostream& operator<<(std::ostream& os, pros::Optical& optical);
@@ -467,13 +490,15 @@ namespace literals {
 /**
  * Constructs an Optical sensor from a literal ending in `_opt`.
  *
+ * \param o
+ *        The V5 port number from 1-21
  * \return A `pros::Optical` for the corresponding port.
  *
  * \b Example
  * \code
  * using namespace pros::literals;
  * void opcontrol() {
- *   pros::Optical opt = 2_opt; // Makes an Optical object on port 2
+ *     pros::Optical opt = 2_opt; // Makes an Optical object on port 2
  * }
  * \endcode
  */

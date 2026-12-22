@@ -7,7 +7,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -50,6 +50,7 @@ namespace c {
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -61,13 +62,13 @@ namespace c {
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_reset(ROTATION_PORT);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_reset(ROTATION_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -85,6 +86,7 @@ int32_t rotation_reset(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -98,7 +100,7 @@ int32_t rotation_reset(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void initialize() {
- *   rotation_set_data_rate(ROTATION_PORT, 5);
+ *     rotation_set_data_rate(ROTATION_PORT, 5);
  * }
  * \endcode
  */
@@ -112,11 +114,12 @@ int32_t rotation_set_data_rate(uint8_t port, uint32_t rate);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
  * \param position
- *        The position in terms of ticks
+ *        The position in centidegrees
  * \return `1` if the operation was successful or `PROS_ERR` if the operation
  * failed, setting `errno`.
  *
@@ -125,13 +128,13 @@ int32_t rotation_set_data_rate(uint8_t port, uint32_t rate);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_set_position(ROTATION_PORT, 600);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_set_position(ROTATION_PORT, 600);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -145,6 +148,7 @@ int32_t rotation_set_position(uint8_t port, int32_t position);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -156,13 +160,13 @@ int32_t rotation_set_position(uint8_t port, int32_t position);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_reset_position(ROTATION_PORT);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_reset_position(ROTATION_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -176,10 +180,11 @@ int32_t rotation_reset_position(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
- * \return The position value or `PROS_ERR_F` if the operation failed, setting
+ * \return The position value or `PROS_ERR` if the operation failed, setting
  * `errno`.
  *
  * \b Example
@@ -187,10 +192,10 @@ int32_t rotation_reset_position(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Position: %d centidegrees \n", rotation_get_position(ROTATION_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Position: %d centidegrees \n", rotation_get_position(ROTATION_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -204,10 +209,11 @@ int32_t rotation_get_position(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
- * \return The velocity value or `PROS_ERR_F` if the operation failed, setting
+ * \return The velocity value or `PROS_ERR` if the operation failed, setting
  * `errno`.
  *
  * \b Example
@@ -215,10 +221,10 @@ int32_t rotation_get_position(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Velocity: %d centidegrees per second \n", rotation_get_velocity(ROTATION_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Velocity: %d centidegrees per second \n", rotation_get_velocity(ROTATION_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -232,10 +238,11 @@ int32_t rotation_get_velocity(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
- * \return The angle value (0-36000) or `PROS_ERR_F` if the operation failed, setting
+ * \return The angle value (0-36000) or `PROS_ERR` if the operation failed, setting
  * `errno`.
  *
  * \b Example
@@ -243,10 +250,10 @@ int32_t rotation_get_velocity(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
- *     printf("Angle: %d centidegrees \n", rotation_get_angle(ROTATION_PORT));
- *     delay(20);
- *   }
+ *     while (true) {
+ *         printf("Angle: %d centidegrees \n", rotation_get_angle(ROTATION_PORT));
+ *         delay(20);
+ *     }
  * }
  * \endcode
  */
@@ -260,6 +267,7 @@ int32_t rotation_get_angle(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -274,13 +282,14 @@ int32_t rotation_get_angle(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_set_reversed(ROTATION_PORT, true); // Reverses the Rotation Sensor on ROTATION_PORT
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_set_reversed(ROTATION_PORT,
+ *                                   true); // Reverses the Rotation Sensor on ROTATION_PORT
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -294,6 +303,7 @@ int32_t rotation_set_reversed(uint8_t port, bool value);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -306,13 +316,13 @@ int32_t rotation_set_reversed(uint8_t port, bool value);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_reverse(ROTATION_PORT);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_reverse(ROTATION_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -326,6 +336,8 @@ int32_t rotation_reverse(uint8_t port);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
+ * - `EAGAIN`: The Rotation Sensor was not ready within 1000 milliseconds.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
@@ -340,14 +352,14 @@ int32_t rotation_reverse(uint8_t port);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   bool reverse_flag = true;
- *   while (true) {
+ *     bool reverse_flag = true;
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_init_reverse(ROTATION_PORT, reverse_flag);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_init_reverse(ROTATION_PORT, reverse_flag);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */
@@ -361,11 +373,12 @@ int32_t rotation_init_reverse(uint8_t port, bool reverse_flag);
  *
  * - `ENXIO`: The given value is not within the range of V5 ports (1-21).
  * - `ENODEV`: The port cannot be configured as a Rotation Sensor.
+ * - `EADDRINUSE`: Another type of device is plugged into the port.
  *
  * \param port
  *        The V5 Rotation Sensor port number from 1-21
  *
- * \return Boolean value of if the Rotation Sensor's direction is reversed or not
+ * \return Boolean value of whether the Rotation Sensor's direction is reversed or not
  * or `PROS_ERR` if the operation failed, setting `errno`.
  *
  * \b Example
@@ -373,13 +386,13 @@ int32_t rotation_init_reverse(uint8_t port, bool reverse_flag);
  * #define ROTATION_PORT 1
  *
  * void opcontrol() {
- *   while (true) {
+ *     while (true) {
  *
- *     if(controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)){
- *       rotation_get_reversed(ROTATION_PORT);
+ *         if (controller_get_digital(CONTROLLER_MASTER, E_CONTROLLER_DIGITAL_X)) {
+ *             rotation_get_reversed(ROTATION_PORT);
+ *         }
+ *         delay(20);
  *     }
- *     delay(20);
- *   }
  * }
  * \endcode
  */

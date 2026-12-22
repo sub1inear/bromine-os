@@ -11,7 +11,7 @@
  * This file should not be modified by users, since it gets replaced whenever
  * a kernel upgrade occurs.
  *
- * \Copyright (c) 2017-2026, Purdue University ACM SIGBots.
+ * \copyright Copyright (c) 2017-2026, Purdue University ACM SIGBots.
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -27,7 +27,7 @@
 /******************************************************************************/
 /**                        LLEMU Conditional Include                         **/
 /**                                                                          **/
-/**   When the liblvgl versions of llemu.hpp is present, common.mk will       **/
+/**   When the liblvgl version of llemu.hpp is present, common.mk will        **/
 /**   define a macro which lets this file know that liblvgl's llemu.hpp is   **/
 /**   present. If it is, we conditionally include it so that it gets         **/
 /**   included into api.h.                                                   **/
@@ -68,7 +68,7 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
     using lcd_btn_cb_fn_t = void (*)(void);
 
     /*
-     * These weak symbols allow the example main.cpp in to compile even when
+     * These weak symbols allow the example main.cpp to compile even when
      * the liblvgl template is missing from the project.
      *
      * For documentation on these functions, please see the doxygen comments for
@@ -120,8 +120,8 @@ namespace [[deprecated("Without liblvgl, LLEMU functions will not display anythi
      * #include "pros/llemu.hpp"
      *
      * void initialize() {
-     *   pros::lcd::initialize();
-     *   pros::lcd::print(0, "My formatted text: %d!", 2);
+     *     pros::lcd::initialize();
+     *     pros::lcd::print(0, "My formatted text: %d!", 2);
      * }
      * \endcode
      */
