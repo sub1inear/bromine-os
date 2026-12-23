@@ -106,8 +106,12 @@ jobs:
           cp -R "$OUTPUT/html" "$SITE/docs"
 
       - uses: actions/upload-pages-artifact@v5
+        id: artifact
         with:
           path: _site
+
+    outputs:
+      artifact: ${{ steps.artifact.outputs.artifact_id }}
 
   deploy:
     needs: build
@@ -120,5 +124,28 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Deploy
+        id: deployment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.build.outputs.artifact }}
+          VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          deployments="repos/$GITHUB_REPOSITORY/pages/deployments"
+          token=$(curl -fsSL -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er .value)
+          echo "::add-mask::$token"
+          deployment=$(gh api "$deployments" -F artifact_id="$ARTIFACT" \
+            -f pages_build_version="$VERSION" -f oidc_token="$token")
+          id=$(jq -r '.id // (.status_url | split("/") | last)' <<< "$deployment")
+          echo "page_url=$(jq -r .page_url <<< "$deployment")" >> "$GITHUB_OUTPUT"
+          while true; do
+            sleep 5
+            status=$(gh api "$deployments/$id" --jq .status) || continue
+            echo "$status"
+            case "$status" in
+              succeed) exit 0 ;;
+              deployment_failed|deployment_content_failed|deployment_cancelled|deployment_lost) exit 1 ;;
+            esac
+          done
