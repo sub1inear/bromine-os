@@ -14,11 +14,11 @@ permissions:
   contents: read
 
 jobs:
-  newlib:
-    uses: ./.github/workflows/newlib.yml
+  kernel:
+    uses: ./.github/workflows/kernel.yml
 
   template:
-    needs: newlib
+    needs: kernel
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

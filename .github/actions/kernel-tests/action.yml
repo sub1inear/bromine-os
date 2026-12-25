@@ -1,0 +1,51 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: Kernel test setup
+description: Install the toolchain, newlib, QEMU and the official PROS templates
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/arm-toolchain
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    - uses: actions/download-artifact@v8
+      with:
+        name: newlib-${{ env.ARM_RELEASE }}
+        path: ${{ runner.temp }}/newlib
+
+    - name: Install newlib
+      shell: bash
+      run: |
+        (cd "$RUNNER_TEMP/newlib" && sha256sum -c SHA256SUMS)
+        cp "$RUNNER_TEMP/newlib/libc.a" "$RUNNER_TEMP/newlib/libm.a" kernel/firmware/
+
+    - name: Install QEMU
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends qemu-system-arm
+
+    - name: Download templates
+      shell: bash
+      env:
+        TEMPLATES: |
+          pros 96e3615674598a2a7de2034b43cc0ecb12c6d0f5a005e2974993c271122470fa https://github.com/purduesigbots/pros/releases/download/4.2.3/kernel%404.2.3.zip
+          liblvgl 28ff83a873460d1e211ddaab5b7743ec998d63908b23d4021676711f173d4303 https://pros.cs.purdue.edu/v5/_static/releases/liblvgl@9.2.0.zip
+          lemlib 396923f36e8bd0ba2b29dda786c3987026c1927ecfbaf036f3b01ef3faa1f472 https://github.com/LemLib/LemLib/releases/download/v0.5.6/LemLib%400.5.6.zip
+          eztemplate 4e3bc2aa2d9f3d646391ec267a250c05f5f85aca07c19c638a91f95e161eeca7 https://github.com/EZ-Robotics/EZ-Template/releases/download/v4.0.0-beta.7/EZ-Template%404.0.0-beta.7.zip
+      run: |
+        templates="$RUNNER_TEMP/templates"
+        mkdir -p "$templates"
+        while read -r name hash url; do
+          [ -n "$name" ] || continue
+          curl -fsSL --retry 3 -o "$templates/$name.zip" "$url"
+          echo "$hash  $templates/$name.zip" | sha256sum -c -
+          python -I -m zipfile -e "$templates/$name.zip" "$templates/$name"
+        done <<< "$TEMPLATES"
+        echo "TEMPLATES=$templates" >> "$GITHUB_ENV"
