@@ -6,6 +6,7 @@
 
 #include <errno.h>
 #include <stdarg.h>
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -17,6 +18,7 @@
 #define CONTROLLER_COUNT 2
 #define CONTROLLER_COLUMN_MAX 20
 #define CONTROLLER_TEXT_SIZE 32
+#define CONTROLLER_TEXT_PERIOD_MS 50
 #define CONTROLLER_LINE_ALL 0
 #define CONTROLLER_LINE_RUMBLE 3
 #define BUTTON_FIRST E_CONTROLLER_DIGITAL_L1
@@ -55,9 +57,19 @@ static int32_t controller_read(controller_id_e_t id, V5_ControllerIndex index)
     {
         return PROS_ERR;
     }
-    int32_t value = vexControllerGet(id, index);
+    int32_t value = vexControllerGet((V5_ControllerId)id, index);
     controller_release(id);
     return value;
+}
+
+static bool claim_text_period(void)
+{
+    static _Atomic uint32_t next_send;
+    uint32_t now = vexSystemTimeGet();
+    uint32_t next = atomic_load(&next_send);
+    return (next == 0 || (int32_t)(now - next) >= 0) &&
+           atomic_compare_exchange_strong(&next_send, &next,
+                                          now + CONTROLLER_TEXT_PERIOD_MS);
 }
 
 static uint32_t sdk_line(uint8_t line) { return (uint8_t)(line + 1); }
@@ -74,7 +86,8 @@ static int32_t controller_write(controller_id_e_t id, uint32_t line,
     {
         return PROS_ERR;
     }
-    uint32_t sent = vexControllerTextSet(id, line, col, (const uint8_t *)text);
+    bool sent = claim_text_period() &&
+                vexControllerTextSet(id, line, col, (const uint8_t *)text);
     controller_release(id);
     if (!sent)
     {
@@ -96,7 +109,8 @@ static int32_t detect_edge(controller_id_e_t id, controller_digital_e_t button,
     {
         return PROS_ERR;
     }
-    bool pressed = vexControllerGet(id, (V5_ControllerIndex)button) != 0;
+    bool pressed =
+        vexControllerGet((V5_ControllerId)id, (V5_ControllerIndex)button) != 0;
     uint16_t *seen = want_pressed ? &edges[id].pressed : &edges[id].released;
     uint16_t bit = (uint16_t)(1u << (button - BUTTON_FIRST));
     bool edge = false;
@@ -119,7 +133,7 @@ int32_t controller_is_connected(controller_id_e_t id)
     {
         return PROS_ERR;
     }
-    int32_t status = vexControllerConnectionStatusGet(id);
+    int32_t status = vexControllerConnectionStatusGet((V5_ControllerId)id);
     controller_release(id);
     return status;
 }
