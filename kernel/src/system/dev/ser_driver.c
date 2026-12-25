@@ -410,6 +410,21 @@ void ser_output_flush(void)
     }
 }
 
+void ser_output_wait(void)
+{
+    if (output == NULL)
+    {
+        return;
+    }
+    uint64_t start = vexSystemHighResTimeGet();
+    while (xStreamBufferIsEmpty(output) != pdTRUE &&
+           vexSystemHighResTimeGet() - start < DIRECT_WRITE_TIMEOUT_US)
+    {
+        ser_output_flush();
+        vexTasksRun();
+    }
+}
+
 static bool wait_for_space(size_t length)
 {
     uint64_t start = vexSystemHighResTimeGet();

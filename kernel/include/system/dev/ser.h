@@ -24,6 +24,7 @@ extern "C"
 void ser_initialize(void);
 void ser_output_flush(void);
 void ser_output_drain(void);
+void ser_output_wait(void);
 void ser_fatal_write(const char *text, size_t length);
 
 void ser_daemon_initialize(void);

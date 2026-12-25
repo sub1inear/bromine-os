@@ -14,6 +14,7 @@
 #include "system/fault.h"
 
 #define FRAME_GENERAL_REGISTERS 13
+#define CALL_SITE_OFFSET 2
 
 struct exception_frame
 {
@@ -64,19 +65,41 @@ static _Unwind_Reason_Code record_frame(_Unwind_Context *context,
     return _URC_NO_REASON;
 }
 
-static void record_trace(struct fault_report *report)
+static _Unwind_Reason_Code enter_fault_frame(_Unwind_Context *context,
+                                             void *argument)
+{
+    struct fault_report *report = argument;
+    if (report->trace_size == 0)
+    {
+        report->trace[report->trace_size++] =
+            report->registers[FAULT_REGISTER_PC];
+        _Unwind_SetGR(context, FAULT_REGISTER_LR,
+                      report->registers[FAULT_REGISTER_LR]);
+        return _URC_NO_REASON;
+    }
+    return record_frame(context, report);
+}
+
+static void unwind_from(struct fault_report *report, uint32_t return_address,
+                        _Unwind_Trace_Fn trace)
 {
     struct phase2_vrs vrs = {.demand_save_flags = 0};
     for (size_t i = 0; i < FAULT_REGISTER_COUNT; i++)
     {
         vrs.core.r[i] = report->registers[i];
     }
-    __gnu_Unwind_Backtrace(record_frame, report, &vrs);
+    vrs.core.r[FAULT_REGISTER_LR] = return_address;
+    __gnu_Unwind_Backtrace(trace, report, &vrs);
+}
 
+static void record_trace(struct fault_report *report)
+{
+    uint32_t pc = report->registers[FAULT_REGISTER_PC];
+    unwind_from(report, pc + CALL_SITE_OFFSET, enter_fault_frame);
     if (report->trace_size == 0)
     {
-        report->trace[report->trace_size++] =
-            report->registers[FAULT_REGISTER_PC];
+        report->trace[report->trace_size++] = pc;
+        unwind_from(report, report->registers[FAULT_REGISTER_LR], record_frame);
     }
 }
 

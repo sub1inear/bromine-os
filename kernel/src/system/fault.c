@@ -78,7 +78,9 @@ static void print_report(const struct fault_report *report, TaskHandle_t task)
         fprintf(stderr, "Task: %s\n", pcTaskGetName(task));
     }
     print_registers(report);
+    ser_output_wait();
     print_trace(report);
+    ser_output_wait();
     fprintf(stderr, "Heap used: %zu bytes\n", report->heap_used);
     if (task != NULL)
     {
@@ -132,13 +134,14 @@ static void display_report(const struct fault_report *report, TaskHandle_t task)
 void fault_report_print(const struct fault_report *report)
 {
     TaskHandle_t task = xTaskGetCurrentTaskHandle();
+    motor_stop_all();
+    ser_output_wait();
     print_report(report, task);
     display_report(report, task);
 }
 
 void fault_halt(void)
 {
-    motor_stop_all();
     for (;;)
     {
         vexTasksRun();
