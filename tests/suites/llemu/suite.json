@@ -1,0 +1,11 @@
+{
+    "templates": ["liblvgl"],
+    "boots": [
+        {
+            "name": "run",
+            "limit": 240000,
+            "exit": {"pros-mono": "hang"},
+            "serial": {"pros-mono": ["no display registered"]}
+        }
+    ]
+}

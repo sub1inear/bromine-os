@@ -1,0 +1,148 @@
+{
+    "templates": [
+        "liblvgl"
+    ],
+    "boots": [
+        {
+            "name": "adi",
+            "options": [
+                "program=adi "
+            ]
+        },
+        {
+            "name": "basic_test_c",
+            "options": [
+                "program=basic_test_c "
+            ]
+        },
+        {
+            "name": "basic_test",
+            "options": [
+                "program=basic_test "
+            ]
+        },
+        {
+            "name": "errno_reentrancy",
+            "options": [
+                "program=errno_reentrancy "
+            ]
+        },
+        {
+            "name": "ext_adi",
+            "options": [
+                "program=ext_adi "
+            ]
+        },
+        {
+            "name": "gyro_c",
+            "options": [
+                "program=gyro_c "
+            ]
+        },
+        {
+            "name": "gyro",
+            "options": [
+                "program=gyro "
+            ]
+        },
+        {
+            "name": "mutexes",
+            "options": [
+                "program=mutexes "
+            ]
+        },
+        {
+            "name": "pnuematics",
+            "options": [
+                "program=pnuematics "
+            ]
+        },
+        {
+            "name": "static_tast_states",
+            "options": [
+                "program=static_tast_states "
+            ]
+        },
+        {
+            "name": "task_notify_when_deleting",
+            "options": [
+                "program=task_notify_when_deleting "
+            ]
+        },
+        {
+            "name": "vision_test",
+            "options": [
+                "program=vision_test "
+            ]
+        },
+        {
+            "name": "generic_serial",
+            "options": [
+                "program=generic_serial ",
+                "loopback=crossed"
+            ],
+            "limit": 120000,
+            "serial": {
+                "bromine": [
+                    "All tests passed!"
+                ],
+                "pros": [
+                    "All tests passed!"
+                ]
+            }
+        },
+        {
+            "name": "generic_serial_file",
+            "options": [
+                "program=generic_serial_file ",
+                "loopback=crossed"
+            ],
+            "limit": 120000,
+            "serial": {
+                "bromine": [
+                    "All tests passed!"
+                ],
+                "pros": [
+                    "All tests passed!"
+                ]
+            }
+        },
+        {
+            "name": "segfault",
+            "options": [
+                "program=segfault "
+            ],
+            "exit": 94,
+            "limit": 1500,
+            "serial": {
+                "bromine": [
+                    "thing_1\\(0\\)\\n.*Fatal error: data abort"
+                ],
+                "pros": [
+                    "thing_1\\(0\\)\\n.*DATA ABORT EXCEPTION"
+                ]
+            }
+        },
+        {
+            "name": "exceptions",
+            "options": [
+                "program=exceptions "
+            ],
+            "exit": 94,
+            "limit": 1500,
+            "serial": {
+                "bromine": [
+                    "unhandled exception in task User Operator Control \\(PROS\\): RT err in function"
+                ]
+            }
+        },
+        {
+            "name": "reuse_static_task",
+            "options": [
+                "program=reuse_static_task "
+            ],
+            "limit": 3000
+        }
+    ],
+    "ignored_calls": "vexDisplayCopyRect"
+}

@@ -1,0 +1,56 @@
+{
+    "symbols": [
+        "xTickCount",
+        "xFreeBytesRemaining"
+    ],
+    "boots": [
+        {
+            "name": "mutex_order",
+            "options": [
+                "section=mutex_order "
+            ]
+        },
+        {
+            "name": "inheritance",
+            "options": [
+                "section=inheritance "
+            ]
+        },
+        {
+            "name": "waiting",
+            "options": [
+                "section=waiting "
+            ]
+        },
+        {
+            "name": "lifetimes",
+            "options": [
+                "section=lifetimes "
+            ]
+        },
+        {
+            "name": "scheduling",
+            "options": [
+                "section=scheduling "
+            ]
+        },
+        {
+            "name": "memory",
+            "options": [
+                "section=memory "
+            ],
+            "exit": "hang",
+            "serial": {
+                "bromine": [
+                    "Fatal error: kernel heap exhausted"
+                ]
+            }
+        },
+        {
+            "name": "wrap",
+            "options": [
+                "section=wrap "
+            ]
+        }
+    ]
+}

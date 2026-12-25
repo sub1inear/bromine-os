@@ -1,0 +1,20 @@
+{
+    "kernels": [
+        "bromine"
+    ],
+    "boots": [
+        {
+            "name": "run",
+            "serial": {
+                "bromine": [
+                    "after startup"
+                ]
+            },
+            "serial_lacks": {
+                "bromine": [
+                    "Powered by"
+                ]
+            }
+        }
+    ]
+}

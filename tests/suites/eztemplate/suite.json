@@ -1,0 +1,21 @@
+{
+    "templates": [
+        "liblvgl",
+        "eztemplate"
+    ],
+    "tolerances": {
+        "pose\\..*": 1.0
+    },
+    "boots": [
+        {
+            "name": "run",
+            "limit": 240000,
+            "options": [
+                "robot=on"
+            ],
+            "exit": {
+                "pros-hot": "hang"
+            }
+        }
+    ]
+}

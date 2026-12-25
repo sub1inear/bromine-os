@@ -1,0 +1,17 @@
+{
+    "templates": [
+        "lemlib"
+    ],
+    "tolerances": {
+        "pose\\..*": 1.0
+    },
+    "boots": [
+        {
+            "name": "run",
+            "limit": 240000,
+            "options": [
+                "robot=on"
+            ]
+        }
+    ]
+}

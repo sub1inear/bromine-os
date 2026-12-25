@@ -1,0 +1,112 @@
+{
+    "boots": [
+        {
+            "name": "motors",
+            "options": [
+                "section=motors "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "rotation",
+            "options": [
+                "section=rotation "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "imu",
+            "options": [
+                "section=imu "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "distance",
+            "options": [
+                "section=distance "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "optical",
+            "options": [
+                "section=optical "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "gps",
+            "options": [
+                "section=gps "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "vision",
+            "options": [
+                "section=vision "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "ai_vision",
+            "options": [
+                "section=ai_vision "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "link",
+            "options": [
+                "section=link "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "serial",
+            "options": [
+                "section=serial "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "ext_adi",
+            "options": [
+                "section=ext_adi "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "adi",
+            "options": [
+                "section=adi "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "misc",
+            "options": [
+                "section=misc "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "device",
+            "options": [
+                "section=device "
+            ],
+            "limit": 120000
+        },
+        {
+            "name": "controller_rate",
+            "options": [
+                "section=controller_rate "
+            ],
+            "limit": 120000
+        }
+    ],
+    "tolerances": {
+        "controller_rate\\.status_\\d\\.50_ms": 1
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "kernels": [
+        "bromine"
+    ],
+    "boots": [
+        {
+            "name": "seed1",
+            "limit": 240000,
+            "options": [
+                "seed=1"
+            ]
+        },
+        {
+            "name": "seed2",
+            "limit": 240000,
+            "options": [
+                "seed=2"
+            ]
+        },
+        {
+            "name": "seed3",
+            "limit": 240000,
+            "options": [
+                "seed=3"
+            ]
+        }
+    ]
+}

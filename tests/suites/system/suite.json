@@ -1,0 +1,81 @@
+{
+    "boots": [
+        {
+            "name": "run",
+            "limit": 60000,
+            "serial": {
+                "bromine": [
+                    "STREAM_ON\n",
+                    "LAST_LINE"
+                ],
+                "pros": [
+                    "STREAM_ON\n",
+                    "LAST_LINE",
+                    "STREAM_OFF_AGAIN"
+                ]
+            },
+            "serial_lacks": {
+                "bromine": [
+                    "STREAM_OFF"
+                ],
+                "pros": [
+                    "STREAM_OFF\n"
+                ]
+            }
+        },
+        {
+            "name": "exit_message",
+            "options": [
+                "case=exit_message "
+            ],
+            "limit": 1500,
+            "exit": {
+                "bromine": 93,
+                "pros": "hang"
+            },
+            "serial": {
+                "bromine": [
+                    "Error: program exited with status 5\n"
+                ]
+            }
+        },
+        {
+            "name": "exit_without_host",
+            "options": [
+                "case=exit_without_host "
+            ],
+            "limit": 1500,
+            "exit": {
+                "bromine": 93,
+                "pros": "hang"
+            }
+        },
+        {
+            "name": "serial_commands",
+            "options": [
+                "case=serial_commands "
+            ],
+            "limit": 5000,
+            "serial": {
+                "bromine": [
+                    "BEFORE_BANNERS\n.*Uptime.*BETWEEN_BANNERS\n.*Uptime.*AFTER_BANNERS\n",
+                    "FRAMED_LINE\n"
+                ],
+                "pros": [
+                    "BEFORE_BANNERS\n.*Uptime.*BETWEEN_BANNERS\n.*Uptime.*AFTER_BANNERS\n",
+                    "FRAMED_LINE\n"
+                ]
+            },
+            "raw": {
+                "bromine": [
+                    "\u0000PLAIN_LINE\n",
+                    "\u0000\u0001?.?soutFRAMED_LINE\n\u0000"
+                ],
+                "pros": [
+                    "\u0000PLAIN_LINE\n",
+                    "\u0000\u0001?.?soutFRAMED_LINE\n\u0000"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,240 @@
+{
+    "boots": [
+        {
+            "name": "run"
+        },
+        {
+            "name": "data_abort",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Fatal error: data abort\\nTask: User Initialization \\(PROS\\)\\nRegisters:",
+                    "Heap used: \\d+ bytes\\nStack remaining: [1-9]\\d{3,4} bytes"
+                ],
+                "pros": [
+                    "DATA ABORT EXCEPTION"
+                ]
+            },
+            "frames": [
+                "run_case",
+                "initialize",
+                "run_user_function"
+            ],
+            "options": [
+                "case=data_abort "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "abort_after_output",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "filler line 79\n",
+                    "Fatal error: data abort\\nTask: User Initialization \\(PROS\\)\\nRegisters:",
+                    "Heap used: \\d+ bytes\\nStack remaining: [1-9]\\d{3,4} bytes"
+                ]
+            },
+            "frames": [
+                "run_case",
+                "initialize",
+                "run_user_function"
+            ],
+            "options": [
+                "case=abort_after_output "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "prefetch_abort",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Fatal error: prefetch abort\\nTask: User Initialization \\(PROS\\)\\nRegisters:",
+                    "Heap used: \\d+ bytes\\nStack remaining: [1-9]\\d{3,4} bytes"
+                ],
+                "pros": [
+                    "PREFETCH ABORT EXCEPTION"
+                ]
+            },
+            "frames": [
+                "run_case",
+                "initialize",
+                "run_user_function"
+            ],
+            "options": [
+                "case=prefetch_abort "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "undefined_arm",
+            "exit": {
+                "bromine": 94,
+                "pros": "hang"
+            },
+            "serial": {
+                "bromine": [
+                    "Fatal error: undefined instruction\\nTask: User Initialization \\(PROS\\)\\nRegisters:",
+                    "Heap used: \\d+ bytes\\nStack remaining: [1-9]\\d{3,4} bytes"
+                ]
+            },
+            "frames": [
+                "undefined_arm_instruction",
+                "run_case",
+                "initialize",
+                "run_user_function"
+            ],
+            "options": [
+                "case=undefined_arm "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "undefined_thumb",
+            "exit": {
+                "bromine": 94,
+                "pros": "hang"
+            },
+            "serial": {
+                "bromine": [
+                    "Fatal error: undefined instruction\\nTask: User Initialization \\(PROS\\)\\nRegisters:",
+                    "Heap used: \\d+ bytes\\nStack remaining: [1-9]\\d{3,4} bytes"
+                ]
+            },
+            "frames": [
+                "run_case",
+                "initialize",
+                "run_user_function"
+            ],
+            "options": [
+                "case=undefined_thumb "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "assert",
+            "exit": {
+                "bromine": 94,
+                "pros": "hang"
+            },
+            "serial": {
+                "bromine": [
+                    "Fatal error: kernel assertion failed at tasks\\.c:\\d+\\n"
+                ]
+            },
+            "options": [
+                "case=assert "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "stack_overflow",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Fatal error: stack overflow in task overflower\n"
+                ],
+                "pros": [
+                    "flowed its stack"
+                ]
+            },
+            "options": [
+                "case=stack_overflow "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "exit",
+            "exit": {
+                "bromine": 93,
+                "pros": "hang"
+            },
+            "serial": {
+                "bromine": [
+                    "last words"
+                ]
+            },
+            "options": [
+                "case=exit "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "abort",
+            "exit": {
+                "bromine": 93,
+                "pros": "hang"
+            },
+            "options": [
+                "case=abort "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "exception",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Error: unhandled exception in task User Initialization \\(PROS\\): thrown by the port suite"
+                ],
+                "pros": [
+                    "Runtime error: thrown by the port suite"
+                ]
+            },
+            "options": [
+                "case=exception "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "unknown_exception",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Error: unhandled exception in task User Initialization \\(PROS\\): unknown exception type"
+                ]
+            },
+            "options": [
+                "case=unknown_exception "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "deep_abort",
+            "exit": 94,
+            "serial": {
+                "bromine": [
+                    "Fatal error: data abort"
+                ]
+            },
+            "frames": [
+                "deep_abort",
+                "deep_abort",
+                "deep_abort"
+            ],
+            "options": [
+                "case=deep_abort "
+            ],
+            "limit": 1500
+        },
+        {
+            "name": "plain_abort",
+            "exit": 94,
+            "raw": {
+                "bromine": [
+                    "\nFatal error: data abort\nTask: User Initialization"
+                ]
+            },
+            "calls": {
+                "bromine": [
+                    "vexDeviceMotorVoltageSet port4 0\n"
+                ]
+            },
+            "options": [
+                "case=plain_abort "
+            ],
+            "limit": 1500
+        }
+    ]
+}

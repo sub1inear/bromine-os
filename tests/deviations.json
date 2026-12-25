@@ -1,0 +1,423 @@
+{
+    "hangs": {
+        "time.task_delay_until_zero_delta": "A zero delta fails a FreeRTOS assertion in PROS",
+        "sync.mutex_take_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.mutex_give_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.sem_create_zero_max": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.sem_create_init_over_max": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.sem_wait_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.sem_get_count_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.queue_create_zero_length": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.queue_append_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "sync.queue_counts_null": "A NULL handle or invalid size fails a FreeRTOS assertion in PROS",
+        "time.task_delay_until_null": "A NULL time pointer is dereferenced in PROS",
+        "tasks.set_priority_clamped": "A priority above the maximum fails a FreeRTOS assertion in PROS",
+        "tasks.create_null_name": "A NULL task name is dereferenced in PROS",
+        "tasks.task_churn_no_leak": "Joining a task that already finished never returns in PROS",
+        "vfs.file_table_reusable_after_close": "PROS writes past its file table once 28 files are open",
+        "serial.write_over_frame_limit": "PROS corrupts its output queue on writes over 2046 bytes",
+        "screen.percent_is_text": "PROS uses printed text as a format string",
+        "print_after_clear.llemu": "PROS deletes the line labels in lcd_clear and then writes to them",
+        "classes.reverse_all": "PROS indexes the port list by port number and corrupts the heap",
+        "link.clear_large": "PROS clears more waiting bytes than its 512-byte stack buffer holds",
+        "dev.read_nothing": "Reading zero bytes polls forever in PROS",
+        "sync_cpp.sem_create_static_invalid": "A NULL buffer or invalid size fails a FreeRTOS assertion in PROS",
+        "sync_cpp.queue_create_static_invalid": "A NULL buffer or invalid size fails a FreeRTOS assertion in PROS",
+        "sync_cpp.task_create_static_invalid": "A NULL buffer or invalid size fails a FreeRTOS assertion in PROS",
+        "dev.table_full": "PROS writes past its file table once 28 files are open",
+        "notify.notify_null_task": "A NULL task fails a FreeRTOS assertion in PROS",
+        "notify.notify_ext_null_task": "A NULL task fails a FreeRTOS assertion in PROS",
+        "tasks.get_state_null_is_current": "A NULL task fails a FreeRTOS assertion in PROS",
+        "notify.join_self_returns": "A task that joins itself waits forever in PROS"
+    },
+    "fails": {
+        "stress.audit": "PROS leaks kernel memory when a task subscribed to a deletion is deleted first",
+        "stress.audits_clean": "PROS leaks kernel memory when a task subscribed to a deletion is deleted first",
+        "boot.compile_directory": "PROS always leaves the compile directory empty",
+        "time.clock_monotonic": "PROS clock functions use wrong units, return values and time base",
+        "time.clock_realtime_from_compile_time": "PROS clock functions use wrong units, return values and time base",
+        "time.gettimeofday": "PROS clock functions use wrong units, return values and time base",
+        "time.clock_settime_realtime": "PROS clock functions use wrong units, return values and time base",
+        "time.time_after_settime": "PROS clock functions use wrong units, return values and time base",
+        "time.clock_settime_bad_nsec": "PROS clock functions use wrong units, return values and time base",
+        "time.std_steady_clock": "PROS clock functions use wrong units, return values and time base",
+        "time.std_high_resolution_clock": "PROS clock functions use wrong units, return values and time base",
+        "task_cpp.remove": "PROS frees deleted tasks only when the idle task runs",
+        "libc.malloc_huge_returns_null": "PROS does not set errno when the heap is exhausted",
+        "vfs.fopen_ser_kdbg": "PROS opens a second file instead of returning descriptor 3",
+        "vfs.serctl_activate_serr_eio": "PROS returns -1 instead of the documented PROS_ERR",
+        "registry.plugged_type_index_21_undefined": "PROS accepts index 21 although 0-20 is documented",
+        "devices_cpp.optical_get_hue_empty": "PROS returns PROS_ERR instead of the documented PROS_ERR_F",
+        "system.new_press_invalid_button": "PROS indexes its button table out of bounds",
+        "adi.led_set_all": "PROS returns the result of an SDK call that returns nothing",
+        "adi.led_set_pixel": "PROS returns the result of an SDK call that returns nothing",
+        "adi.led_clear_pixel": "PROS returns the result of an SDK call that returns nothing",
+        "adi.led_clear_all": "PROS returns the result of an SDK call that returns nothing",
+        "adi.led_set": "PROS returns the result of an SDK call that returns nothing",
+        "adi_cpp.led_set_all_and_index": "PROS returns the result of an SDK call that returns nothing",
+        "adi_cpp.led_update": "PROS returns the result of an SDK call that returns nothing",
+        "adi_cpp.led_clear": "PROS returns the result of an SDK call that returns nothing",
+        "vfs.open_dev_invalid_port": "PROS ignores the failure to enable an invalid port",
+        "registry.bind_index_21_rejected": "PROS accepts index 21 although 0-20 is documented",
+        "notify.notify_ext_bad_action": "PROS accepts an unknown notify action and returns 1",
+        "port.malloc_lock_stops_other_tasks": "PROS monoliths link the empty newlib lock instead of the PROS one",
+        "port.env_lock_stops_other_tasks": "PROS monoliths link the empty newlib lock instead of the PROS one",
+        "system.mount_timeout": "The PROS FRESULT table is one entry short",
+        "system.list_timeout": "The PROS FRESULT table is one entry short",
+        "system.mount_locked": "The PROS FRESULT table is one entry short",
+        "system.list_locked": "The PROS FRESULT table is one entry short",
+        "system.mount_not_enough_core": "The PROS FRESULT table is one entry short",
+        "system.list_not_enough_core": "The PROS FRESULT table is one entry short",
+        "system.mount_too_many_open_files": "The PROS FRESULT table is one entry short",
+        "system.list_too_many_open_files": "The PROS FRESULT table is one entry short",
+        "system.mount_invalid_parameter": "The PROS FRESULT table is one entry short",
+        "system.list_invalid_parameter": "The PROS FRESULT table is one entry short",
+        "system.card_seek_bad_whence": "The PROS FRESULT table is one entry short",
+        "system.read_unknown_command": "PROS discards input that starts like a command but is not one",
+        "devices.vision_read_by_size_skips": "PROS vision readers skip, count and mark objects wrongly",
+        "devices.vision_read_by_sig_skips": "PROS vision readers skip, count and mark objects wrongly",
+        "devices.vision_middle_inside_object": "PROS vision readers skip, count and mark objects wrongly",
+        "serial.nonblocking_write_fails_when_locked": "PROS returns 0 instead of -1 when a write fails"
+    },
+    "values": {
+        "calls.ext_adi": "PROS sensor constructors taking a port pair first configure the brain's own ADI port",
+        "calls.exceptions": "Fault screens are worded differently",
+        "calls.segfault": "Fault screens are worded differently",
+        "failure": "PROS leaks kernel memory when a task subscribed to a deletion is deleted first",
+        "sync_cpp.try_lock_until_timeout": "Mutex::try_lock_until does not compile in PROS",
+        "sync_cpp.try_lock_until_past_deadline": "Mutex::try_lock_until does not compile in PROS",
+        "libc.getentropy_links_and_returns": "getentropy does not link in a PROS monolith",
+        "libc.random_device": "getentropy does not link in a PROS monolith",
+        "sync_cpp.mutex_var_try_lock_fails_while_held": "Follows the PROS try_lock overload that has no return statement"
+    },
+    "lost": {
+        "sync_cpp.mutex_var_try_lock_duration_overload": "The PROS overload has no return statement"
+    },
+    "undecided": [],
+    "differences": [
+        {
+            "name": "(ext_)?adi_led_(set|clear)\\w*\\.call\\.\\d+\\.\\w+",
+            "bromine": "^= 1, errno 0,",
+            "pros": "^= 0, errno 0,",
+            "why": "PROS returns the result of an SDK call that returns nothing"
+        },
+        {
+            "name": "(ext_)?adi_pin_mode\\..*",
+            "bromine": "^= 2147483647, errno (6|19|112),",
+            "pros": "^= 1, errno (6|19|112),",
+            "why": "PROS returns success although configuring the port failed"
+        },
+        {
+            "name": "(ext_)?adi_potentiometer_get_angle\\.call\\..*",
+            "bromine": "^= inf, errno (6|19|112),",
+            "pros": "^= 2\\.14748365e\\+09, errno (6|19|112),",
+            "why": "PROS returns PROS_ERR instead of PROS_ERR_F"
+        },
+        {
+            "name": "optical_get_(hue|saturation|brightness)\\..*",
+            "bromine": "^= inf, errno (6|19|112),",
+            "pros": "^= 2\\.14748365e\\+09, errno (6|19|112),",
+            "why": "PROS returns PROS_ERR instead of PROS_ERR_F"
+        },
+        {
+            "name": "calls\\.aivision_set_tag_family\\.correct\\..*",
+            "bromine": "ModeSet",
+            "pros": "ModeSet",
+            "why": "PROS clears the AI Vision mode with the wrong operator"
+        },
+        {
+            "name": "calls\\.imu_(set|tare)_(heading|rotation)\\.correct\\..*",
+            "bromine": "^vexDeviceImuStatusGet port3; vexDeviceImu(Degrees|Heading)Get port3$",
+            "pros": "^vexDeviceImuStatusGet port3; vexDeviceImuAttitudeGet port3 ptr; vexDeviceImu(Degrees|Heading)Get port3$",
+            "why": "PROS also reads the attitude, which it does not use"
+        },
+        {
+            "name": "calls\\.imu_(get_(pitch|roll|yaw)|set_euler|tare|tare_euler)\\.correct\\..*",
+            "bromine": "^vexDeviceImuStatusGet port3",
+            "pros": "^vexDeviceImuAttitudeGet port3 ptr",
+            "why": "PROS does not check for calibration here"
+        },
+        {
+            "name": "imu_get_(pitch|roll|yaw)\\.correct\\..*busy",
+            "bromine": "^= inf, errno 11,",
+            "pros": "^= \\S+, errno 0,",
+            "why": "PROS does not check for calibration here"
+        },
+        {
+            "name": "imu_(set_euler|tare|tare_euler)\\.correct\\..*busy",
+            "bromine": "^= 2147483647, errno 11,",
+            "pros": "^= 1, errno 0,",
+            "why": "PROS does not check for calibration here"
+        },
+        {
+            "name": "calls\\.vision_create_color_code\\.correct\\..*",
+            "bromine": "^vexDeviceVisionSignatureGet port7 \\S+ ptr",
+            "pros": "SignatureSet",
+            "why": "PROS writes back signatures it failed to read"
+        },
+        {
+            "name": "controller_get_digital_new_(press|release)\\..*",
+            "bromine": "^= 2147483647, errno 22,",
+            "pros": "^= [01], errno 0,",
+            "why": "PROS indexes its button table out of bounds"
+        },
+        {
+            "name": "link_init(_override)?\\.port_23\\..*",
+            "bromine": "^= 2147483647, errno 6,",
+            "pros": "^= 2147483647, errno 19,",
+            "why": "PROS checks the link port too late"
+        },
+        {
+            "name": "calls\\.link_init(_override)?\\.(correct|empty)\\..*",
+            "bromine": "Connection port(9|19) ",
+            "pros": "Connection port0 ",
+            "why": "PROS passes no device when the radio was plugged in after startup"
+        },
+        {
+            "name": "vision_set_zero_point\\.(port_22|wrong_type)\\..*",
+            "bromine": "^= 2147483647, errno 112,",
+            "pros": "^= 2147483647, errno 19,",
+            "why": "PROS reports ENODEV where EADDRINUSE is documented"
+        },
+        {
+            "name": "calls\\.controller_get_digital_new_(press|release)\\..*",
+            "bromine": "^$",
+            "pros": "^vexControllerGet",
+            "why": "PROS indexes its button table out of bounds"
+        },
+        {
+            "name": "(ext_)?adi_led_(set|clear)_all\\.call\\..*",
+            "bromine": "^= 2147483647, errno (6|112), buffer 0707",
+            "pros": "^= 2147483647, errno (6|112), buffer 0[02]000000",
+            "why": "PROS writes the pixels before checking the port"
+        },
+        {
+            "name": "imu_get_(euler|quaternion|yaw)\\.correct\\..*zero",
+            "bromine": "errno 0",
+            "pros": "errno 0",
+            "why": "PROS clamps the yaw target after using it"
+        },
+        {
+            "name": "(calls\\.)?vision_(get|read)_by_(size|sig|code)\\.correct\\..*",
+            "bromine": "",
+            "pros": "",
+            "why": "PROS vision readers skip, count and mark objects wrongly; devices.vision_* checks Bromine directly"
+        },
+        {
+            "name": "vision_read_by_(size|sig|code)\\.(empty|port_\\d+|wrong_type)\\..*",
+            "bromine": "^= 2147483647, errno (6|19|112), buffer ff00",
+            "pros": "^= 2147483647, errno (6|19|112), buffer ",
+            "why": "PROS leaves stale entries when the port cannot be used"
+        },
+        {
+            "name": "controller_clear_line\\..*",
+            "bromine": "^= 2147483647, errno 11,",
+            "pros": "^= 0, errno 0,",
+            "why": "PROS returns the SDK result of a failed send"
+        },
+        {
+            "name": "calls\\.(class_)?print\\w*(-\\d)?\\w*\\.screen",
+            "bromine": "\"%s\" ptr$",
+            "pros": "(\".*\"|\"\") null$",
+            "why": "PROS uses printed text as a format string; the frames compare the result"
+        },
+        {
+            "name": "callback_null\\.screen",
+            "bromine": "^= 2147483647, errno 22,",
+            "pros": "^= 1, errno 0,",
+            "why": "PROS registers a NULL touch callback and calls it"
+        },
+        {
+            "name": "(calls\\.|frame\\.)?(print_after_clear(\\.llemu)?|percent_\\w+)",
+            "bromine": "",
+            "pros": "^absent$",
+            "why": "Follows a step that hangs PROS"
+        },
+        {
+            "name": "Motor\\.get_(power|torque|target_position)\\..*",
+            "bromine": "^= inf, errno 139,",
+            "pros": "^= 2\\.14748365e\\+09, errno 139,",
+            "why": "PROS returns PROS_ERR for a bad index"
+        },
+        {
+            "name": "Motor\\.get_direction(_all)?\\.reversed\\..*",
+            "bromine": "^= \\[?-\\d",
+            "pros": "^= \\[?\\d",
+            "why": "PROS applies the port sign twice"
+        },
+        {
+            "name": "MotorGroup\\.get_direction(_all)?\\.(correct|reversed)\\..*",
+            "bromine": "errno 0",
+            "pros": "errno 0",
+            "why": "PROS applies the port sign twice"
+        },
+        {
+            "name": "(calls\\.)?MotorGroup\\.(is_reversed(_all)?|set_gearing)\\..*",
+            "bromine": "",
+            "pros": "",
+            "why": "PROS uses the motor index as a port, reads the hardware flag, and mixes up gearsets"
+        },
+        {
+            "name": "Optical\\.get_(hue|saturation|brightness)\\..*",
+            "bromine": "^= inf, errno (6|19|112),",
+            "pros": "^= 2\\.14748365e\\+09,",
+            "why": "PROS returns PROS_ERR instead of PROS_ERR_F"
+        },
+        {
+            "name": "(calls\\.)?Vision\\.(get|read)_by_(size|sig|code)\\..*",
+            "bromine": "",
+            "pros": "",
+            "why": "PROS vision readers skip, count and mark objects wrongly; devices.vision_* checks Bromine directly"
+        },
+        {
+            "name": "Vision\\.(set_zero_point|constructor)\\.wrong_type\\..*",
+            "bromine": "errno 112,",
+            "pros": "errno 19,",
+            "why": "PROS reports ENODEV where EADDRINUSE is documented"
+        },
+        {
+            "name": "calls\\.Vision\\.create_color_code\\..*",
+            "bromine": "SignatureGet",
+            "pros": "SignatureSet",
+            "why": "PROS writes back signatures it failed to read"
+        },
+        {
+            "name": "(extras\\.led_index|adi_Led\\.(clear|clear_all|clear_pixel|set_all|set_pixel|update))\\..*",
+            "bromine": "^= 1, errno 0,",
+            "pros": "^= 0, errno 0,",
+            "why": "PROS returns the result of an SDK call that returns nothing"
+        },
+        {
+            "name": "(calls\\.)?adi_Potentiometer\\.get_angle\\..*",
+            "bromine": "",
+            "pros": "",
+            "why": "PROS reads the angle from the wrong smart port"
+        },
+        {
+            "name": "calls\\.adi_(Encoder|Ultrasonic|Gyro|Led|Potentiometer)\\.\\w+\\.(expander|wrong_type)\\..*",
+            "bromine": "^((?!port22).)*$",
+            "pros": "^vexDeviceAdiPortConfigSet port22 ",
+            "why": "PROS configures the brain's own ADI port first"
+        },
+        {
+            "name": "Controller\\.get_digital_new_(press|release)\\..*",
+            "bromine": "^= 2147483647, errno 22,",
+            "pros": "^= [01], errno 0,",
+            "why": "PROS indexes its button table out of bounds"
+        },
+        {
+            "name": "calls\\.Controller\\.get_digital_new_(press|release)\\..*",
+            "bromine": "^$",
+            "pros": "^vexControllerGet",
+            "why": "PROS indexes its button table out of bounds"
+        },
+        {
+            "name": "Controller\\.clear_line\\..*",
+            "bromine": "^= 2147483647, errno 11,",
+            "pros": "^= 0, errno 0,",
+            "why": "PROS returns the SDK result of a failed send"
+        },
+        {
+            "name": "Imu\\.(set_euler|tare|tare_euler)\\..*busy",
+            "bromine": "^= 2147483647, errno 11,",
+            "pros": "^= 1, errno 0,",
+            "why": "PROS does not check for calibration here"
+        },
+        {
+            "name": "calls\\.Imu\\.(set_euler|tare|tare_euler)\\.correct\\..*",
+            "bromine": "^vexDeviceImuStatusGet port3",
+            "pros": "^vexDeviceImuAttitudeGet port3 ptr",
+            "why": "PROS does not check for calibration here"
+        },
+        {
+            "name": "calls\\.Imu\\.(set|tare)_(heading|rotation)\\.correct\\..*",
+            "bromine": "^vexDeviceImuStatusGet port3; vexDeviceImu(Degrees|Heading)Get port3$",
+            "pros": "^vexDeviceImuStatusGet port3; vexDeviceImuAttitudeGet port3 ptr; ",
+            "why": "PROS also reads the attitude, which it does not use"
+        },
+        {
+            "name": "calls\\.AIVision\\.set_tag_family\\.correct\\..*",
+            "bromine": "ModeSet",
+            "pros": "ModeSet",
+            "why": "PROS clears the AI Vision mode with the wrong operator"
+        },
+        {
+            "name": "calls\\.(Link|Serial)\\.\\w+\\.(correct|empty)\\..*",
+            "bromine": "port(9|19) ",
+            "pros": "port0 ",
+            "why": "PROS passes no device when a radio was bound before it was seen"
+        },
+        {
+            "name": "Link\\.constructor\\.port_23\\..*",
+            "bromine": "errno 6,",
+            "pros": "errno 19,",
+            "why": "PROS checks the link port too late"
+        },
+        {
+            "name": "extras\\.stream_(rotation|imu|distance|gps|motor|optical)\\..*",
+            "bromine": "\\[port: \\d+,",
+            "pros": "\\[port: \\W",
+            "why": "PROS prints the port as a character"
+        },
+        {
+            "name": "dev\\.(nonblocking_read_empty|nonblocking_write_full|(read|write)_wrong_device)",
+            "bromine": "^-1 errno (11|112)$",
+            "pros": "^0 errno 0$",
+            "why": "PROS returns 0 instead of -1 when a read or write fails"
+        },
+        {
+            "name": "dev\\.open_(letters|long_name|port_zero)",
+            "bromine": "^-1 errno (2|91|22)$",
+            "pros": "^\\d+ errno 0$",
+            "why": "PROS opens /dev names that are not a port"
+        },
+        {
+            "name": "dev\\.open_port_22",
+            "bromine": "^\\d+ errno 0$",
+            "pros": "^\\d+ errno 0$",
+            "why": "The descriptor number depends on the files opened before"
+        },
+        {
+            "name": "extras\\.stream_(analog|digital)_in\\..*",
+            "bromine": "adi_port: [ac],",
+            "pros": "adi_port: \\d+,",
+            "why": "PROS prints a letter ADI port as a number"
+        },
+        {
+            "name": "extras\\.stream_potentiometer\\..*",
+            "bromine": "angle: [\\d.]+\\]",
+            "pros": "angle: inf\\]",
+            "why": "PROS reads the angle from the wrong smart port"
+        },
+        {
+            "name": "calls\\.extras\\.stream_potentiometer\\..*",
+            "bromine": "ValueGet port22 6$",
+            "pros": "ValueGet port22 6$",
+            "why": "PROS reads the angle from the wrong smart port"
+        },
+        {
+            "name": "card\\.fdctl",
+            "bromine": "^2147483647, errno 22$",
+            "pros": "^0, errno 0$",
+            "why": "PROS returns success for actions a microSD file does not have"
+        },
+        {
+            "name": "system\\.streams_accepted",
+            "bromine": "^15, errno 12$",
+            "pros": "^17, errno 0$",
+            "why": "Bromine has a fixed table of 16 active streams"
+        },
+        {
+            "name": "extras\\.vision_read_fails\\..*",
+            "bromine": "^= 0, errno 11",
+            "pros": "^= 2, errno 11",
+            "why": "PROS counts objects it failed to read"
+        },
+        {
+            "name": "print_invalid\\..*",
+            "bromine": "^= 0, errno 138",
+            "pros": "^= 1, errno 138",
+            "why": "PROS reports success when the text cannot be formatted"
+        }
+    ]
+}

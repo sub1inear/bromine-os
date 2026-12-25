@@ -1,0 +1,90 @@
+{
+    "boots": [
+        {
+            "name": "Motor",
+            "options": [
+                "section=Motor "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "MotorGroup",
+            "options": [
+                "section=MotorGroup "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Rotation",
+            "options": [
+                "section=Rotation ",
+                "section=Distance ",
+                "section=Optical ",
+                "section=Device "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Imu",
+            "options": [
+                "section=Imu "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Gps",
+            "options": [
+                "section=Gps "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Vision",
+            "options": [
+                "section=Vision "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "AIVision",
+            "options": [
+                "section=AIVision "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Link",
+            "options": [
+                "section=Link ",
+                "section=Serial "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "Controller",
+            "options": [
+                "section=Controller ",
+                "section=extras "
+            ],
+            "limit": 240000
+        },
+        {
+            "name": "adi",
+            "options": [
+                "section=adi_Port ",
+                "section=adi_AnalogIn ",
+                "section=adi_AnalogOut ",
+                "section=adi_DigitalOut ",
+                "section=adi_DigitalIn ",
+                "section=adi_Motor ",
+                "section=adi_Encoder ",
+                "section=adi_Ultrasonic ",
+                "section=adi_Gyro ",
+                "section=adi_Potentiometer ",
+                "section=adi_Led ",
+                "section=adi_Pneumatics "
+            ],
+            "limit": 240000
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "boots": [
+        {
+            "name": "run",
+            "exit": {
+                "pros-hot": "hang"
+            }
+        }
+    ]
+}

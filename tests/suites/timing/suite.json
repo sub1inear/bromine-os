@@ -1,0 +1,20 @@
+{
+    "tolerances": {
+        "wake\\..*": 10,
+        "start\\.(initialize|opcontrol)_ms": 10
+    },
+    "budgets": {
+        "cost\\.(motor_unplugged|task_create_delete)": [
+            1.1,
+            3000
+        ],
+        "cost\\.malloc": [
+            1.1,
+            1500
+        ],
+        "cost\\..*": [
+            1.1,
+            500
+        ]
+    }
+}

@@ -1,0 +1,40 @@
+{
+    "boots": [
+        {
+            "name": "seed1",
+            "options": [
+                "seed=1 "
+            ],
+            "targets": [
+                "bromine-mono",
+                "bromine-hot",
+                "pros-hot"
+            ],
+            "limit": 90000
+        },
+        {
+            "name": "seed2",
+            "options": [
+                "seed=1540483477 "
+            ],
+            "targets": [
+                "bromine-mono",
+                "bromine-hot",
+                "pros-hot"
+            ],
+            "limit": 90000
+        },
+        {
+            "name": "seed3",
+            "options": [
+                "seed=3735928559 "
+            ],
+            "targets": [
+                "bromine-mono",
+                "bromine-hot",
+                "pros-hot"
+            ],
+            "limit": 90000
+        }
+    ]
+}
