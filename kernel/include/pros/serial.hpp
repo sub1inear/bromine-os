@@ -381,6 +381,7 @@ class Serial : public Device {
 	///@}
 };
 
+inline namespace v5 {
 namespace literals {
 /**
  * Constructs a Serial device from a literal ending in `_ser`.
@@ -402,5 +403,6 @@ namespace literals {
  */
 const pros::Serial operator""_ser(const unsigned long long int m);
 }  // namespace literals
+}  // namespace v5
 }  // namespace pros
 #endif  // _PROS_SERIAL_HPP_

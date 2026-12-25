@@ -741,7 +741,7 @@ void enable_banner(bool enabled);
                                __attribute__((constructor(PRE_PROS_INIT_PRIORITY))) static void _enable_banner_impl() \
                                { pros::c::enable_banner(enabled); }
 #else
-#define ENABLE_BANNER(enabled) static_assert(!__builtin_strcmp(__FUNCTION__, "top level"),                            \
+#define ENABLE_BANNER(enabled) static_assert(!__builtin_strcmp(__FUNCTION__, ""),                                     \
                                "Cannot use ENABLE_BANNER inside a function!");                                        \
                                __attribute__((constructor(PRE_PROS_INIT_PRIORITY))) static void _enable_banner_impl() \
                                { enable_banner(enabled); }

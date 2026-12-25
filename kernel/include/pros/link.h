@@ -49,12 +49,12 @@ typedef enum link_type_e {
 
 #ifdef PROS_USE_SIMPLE_NAMES
 #ifdef __cplusplus
-#define LINK_RECEIVER pros::E_LINK_RECEIVER
+#define LINK_RECEIVER pros::E_LINK_RECIEVER
 #define LINK_TRANSMITTER pros::E_LINK_TRANSMITTER
 #define LINK_RX pros::E_LINK_RX
 #define LINK_TX pros::E_LINK_TX
 #else
-#define LINK_RECEIVER E_LINK_RECEIVER
+#define LINK_RECEIVER E_LINK_RECIEVER
 #define LINK_TRANSMITTER E_LINK_TRANSMITTER
 #define LINK_RX E_LINK_RX
 #define LINK_TX E_LINK_TX
