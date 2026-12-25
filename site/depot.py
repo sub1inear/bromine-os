@@ -126,7 +126,8 @@ def main():
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description="Generate depot JSON from GitHub releases.")
     parser.add_argument("output", type=Path, help="directory to write <depot>.json into")
-    parser.add_argument("depots", nargs="*", help=f"depots to generate (default: all of {', '.join(sources)})")
+    known = ", ".join(sources)
+    parser.add_argument("depots", nargs="*", help=f"depots to generate (default: all of {known})")
     arguments = parser.parse_args()
     unknown = [name for name in arguments.depots if name not in sources]
     if unknown:
