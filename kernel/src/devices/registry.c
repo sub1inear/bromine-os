@@ -156,5 +156,6 @@ V5_DeviceT registry_get_device(uint8_t index) { return bindings[index].device; }
 
 v5_device_e_t registry_get_plugged(uint8_t index)
 {
-    return plugged_type(index);
+    return in_range(index, SMART_PORT_COUNT) ? plugged_type(index)
+                                             : E_DEVICE_UNDEFINED;
 }
