@@ -19,6 +19,7 @@
 #define LINK_HEADER_SIZE 3
 #define LINK_CHECKSUM_SIZE 1
 #define LINK_FRAME_OVERHEAD (LINK_HEADER_SIZE + LINK_CHECKSUM_SIZE)
+#define LINK_START_SIZE 1
 #define LINK_HEADER_START 0
 #define LINK_HEADER_SIZE_LOW 1
 #define LINK_HEADER_SIZE_HIGH 2
@@ -238,15 +239,17 @@ static bool link_receive_frame(uint8_t port, V5_DeviceT device, uint8_t *dest,
 {
     uint8_t header[LINK_HEADER_SIZE];
     int32_t received =
-        vexDeviceGenericRadioReceive(device, header, LINK_HEADER_SIZE);
-    if (received != LINK_HEADER_SIZE ||
+        vexDeviceGenericRadioReceive(device, header, LINK_START_SIZE);
+    if (received != LINK_START_SIZE ||
         header[LINK_HEADER_START] != LINK_START_BYTE)
     {
         link_report(port, "invalid link header");
-        link_clear(device);
         return false;
     }
-    if (link_header_size(header) != data_size)
+    received = vexDeviceGenericRadioReceive(device, header + LINK_START_SIZE,
+                                            LINK_HEADER_SIZE - LINK_START_SIZE);
+    if (received != LINK_HEADER_SIZE - LINK_START_SIZE ||
+        link_header_size(header) != data_size)
     {
         link_report(port, "unexpected link frame size");
         link_clear(device);
