@@ -1923,17 +1923,16 @@ class MutexVar;
 
 template <typename Var>
 class MutexVarLock {
-	Mutex& mutex;
-	Var& var;
-	bool owned = true;
+	Mutex* mutex;
+	Var* var;
 
 	friend class MutexVar<Var>;
 
-	constexpr MutexVarLock(Mutex& mutex, Var& var) : mutex(mutex), var(var) {}
+	constexpr MutexVarLock(Mutex& mutex, Var& var) : mutex(&mutex), var(&var) {}
 
 	public:
-	MutexVarLock(MutexVarLock&& other) : mutex(other.mutex), var(other.var), owned(other.owned) {
-		other.owned = false;
+	MutexVarLock(MutexVarLock&& other) : mutex(other.mutex), var(other.var) {
+		other.mutex = nullptr;
 	}
 
 	/**
@@ -1942,7 +1941,7 @@ class MutexVarLock {
 	 * \return A reference to the protected variable
 	 */
 	constexpr Var& operator*() const {
-		return var;
+		return *var;
 	}
 
 	/**
@@ -1951,12 +1950,12 @@ class MutexVarLock {
 	 * \return A pointer to the protected variable
 	 */
 	constexpr Var* operator->() const {
-		return &var;
+		return var;
 	}
 
 	~MutexVarLock() {
-		if (owned) {
-			mutex.unlock();
+		if (mutex != nullptr) {
+			mutex->unlock();
 		}
 	}
 };
