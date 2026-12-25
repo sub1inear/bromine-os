@@ -255,7 +255,7 @@ $(COLD_ELF): $(COLD_LIBRARIES)
 	$(VV)mkdir -p $(dir $@)
 	$(call test_output_2,Creating cold package with $(ARCHIVE_TEXT_LIST) ,$(LD) $(LDFLAGS) $(call wlprefix,--gc-keep-exported --whole-archive $^ -lstdc++ --no-whole-archive) $(call wlprefix,-T$(FWDIR)/v5.ld $(LNK_FLAGS) -o $@),$(OK_STRING))
 	$(VV)$(READELF) -sW $(FWDIR)/libpros.a | awk '$$5 == "GLOBAL" && $$6 == "HIDDEN" && $$7 != "UND" { print $$8 }' > $(COLD_LOCALIZE)
-	$(call test_output_2,Stripping cold package ,$(OBJCOPY) --localize-symbols=$(COLD_LOCALIZE) --strip-symbol=install_hot_table --strip-symbol=__libc_init_array --strip-symbol=_PROS_COMPILE_DIRECTORY --strip-symbol=_PROS_COMPILE_TIMESTAMP --strip-symbol=_PROS_COMPILE_TIMESTAMP_INT $@ $@, $(DONE_STRING))
+	$(call test_output_2,Stripping cold package ,$(OBJCOPY) --localize-symbols=$(COLD_LOCALIZE) --strip-symbol=install_hot_table --strip-symbol=cpp_initialize --strip-symbol=cpp_competition_initialize --strip-symbol=cpp_autonomous --strip-symbol=cpp_opcontrol --strip-symbol=cpp_disabled --strip-symbol=__libc_init_array --strip-symbol=_PROS_COMPILE_DIRECTORY --strip-symbol=_PROS_COMPILE_TIMESTAMP --strip-symbol=_PROS_COMPILE_TIMESTAMP_INT $@ $@, $(DONE_STRING))
 	@echo Section sizes:
 	-$(VV)$(SIZETOOL) $(SIZEFLAGS) $@ $(SIZES_SED) $(SIZES_NUMFMT)
 
