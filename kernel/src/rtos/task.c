@@ -198,7 +198,10 @@ task_t task_get_current(void) { return xTaskGetCurrentTaskHandle(); }
 
 bool task_abort_delay(task_t task) { return xTaskAbortDelay(task) == pdPASS; }
 
-uint32_t task_notify(task_t task) { return xTaskNotifyGive(task); }
+uint32_t task_notify(task_t task)
+{
+    return xTaskNotifyGive(task_or_current(task));
+}
 
 uint32_t task_notify_ext(task_t task, uint32_t value, notify_action_e_t action,
                          uint32_t *prev_value)
