@@ -1,0 +1,207 @@
+[
+    {
+        "file": "kernel/port/v5/runtime.c",
+        "lines": [
+            "void __sync_synchronize(void) { __atomic_thread_fence(__ATOMIC_SEQ_CST); }",
+            "void _fini(void) {}"
+        ],
+        "why": "Referenced by newlib and libgcc but never called on this target",
+        "count": 2
+    },
+    {
+        "file": "kernel/port/v5/syscalls.c",
+        "lines": [
+            "vexTasksRun();"
+        ],
+        "why": "The emulator ends the program at the exit request",
+        "count": 1
+    },
+    {
+        "file": "kernel/port/v5/time.c",
+        "lines": [
+            "errno = ENOSYS;",
+            "result = -1;",
+            "return -1;"
+        ],
+        "why": "Only before startup installs the timestamp source",
+        "count": 3
+    },
+    {
+        "file": "kernel/port/v5/vectors.S",
+        "lines": [
+            "bl vexSystemFIQInterrupt",
+            "ldmia sp!, {r0-r3, r12, lr}",
+            "ldr pc, reset_address",
+            "nop",
+            "pop {r0, r1}",
+            "push {r0, r1}",
+            "stmdb sp!, {r0-r3, r12, lr}",
+            "subs pc, lr, #FIQ_LR_OFFSET",
+            "vmrs r0, fpscr",
+            "vmrs r1, fpexc",
+            "vmsr fpexc, r1",
+            "vmsr fpscr, r0",
+            "vpop {d0-d7}",
+            "vpop {d16-d31}",
+            "vpush {d0-d7}",
+            "vpush {d16-d31}"
+        ],
+        "why": "VEXos handles resets and nothing in user programs enables fast interrupts",
+        "count": 16
+    },
+    {
+        "file": "kernel/src/devices/battery.c",
+        "lines": [
+            "return PROS_ERR;",
+            "return PROS_ERR_F;"
+        ],
+        "why": "Only when task_abort_delay wakes a task that waits for the lock",
+        "count": 4
+    },
+    {
+        "file": "kernel/src/devices/link.c",
+        "lines": [
+            "link_report(port, \"incomplete link frame\");"
+        ],
+        "why": "The SDK reported enough waiting bytes just before",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/devices/motor_group.cpp",
+        "lines": [
+            "std::vector<Value<Get>> values;"
+        ],
+        "why": "The declaration has code only when an exception unwinds it",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/devices/screen.c",
+        "lines": [
+            "errno = EACCES;",
+            "free(callback);",
+            "return PROS_ERR;",
+            "return false;",
+            "return touch_error;",
+            "static bool screen_lock(void)"
+        ],
+        "why": "Only when task_abort_delay wakes a task that waits for the lock",
+        "count": 26
+    },
+    {
+        "file": "kernel/src/rtos/rtos.cpp",
+        "lines": [
+            "mutex_delete(created);",
+            "return current;"
+        ],
+        "why": "Two tasks would have to create the same mutex in the same instant",
+        "count": 2
+    },
+    {
+        "file": "kernel/src/rtos/sync.c",
+        "lines": [
+            "errno = ENOMEM;",
+            "}"
+        ],
+        "why": "The kernel stops in the allocation failure hook before NULL is returned",
+        "count": 4
+    },
+    {
+        "file": "kernel/src/rtos/task.c",
+        "lines": [
+            "errno = ENOMEM;"
+        ],
+        "why": "The kernel stops in the allocation failure hook before NULL is returned",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/rtos/task_delete.c",
+        "lines": [
+            "vTaskDelete(NULL);"
+        ],
+        "why": "The kernel stops in the allocation failure hook before NULL is returned",
+        "count": 2
+    },
+    {
+        "file": "kernel/src/rtos/task_delete.c",
+        "lines": [
+            "claim_pending(self);",
+            "vTaskDelete(NULL);",
+            "vTaskSuspendAll();",
+            "xTaskResumeAll();"
+        ],
+        "why": "The timer queue is waited on without a timeout",
+        "count": 3
+    },
+    {
+        "file": "kernel/src/system/cpp_support.cpp",
+        "lines": [
+            "}"
+        ],
+        "why": "End of a catch block that never returns",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/system/dev/ser_driver.c",
+        "lines": [
+            "errno = EACCES;",
+            "return -1;"
+        ],
+        "why": "Only when task_abort_delay wakes a task that waits for the lock",
+        "count": 2
+    },
+    {
+        "file": "kernel/src/system/dev/ser_driver.c",
+        "lines": [
+            "flush_in_flight = 0;"
+        ],
+        "why": "Only when a fault interrupts the output task between two instructions",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/system/dev/ser_driver.c",
+        "lines": [
+            "write_direct((const uint8_t *)text, length);"
+        ],
+        "why": "Merged by the compiler with the framed write; the plain_abort boot checks the output",
+        "count": 1
+    },
+    {
+        "file": "kernel/src/system/startup.c",
+        "lines": [
+            "for (;;)",
+            "fprintf(stderr, \"%s\\n\", scheduler_error);",
+            "vexDisplayString(ERROR_SCREEN_LINE, \"%s\", scheduler_error);",
+            "{",
+            "}"
+        ],
+        "why": "The scheduler never returns after it has started",
+        "count": 4
+    },
+    {
+        "file": "kernel/src/system/vfs.c",
+        "lines": [
+            "errno = ENOMEM;",
+            "return result;",
+            "}"
+        ],
+        "why": "The kernel mounts fewer drivers than the table holds",
+        "count": 2
+    },
+    {
+        "file": "kernel/src/system/vfs.c",
+        "lines": [
+            "errno = EBADF;",
+            "return -1;"
+        ],
+        "why": "The kernel only passes its own descriptors",
+        "count": 2
+    },
+    {
+        "file": "kernel/src/rtos/rtos.cpp",
+        "lines": [
+            "}"
+        ],
+        "why": "Return after a tail call",
+        "count": 1
+    }
+]

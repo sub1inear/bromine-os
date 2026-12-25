@@ -1,0 +1,87 @@
+[
+    {
+        "tool": "tidy",
+        "finding": "kernel/port/v5/exception\\.c:.*clang-diagnostic-error",
+        "why": "Uses GCC's unwind.h internals, which clang's own header lacks; GCC still analyzes the file"
+    },
+    {
+        "tool": "tidy",
+        "finding": "kernel/include/pros/(link\\.h|(llemu|rtos|screen)\\.hpp):.*(cert-int09-c|cert-dcl59-cpp|noexcept-move-constructor|forwarding-reference-overload)",
+        "why": "Public PROS declarations, kept as they are for compatibility"
+    },
+    {
+        "tool": "tidy",
+        "finding": "kernel/port/v5/runtime\\.c:.*__sync_synchronize",
+        "why": "Defining this GCC library function is the purpose of the file"
+    },
+    {
+        "tool": "tidy",
+        "finding": "kernel/src/devices/optical\\.c:.*EnumCastOutOfRange",
+        "why": "The documented enum has a PROS_ERR value; VEXos supplies the number"
+    },
+    {
+        "tool": "tidy",
+        "finding": "kernel/src/rtos/task_delete\\.c:.*NullDereference",
+        "why": "vTaskDelete(NULL) does not return"
+    },
+    {
+        "tool": "tidy",
+        "finding": "kernel/liblvgl/src/llemu\\.c:.*security\\.VAList",
+        "why": "va_copy initializes it on the line before; clang loses track of the 32-bit ARM va_list"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/emulator/core\\.c:.*not-null-terminated",
+        "why": "The trace buffer is written by length"
+    },
+    {
+        "tool": "gcc",
+        "finding": "tests/suites/port/src/main\\.cpp:.*(infinite-recursion|array-bounds)",
+        "why": "Overflows the stack and reads a bad address on purpose"
+    },
+    {
+        "tool": "gcc",
+        "finding": "tests/suites/core/src/test_libc\\.cpp:.*format-truncation",
+        "why": "Checks that snprintf truncates"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/core/src/suite\\.cpp:.*InvalidPtr",
+        "why": "newlib's strerror returns constant strings"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/core/src/test_(cpp|libc|notify|ports|boot_time|tasks)\\.cpp:.*(unused-return|unnecessary-copy|sizeof-expression|string-to-number|realloc-usage|EnumCastOutOfRange|signed-char|widening-cast|inefficient-vector|DeadStores)",
+        "why": "Exercises this library behaviour on purpose, or is harmless in a test"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/(port/src/main|stress/src/timing)\\.cpp:.*implicit-widening",
+        "why": "Small constants"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/stress/src/cpu\\.cpp:.*memory-comparison",
+        "why": "Compares register bits, not values"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/stress/src/notify\\.cpp:.*DeadStores",
+        "why": "Every case states the whole model"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/system/src/card\\.cpp:.*StdCLibraryFunctions",
+        "why": "Seeks on a file that failed to open"
+    },
+    {
+        "tool": "cppcheck",
+        "finding": "tests/suites/core/src/test_(cpp|libc)\\.cpp:.*(containerOutOfBounds|memleakOnRealloc|invalidFunctionArg)",
+        "why": "Exercises the error on purpose"
+    },
+    {
+        "tool": "tidy",
+        "finding": "tests/suites/fuzz/src/main\\.cpp:.*1st argument to '(fstat|close)' is (< 0|-4)",
+        "why": "The test passes bad descriptors on purpose"
+    }
+]

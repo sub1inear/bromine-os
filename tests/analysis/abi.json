@@ -1,0 +1,8 @@
+{
+    "_ZN4pros6screen3lcd.*": "No public header declares this namespace; LLEMU is pros::lcd in liblvgl",
+    "__cxa_guard_.*": "Supplied by the toolchain's libstdc++ when linking",
+    "__errno": "Supplied by newlib when linking",
+    "internal_port_mutex_take": "Kernel internal, only named by CONTROLLER_PORT_MUTEX_TAKE, which does not compile in PROS either",
+    "std::_Enable_copy_move<.*MutexVarLock<int>.*": "MutexVarLock can no longer be copied, because a copy unlocked twice; its layout is unchanged",
+    "std::is_copy_assignable<pros::rtos::MutexVarLock<int> >(::.*)?": "MutexVarLock can no longer be copied, because a copy unlocked twice; its layout is unchanged"
+}

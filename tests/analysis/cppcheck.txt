@@ -1,0 +1,8 @@
+missingInclude
+missingIncludeSystem
+comparePointers
+duplInheritedMember
+passedByValue
+virtualCallInConstructor
+invalidPrintfArgType_sint
+invalidPrintfArgType_uint

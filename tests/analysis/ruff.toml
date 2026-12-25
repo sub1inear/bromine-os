@@ -1,0 +1,10 @@
+line-length = 105
+cache-dir = "../../build/tests/ruff"
+
+[lint]
+select = ["E", "F", "W", "B", "UP", "SIM"]
+ignore = ["SIM905"]
+
+[lint.per-file-ignores]
+"tests/suites/classes/generate.py" = ["E402"]
+"site/docs/qualify.py" = ["B023"]
