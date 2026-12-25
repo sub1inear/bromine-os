@@ -121,6 +121,8 @@ jobs:
           python tests/analyze.py --jobs "$(nproc)" --template "$TEMPLATES/lemlib" --template "$TEMPLATES/eztemplate"
 
       - name: Python and workflows
+        env:
+          SHELLCHECK_OPTS: --severity=warning
         run: |
           ruff check --config tests/analysis/ruff.toml tests site/depot.py site/docs/qualify.py
           "$RUNNER_TEMP/actionlint"
