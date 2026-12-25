@@ -1,0 +1,70 @@
+[
+    {
+        "functions": "vexSerialWriteFree|vexSerialWriteBuffer|vexSerialWriteChar",
+        "assumes": "Output waits in a fixed buffer that empties whenever VEXos runs its background work, and stays full with no USB host"
+    },
+    {
+        "functions": "vexSerialReadChar|vexSerialPeekChar",
+        "assumes": "Reading with nothing waiting returns -1"
+    },
+    {
+        "functions": "vexFile\\w+",
+        "assumes": "Writes land at once, seeking past the end fails, and a missing card or injected error reads and writes nothing"
+    },
+    {
+        "functions": "vexDisplayV\\w*String\\w*",
+        "assumes": "Letter shapes and sizes are made up, and text draws its background"
+    },
+    {
+        "functions": "vexDisplay(Circle|Line|Rect|Pixel|Scroll|CopyRect|ClipRegion|Erase)\\w*",
+        "assumes": "Edges are inclusive, the choice of pixels on lines and circles is ours, erasing leaves the header, and everything but scrolling is clipped"
+    },
+    {
+        "functions": "vexDisplay(Render|DoubleBufferDisable)",
+        "assumes": "Drawing is always visible at once; double buffering is not modelled"
+    },
+    {
+        "functions": "vexTouchDataGet",
+        "assumes": "Press and release counts rise once per change, and a touch held down keeps reporting a press, never a hold"
+    },
+    {
+        "functions": "vexControllerTextSet",
+        "assumes": "The update is accepted whenever the controller is connected; the radio's own rate limit is not modelled"
+    },
+    {
+        "functions": "vexControllerConnectionStatusGet|vexControllerGet",
+        "assumes": "A disconnected controller reads as zero on every channel"
+    },
+    {
+        "functions": "vexDeviceAdi\\w+",
+        "assumes": "Configuration takes effect at once, setting a port to undefined keeps its old configuration, and an unconnected digital input reads 0"
+    },
+    {
+        "functions": "vexDeviceMotor(Position|ActualVelocity|Current|Voltage)\\w*",
+        "assumes": "Motors read zero unless a test scripts a value or uses the simulated drivetrain, which follows a simple first-order model"
+    },
+    {
+        "functions": "vexDeviceImu\\w+",
+        "assumes": "Readings are zero unless scripted or taken from the simulated drivetrain, where calibration is flagged at once, lasts a fixed time and has no drift or noise"
+    },
+    {
+        "functions": "vexDeviceGeneric(Radio|Serial)\\w+",
+        "assumes": "Each port holds 1024 bytes, loses nothing, ignores the baud rate, links instantly and returns -1 when a byte is read with none waiting"
+    },
+    {
+        "functions": "vexDeviceVision\\w+|vexDeviceAiVision\\w+",
+        "assumes": "Objects are scripted; signature matching and colour codes on the sensor are not modelled"
+    },
+    {
+        "functions": "vexDeviceGetByIndex|vexDeviceGetStatus|vexDeviceGetTimestamp\\w*",
+        "assumes": "A plugged device is reported on the next poll"
+    },
+    {
+        "functions": "vexCompetitionStatus",
+        "assumes": "Every mode change is visible at once and no combination of flags is impossible"
+    },
+    {
+        "functions": "vexSystemExitRequest|vexSystemBoot",
+        "assumes": "The program stops immediately"
+    }
+]
