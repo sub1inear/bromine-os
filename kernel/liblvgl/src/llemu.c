@@ -20,6 +20,7 @@
 
 #define BACKGROUND_COLOR 0x404040
 #define FRAME_COLOR 0x808080
+#define FRAME_BORDER_WIDTH 4
 
 #define SCREEN_WIDTH 440
 #define SCREEN_HEIGHT 160
@@ -98,6 +99,7 @@ static lv_obj_t *create_frame(lv_obj_t *parent)
     lv_obj_set_style_bg_color(frame, lv_color_hex(FRAME_COLOR), LV_PART_MAIN);
     lv_obj_set_style_border_color(frame, lv_color_hex(FRAME_COLOR),
                                   LV_PART_MAIN);
+    lv_obj_set_style_border_width(frame, FRAME_BORDER_WIDTH, LV_PART_MAIN);
     lv_obj_set_flex_flow(frame, LV_FLEX_FLOW_COLUMN);
     lv_obj_remove_flag(frame, LV_OBJ_FLAG_SCROLLABLE);
     return frame;
