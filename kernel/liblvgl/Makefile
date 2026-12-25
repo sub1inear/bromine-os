@@ -76,6 +76,9 @@ headers: $(STAGED_HEADERS)
 
 $(call GETALLOBJ,$(EXCLUDE_SRC_FROM_LIB)): $(STAGED_HEADERS)
 
+$(BINDIR)/lvgl/display/lv_display.c.o: CFLAGS+=-include $(SRCDIR)/display_link.h
+$(BINDIR)/lvgl/display/lv_display.c.o: $(SRCDIR)/display_link.h
+
 $(BINDIR)/lvgl/%.c.o: $(LVGLDIR)/src/%.c
 	$(VV)mkdir -p $(dir $@)
 	$(call test_output_2,Compiled $< ,$(CC) -c -iquote"$(OVERLAYDIR)/liblvgl" $(CFLAGS) -MMD -MP -o $@ $<,$(OK_STRING))
