@@ -518,7 +518,7 @@ double ext_adi_gyro_get(ext_adi_gyro_t gyro)
     struct adi_port port;
     if (!adi_claim_handle(gyro, E_ADI_LEGACY_GYRO, &port))
     {
-        return PROS_ERR_F;
+        return errno == ENXIO ? PROS_ERR : PROS_ERR_F;
     }
     const union adi_port_state *state = adi_state(&port);
     double value =
