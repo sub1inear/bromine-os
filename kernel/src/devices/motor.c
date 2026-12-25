@@ -64,11 +64,12 @@ static int32_t clamp(int32_t value, int32_t limit)
 
 int32_t motor_move(int8_t port, int32_t voltage)
 {
-    int32_t command = clamp(voltage, MOTOR_MOVE_MAX);
+    int32_t direction = port < 0 ? -1 : 1;
+    int32_t command = direction * clamp(voltage, MOTOR_MOVE_MAX);
     int32_t millivolts =
         (command + MOTOR_MOVE_MAX) * MOTOR_VOLTAGE_MAX / MOTOR_MOVE_MAX -
         MOTOR_VOLTAGE_MAX;
-    return motor_move_voltage(port, millivolts);
+    return motor_move_voltage(port, direction * millivolts);
 }
 
 int32_t motor_brake(int8_t port) { return motor_move_velocity(port, 0); }
