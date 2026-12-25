@@ -136,9 +136,24 @@ void task_delay_until(uint32_t *const prev_time, const uint32_t delta)
 
 uint32_t task_get_priority(task_t task) { return uxTaskPriorityGet(task); }
 
+static bool shares_current_priority(TaskHandle_t task, UBaseType_t priority)
+{
+    return xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED &&
+           task != xTaskGetCurrentTaskHandle() &&
+           priority == uxTaskPriorityGet(NULL);
+}
+
 void task_set_priority(task_t task, uint32_t prio)
 {
-    vTaskPrioritySet(task, clamp_priority(prio));
+    TaskHandle_t target = task_or_current(task);
+    UBaseType_t priority = clamp_priority(prio);
+    bool switches = priority > uxTaskBasePriorityGet(target) &&
+                    shares_current_priority(target, priority);
+    vTaskPrioritySet(target, priority);
+    if (switches)
+    {
+        taskYIELD();
+    }
 }
 
 task_state_e_t task_get_state(task_t task)
@@ -162,7 +177,16 @@ task_state_e_t task_get_state(task_t task)
 
 void task_suspend(task_t task) { vTaskSuspend(task); }
 
-void task_resume(task_t task) { vTaskResume(task); }
+void task_resume(task_t task)
+{
+    bool switches = task != NULL && eTaskGetState(task) == eSuspended &&
+                    shares_current_priority(task, uxTaskPriorityGet(task));
+    vTaskResume(task);
+    if (switches)
+    {
+        taskYIELD();
+    }
+}
 
 uint32_t task_get_count(void) { return uxTaskGetNumberOfTasks(); }
 
