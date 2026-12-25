@@ -56,6 +56,8 @@ enum class AivisionModeType : uint8_t {
 	all = (1 << 0) | (1 << 1) | (1 << 2),
 };
 
+AivisionModeType operator|(AivisionModeType lhs, AivisionModeType rhs);
+
 /**
  * \enum AivisionTagFamily
  * \ingroup cpp-aivision

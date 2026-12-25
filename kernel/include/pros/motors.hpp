@@ -2509,6 +2509,16 @@ class Motor : public AbstractMotor, public Device {
 	 */
 	std::int8_t _port;
 };
+
+/**
+ * This is the overload for the `<<` operator for printing to streams.
+ *
+ * Prints in the following format (all on one line, with no new line):
+ *
+ * `Motor [port: (port), brake mode: (brake mode), current draw: (current draw), current limit: (current limit), direction: (direction), efficiency: (efficiency), encoder units: (encoder units), gearing: (gearing), over temp: (over temp), position: (position), reversed: (reversed), temperature: (temperature), torque: (torque), voltage: (voltage)]`
+ */
+std::ostream& operator<<(std::ostream& os, pros::Motor& motor);
+
 namespace literals {
 /**
  * Constructs a Motor from a literal ending in _mtr
